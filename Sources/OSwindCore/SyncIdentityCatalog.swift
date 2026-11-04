@@ -161,6 +161,41 @@ struct SyncIdentityCatalog {
         if let frame {primary=try SyncRowSnapshot.decode(frame).cells;guard try Self.keyFrame(table,primary!)==frame,Data(SHA256.hash(data:frame))==key else {throw OSwindError.database("Sync local primary key differs")}}
         return SyncLocalObject(identity:identity,primary:primary,deleted:deleted)
     }
+    /// Read existing source identities in one bounded probe. This neither
+    /// installs a catalog nor activates capture, and validates complete native
+    /// key frames rather than trusting a derived display-cache association.
+    static func existingSourceIdentities(_ db:RoutineDatabase,ids:[String])throws->[Data:SyncObjectIdentity] {
+        guard ids.count<=512 else {throw OSwindError.invalid("Read at most 512 source identities")}
+        if ids.isEmpty {return [:]}
+        let count=try db.eraseCount("SELECT count(*) FROM sqlite_master WHERE type='table' AND name IN ('personal_sync_identity_state','personal_sync_identities','personal_sync_identity_current','personal_sync_identity_bootstrap')")
+        if count==0 {return [:]}
+        guard count==schemas.count else {throw OSwindError.database("Incomplete recording source identity catalog")}
+        let catalog=Self(database:db,scope:try SyncChangeCapture.scope(db));_=try catalog.state()
+        var wanted=[Data:(id:Data,frame:Data)]()
+        for id in ids {
+            let bytes=Data(id.utf8),frame=try keyFrame(.source,[.text(bytes)]),key=Data(SHA256.hash(data:frame))
+            if let before=wanted[key],before.id != bytes {throw OSwindError.database("Recording source key collision")}
+            wanted[key]=(bytes,frame)
+        }
+        let keys=Array(wanted.keys),row=try db.statement("SELECT c.local_key,c.object_digest,i.table_name,i.origin,i.lifetime,i.local_key,i.key_frame,i.deleted FROM personal_sync_identity_current c LEFT JOIN personal_sync_identities i ON i.object_digest=c.object_digest WHERE c.table_name='memories' AND c.local_key IN ("+keys.map {_ in "?"}.joined(separator:",")+")");defer {sqlite3_finalize(row)}
+        for (index,key) in keys.enumerated() {catalog.bind(row,Int32(index+1),key)}
+        var values=[Data:SyncObjectIdentity](),code=sqlite3_step(row)
+        while code==SQLITE_ROW {
+            try Task.checkCancellation()
+            guard let key=try catalog.data(row,0,maximum:32),let expected=wanted[key],SyncCanonicalTable(rawValue:db.text(row,2)) == .source else {throw OSwindError.database("Recording source catalog row differs")}
+            let identity=try SyncObjectIdentity(table:.source,origin:db.text(row,3),lifetime:db.text(row,4))
+            guard try identity.key.digest==db.text(row,1),try catalog.data(row,5,maximum:32)==key,sqlite3_column_type(row,7)==SQLITE_INTEGER,(0...1).contains(sqlite3_column_int(row,7)) else {throw OSwindError.database("Recording source identity differs")}
+            let frame=try catalog.data(row,6,maximum:SyncProtocolLimits.operationBytes+512)
+            if sqlite3_column_int(row,7)==1 {
+                guard frame==nil else {throw OSwindError.database("Deleted recording source retains its native frame")}
+            }else {
+                guard frame==expected.frame else {throw OSwindError.database("Recording source native frame differs")}
+                values[expected.id]=identity
+            }
+            code=sqlite3_step(row)
+        }
+        guard code==SQLITE_DONE else {throw db.error()};return values
+    }
     func object(_ identity:SyncObjectIdentity)throws->SyncLocalObject? {_=try state();let value=try readObject(identity.key.digest);guard value==nil || value!.identity==identity else {throw OSwindError.database("Sync object identity differs")};return value}
     func object(for key:SyncObjectKey)throws->SyncLocalObject? {
         _=try state();let value=try readObject(key.digest)

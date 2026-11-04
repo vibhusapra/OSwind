@@ -108,6 +108,18 @@ struct SyncIncomingSourceWriter {
                 var index=0,memory=try body.projectedMemory(id:local,paths:paths) {ref in
                     guard index<parents.count,try parents[index].reference==ref else {throw OSwindError.invalid("Incoming recap parent order differs")};defer {index+=1};return(parents[index].sourceID,parents[index].memory.evidenceHash)
                 }
+                // A peer editing this creator's audio must not replace its
+                // native session ID with the wire projection and split the
+                // other clips. Preserve only an exact admitted token match,
+                // never reinterpret an opaque projection or guess by title.
+                if memory.kind == .audio,let token=body.audioSession,
+                   let before=promotion.nodes.first(where:{Data($0.before.id.utf8)==Data(local.utf8)})?.before,
+                   before.kind == .audio,let native=before.audioSessionID,native.utf8.count<=4096,
+                   !(native.hasPrefix("sync-") && native.utf8.count==106) {
+                    let saved=try RecordingSessionContinuity.tokens([(before.id,native)],db:db)[Data(before.id.utf8)]
+                    let creator=try SyncSessionToken(origin:record.identity.origin,localID:native)
+                    if saved==token || creator==token {memory.audioSessionID=native}
+                }
                 for i in memory.recap?.sources.indices ?? 0..<0 {memory.recap!.sources[i].historicalHandle=parents[i].handle}
                 let old=promotion.nodes.first {Data($0.before.id.utf8)==Data(local.utf8)}?.packet
                 let recapState=try recapBindings(memory,old:old,new:record)

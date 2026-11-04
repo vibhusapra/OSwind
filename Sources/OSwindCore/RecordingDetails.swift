@@ -88,7 +88,7 @@ public extension MemoryStore {
                     // Every write below still hydrates canonical audio.
                     if try !hasRecordingNameCandidate(source,db:db,policy:snapshot.settings.privacy) {return [RecordedMeetingDetailsSnapshot]()}
                     let memory=try recordedMeetingEvidence(source,db:db,policy:snapshot.settings.privacy)
-                    return try recordingDetailsRows(scope:recordingDetailsScope(memory),db:db,policy:snapshot.settings.privacy).map {try recordingDetailsSnapshot($0.memory,revision:$0.revision,policy:snapshot.settings.privacy)}
+                    return try recordingDetailsRows(scope:recordingDetailsScope(memory),sourceID:memory.id,db:db,policy:snapshot.settings.privacy).map {try recordingDetailsSnapshot($0.memory,revision:$0.revision,policy:snapshot.settings.privacy)}
                 }
                 try db.execute("RELEASE recording_details_read");return result
             }catch {try? db.execute("ROLLBACK TO recording_details_read; RELEASE recording_details_read");throw error}
@@ -107,7 +107,7 @@ public extension MemoryStore {
                 return try snapshot.withCurrent(root:root,policy:snapshot.settings.privacy) {
                 try activity.withActive(for:mediaRootIdentity) {};try Task.checkCancellation()
                 let target=try recordedMeetingEvidence(source,db:db,policy:snapshot.settings.privacy),scope=try recordingDetailsScope(target)
-                let rows=try recordingDetailsRows(scope:scope,db:db,policy:snapshot.settings.privacy)
+                let rows=try recordingDetailsRows(scope:scope,sourceID:target.id,db:db,policy:snapshot.settings.privacy)
                 guard rows.count<=1 else {throw OSwindError.unavailable("This recording has multiple saved names. Review the conflicting metadata before editing.")}
                 let current=try rows.first.map {try recordingDetailsSnapshot($0.memory,revision:$0.revision,policy:snapshot.settings.privacy)}
                 guard current==expected,expected.map({$0.owner==recordedMeetingOwner}) ?? true else {throw RecordedMeetingRefreshError.changed}
@@ -146,7 +146,7 @@ public extension MemoryStore {
                 }
                 try activity.withActive(for:mediaRootIdentity) {};try Task.checkCancellation();try binding();try admit()
                 let audio=try recordedMeetingEvidence(source,db:db,policy:snapshot.settings.privacy),scope=try recordingDetailsScope(audio)
-                let rows=try recordingDetailsRows(scope:scope,db:db,policy:snapshot.settings.privacy)
+                let rows=try recordingDetailsRows(scope:scope,sourceID:audio.id,db:db,policy:snapshot.settings.privacy)
                 guard rows.count<=1 else {throw RecordedMeetingRefreshError.changed}
                 let current=try rows.first.map {try recordingDetailsSnapshot($0.memory,revision:$0.revision,policy:snapshot.settings.privacy)}
                 guard current==expected else {throw RecordedMeetingRefreshError.changed}
@@ -165,7 +165,7 @@ public extension MemoryStore {
                 let written=try recordingDetailsSnapshot(value,revision:RecordingDetailsSchema.revision(db,id:value.id),policy:snapshot.settings.privacy)
                 try admit();try binding();try activity.withActive(for:mediaRootIdentity) {};try Task.checkCancellation()
                 _=try recordedMeetingEvidence(source,db:db,policy:snapshot.settings.privacy)
-                let final=try recordingDetailsRows(scope:scope,db:db,policy:snapshot.settings.privacy)
+                let final=try recordingDetailsRows(scope:scope,sourceID:audio.id,db:db,policy:snapshot.settings.privacy)
                 guard final.count==1,let row=final.first,try recordingDetailsSnapshot(row.memory,revision:row.revision,policy:snapshot.settings.privacy)==written else {throw RecordedMeetingRefreshError.changed}
                 return written
             }
@@ -185,7 +185,7 @@ public extension MemoryStore {
                 return try snapshot.withCurrent(root:root,policy:snapshot.settings.privacy) {
                     try activity.withActive(for:mediaRootIdentity) {};try Task.checkCancellation()
                     let audio=try recordedMeetingEvidence(source,db:db,policy:snapshot.settings.privacy)
-                    let rows=try recordingDetailsRows(scope:recordingDetailsScope(audio),db:db,policy:snapshot.settings.privacy)
+                    let rows=try recordingDetailsRows(scope:recordingDetailsScope(audio),sourceID:audio.id,db:db,policy:snapshot.settings.privacy)
                     guard let row=rows.first(where:{Data($0.memory.id.utf8)==Data(expected.id.utf8)}),
                           try recordingDetailsSnapshot(row.memory,revision:row.revision,policy:snapshot.settings.privacy)==expected else {throw RecordedMeetingRefreshError.changed}
                     try db.prepareCanonicalErasure(row.memory.id);try retireEntityScopesForErasedSources(db)
@@ -208,18 +208,24 @@ extension MemoryStore {
               policy.exclusion(app:db.text(row,4).isEmpty ? db.text(row,3):db.text(row,4),title:db.text(row,5),url:db.optional(row,6))==nil else {throw RecordedMeetingRefreshError.changed}
         let names=try db.statement("SELECT 1 FROM recorded_meeting_details WHERE selector=? AND scope_id=? COLLATE BINARY LIMIT 1")
         defer {sqlite3_finalize(names)};db.bind(names,1,source.grouped ? "session":"source");db.bind(names,2,source.recordingID)
-        let code=sqlite3_step(names);guard code==SQLITE_ROW || code==SQLITE_DONE else {throw db.error()};return code==SQLITE_ROW
+        let code=sqlite3_step(names);guard code==SQLITE_ROW || code==SQLITE_DONE else {throw db.error()}
+        if code==SQLITE_ROW {return true}
+        guard source.grouped,try db.eraseCount("SELECT EXISTS(SELECT 1 FROM recorded_meeting_details WHERE selector='session' LIMIT 1)")==1,
+              let alias=try RecordingSessionAliases.wireIDs([(source.memoryID,source.recordingID)],db:db)[Data(source.memoryID.utf8)] else {return false}
+        sqlite3_reset(names);db.bind(names,2,alias);let found=sqlite3_step(names)
+        guard found==SQLITE_ROW || found==SQLITE_DONE else {throw db.error()};return found==SQLITE_ROW
     }
     func recordingDetailsScope(_ memory:Memory)throws->RecordingScope {
         if let session=memory.audioSessionID {return try .init(sessionID:session)}
         return try .init(sourceID:memory.id,revision:memory.evidenceHash)
     }
-    private func recordingDetailsRows(scope:RecordingScope,db:RoutineDatabase,policy:PrivacyPolicy)throws->[(memory:Memory,revision:String)] {
-        let row=try db.statement("SELECT memory_id,revision FROM recorded_meeting_details WHERE selector=? AND scope_id=? COLLATE BINARY AND (? IS NULL OR evidence_revision=?) ORDER BY memory_id COLLATE BINARY LIMIT 129")
-        defer {sqlite3_finalize(row)};db.bind(row,1,scope.selector.rawValue);db.bind(row,2,scope.id);db.bind(row,3,scope.revision);db.bind(row,4,scope.revision)
+    private func recordingDetailsRows(scope:RecordingScope,sourceID:String,db:RoutineDatabase,policy:PrivacyPolicy)throws->[(memory:Memory,revision:String)] {
+        let alias=try scope.selector == .session ? RecordingSessionAliases.wireIDs([(sourceID,scope.id!)],db:db)[Data(sourceID.utf8)]:nil
+        let row=try db.statement("SELECT memory_id,revision FROM recorded_meeting_details WHERE selector=? AND scope_id COLLATE BINARY IN (?,?) AND (? IS NULL OR evidence_revision=?) ORDER BY memory_id COLLATE BINARY LIMIT 129")
+        defer {sqlite3_finalize(row)};db.bind(row,1,scope.selector.rawValue);db.bind(row,2,scope.id);db.bind(row,3,alias);db.bind(row,4,scope.revision);db.bind(row,5,scope.revision)
         var values=[(memory:Memory,revision:String)](),code=sqlite3_step(row)
         while code==SQLITE_ROW {
-            guard values.count<128,let memory=try get(db.text(row,0)),memory.kind == .recordingMetadata,let details=memory.recordingDetails,RecordingDetails.sameTarget(details.scope,scope) else {throw OSwindError.unavailable("Recording metadata is unavailable or exceeds its review bound")}
+            guard values.count<128,let memory=try get(db.text(row,0)),memory.kind == .recordingMetadata,let details=memory.recordingDetails,(RecordingDetails.sameTarget(details.scope,scope) || (scope.selector == .session && details.scope.selector == .session && details.scope.id.map({Data($0.utf8)})==alias.map({Data($0.utf8)}))) else {throw OSwindError.unavailable("Recording metadata is unavailable or exceeds its review bound")}
             guard policy.exclusion(app:memory.bundleID.isEmpty ? memory.app:memory.bundleID,title:memory.title,url:memory.url)==nil else {throw OSwindError.unavailable("Saved recording metadata is excluded by Privacy")}
             values.append((memory,db.text(row,1)));code=sqlite3_step(row)
         }

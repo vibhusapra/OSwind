@@ -215,6 +215,8 @@ public final class MemoryStore: @unchecked Sendable {
         try TagIndexSchema.install(RoutineDatabase(handle:db!))
         try RecordedMeetingSchema.install(RoutineDatabase(handle:db!))
         try RecordingAffiliationStore.install(RoutineDatabase(handle:db!))
+        try RecordingSessionContinuity.install(RoutineDatabase(handle:db!))
+        try RecordingSessionContinuity.checkAccounting(RoutineDatabase(handle:db!))
         try RecordingReassignmentStore.install(RoutineDatabase(handle:db!))
         try RecordingRelationshipIndexes.install(RoutineDatabase(handle:db!))
         try SyncIncomingEntitySchema.validateSourceTransition(RoutineDatabase(handle:db!),sourceVersion:version)

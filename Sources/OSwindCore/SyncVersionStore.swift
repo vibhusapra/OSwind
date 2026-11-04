@@ -508,6 +508,8 @@ struct SyncVersionStore {
             let put=try database.statement("INSERT INTO personal_sync_version_recipes VALUES(?,?,?,?,?) ON CONFLICT DO NOTHING");defer {sqlite3_finalize(put)};database.bind(put,1,digest);sqlite3_bind_int64(put,2,ordinal);database.bind(put,3,ref.content.sha256);sqlite3_bind_int64(put,4,ref.content.bytes);database.bind(put,5,checksum);try database.done(put)
         case .source(let body):
             if let token=body.audioSession {
+                guard case .blob(let payload)=row.cells[8] else {throw OSwindError.invalid("Recording session continuity source differs")}
+                try RecordingSessionContinuity.retain(database,memory:JSONDecoder().decode(Memory.self,from:payload),token:token)
                 let data=try SyncProtocolLimits.encode(token),old=try database.statement("SELECT local_key,token FROM personal_sync_version_sessions WHERE object_digest=?");defer {sqlite3_finalize(old)};database.bind(old,1,digest);let status=sqlite3_step(old)
                 if status==SQLITE_ROW,try blob(old,0,maximum:32)==localKey,try blob(old,1,maximum:4096)==data {return}
                 guard status==SQLITE_ROW || status==SQLITE_DONE else {throw database.error()}
@@ -537,6 +539,35 @@ struct SyncVersionStore {
             return .init(routine:identity,editorOrigin:catalog.scope.origin,ordinal:ordinal,definition:content)
         }
     }
+    /// Backup recovery reads only checked public grouping data from a legacy
+    /// native binding. It never restores that catalog, lifetime or enrollment.
+    static func existingPublicSessionBindings(_ sources:[(id:String,session:String)],db:RoutineDatabase)throws->[Data:SyncSessionToken] {
+        guard sources.count<=512 else {throw OSwindError.invalid("Read at most 512 legacy recording bindings")}
+        guard !sources.isEmpty,try db.eraseCount("SELECT COUNT(*) FROM sqlite_master WHERE name='personal_sync_version_sessions'")==1 else {return [:]}
+        try schema(db,"personal_sync_version_sessions",schemas["personal_sync_version_sessions"]!,create:false)
+        try schema(db,"sync_sessions_local",indexes["sync_sessions_local"]!,create:false)
+        let identities=try SyncIdentityCatalog.existingSourceIdentities(db,ids:sources.map(\.id))
+        var wanted=[String:(id:String,session:String,key:Data)]()
+        for source in sources {
+            if let identity=identities[Data(source.id.utf8)] {
+                wanted[try identity.key.digest]=(source.id,source.session,Data(SHA256.hash(data:try SyncIdentityCatalog.keyFrame(.source,[.text(Data(source.id.utf8))]))))
+            }
+        }
+        guard !wanted.isEmpty else {return [:]}
+        let digests=Array(wanted.keys),row=try db.statement("SELECT object_digest,local_key,token FROM personal_sync_version_sessions WHERE object_digest IN ("+Array(repeating:"?",count:digests.count).joined(separator:",")+")");defer {sqlite3_finalize(row)}
+        for (index,digest) in digests.enumerated() {db.bind(row,Int32(index+1),digest)}
+        var result=[Data:SyncSessionToken](),code=sqlite3_step(row)
+        while code==SQLITE_ROW {
+            try Task.checkCancellation()
+            guard let source=wanted[db.text(row,0)],sqlite3_column_type(row,1)==SQLITE_BLOB,sqlite3_column_bytes(row,1)==32,let key=sqlite3_column_blob(row,1),Data(bytes:key,count:32)==source.key,
+                  sqlite3_column_type(row,2)==SQLITE_BLOB,(1...4096).contains(sqlite3_column_bytes(row,2)),let pointer=sqlite3_column_blob(row,2) else {throw OSwindError.database("Legacy public recording binding differs")}
+            let bytes=Data(bytes:pointer,count:Int(sqlite3_column_bytes(row,2))),token=try JSONDecoder().decode(SyncSessionToken.self,from:bytes)
+            try RecordingSessionContinuity.validate(native:source.session,token:token)
+            guard try SyncProtocolLimits.encode(token)==bytes else {throw OSwindError.database("Legacy public recording binding is not canonical")}
+            result[Data(source.id.utf8)]=token;code=sqlite3_step(row)
+        }
+        guard code==SQLITE_DONE else {throw db.error()};return result
+    }
     func sessionBinding(localID:String,admit:(Memory)throws->Void)throws->SyncSessionToken? {
         try SyncChangeCapture.transaction(database) {
             try context();let identity=try mappedIdentity(.source,[.text(Data(localID.utf8))]),row=try currentRow(identity)
@@ -545,11 +576,21 @@ struct SyncVersionStore {
             guard let session=memory.audioSessionID else {return nil}
             try admit(memory);try context();guard try currentRow(identity).encoded()==row.encoded() else {throw OSwindError.invalid("Sync session source changed during admission")}
             let binding=try database.statement("SELECT local_key,token FROM personal_sync_version_sessions WHERE object_digest=?");defer {sqlite3_finalize(binding)};database.bind(binding,1,try identity.key.digest);let status=sqlite3_step(binding)
+            var bound:SyncSessionToken?
             if status==SQLITE_ROW {
                 guard try blob(binding,0,maximum:32)==owner(identity).1 else {throw OSwindError.invalid("Sync session local key differs")}
                 let encoded=try blob(binding,1,maximum:4096),token=try JSONDecoder().decode(SyncSessionToken.self,from:encoded);try token.validate();guard try SyncProtocolLimits.encode(token)==encoded else {throw OSwindError.invalid("Noncanonical sync session binding")}
-                if session==token.localProjection {return token}
+                try RecordingSessionContinuity.validate(native:session,token:token);bound=token
             }else {guard status==SQLITE_DONE else {throw database.error()}}
+            let group=try RecordingSessionContinuity.rawSessionTokens([(localID,session)],db:database)[Data(localID.utf8)]
+            if let saved=try RecordingSessionContinuity.tokens([(localID,session)],db:database)[Data(localID.utf8)] {
+                guard group==nil || group==saved else {throw OSwindError.invalid("Native session has conflicting public continuity")}
+                guard bound==nil || bound==saved else {throw OSwindError.invalid("Recording session continuity and native binding differ")};return saved
+            }
+            if let bound {
+                guard group==nil || group==bound else {throw OSwindError.invalid("Native session binding and public continuity differ")};return bound
+            }
+            if let group {return group}
             guard !(session.hasPrefix("sync-") && session.utf8.count==106) else {throw OSwindError.unavailable("Original sync session binding is unavailable; do not rehash a peer projection")}
             return nil
         }

@@ -145,13 +145,15 @@ extension RoutineDatabase {
             if try eraseCount("SELECT EXISTS(SELECT 1 FROM memories n INDEXED BY memory_recording_names_v1 WHERE n.kind='recording-metadata' AND \(selector)='session')")==1 {
                 try RecordingRelationshipIndexes.ensureSessions(self)
                 let session=RecordingRelationshipIndexes.sessionID("a")
+                try RecordingSessionErasureAliases.prepare(self)
                 try execute("""
                 INSERT OR IGNORE INTO temp.erasure_ids
                 SELECT n.id FROM memories n INDEXED BY memory_recording_names_v1 WHERE n.kind='recording-metadata' AND \(selector)='session'
-                AND EXISTS(SELECT 1 FROM memories a INDEXED BY memory_recording_sessions_v1 JOIN temp.erasure_ids e ON e.id=a.id
-                    WHERE a.kind='audio' AND \(session)=\(target) COLLATE BINARY)
-                AND NOT EXISTS(SELECT 1 FROM memories a INDEXED BY memory_recording_sessions_v1 WHERE a.kind='audio' AND \(session)=\(target) COLLATE BINARY
-                    AND a.id NOT IN (SELECT id FROM temp.erasure_ids))
+                AND EXISTS(SELECT 1 FROM temp.erasure_recording_session_aliases_v1 linked
+                    WHERE \(target) COLLATE BINARY IN (linked.native_id,linked.wire_id)
+                    AND NOT EXISTS(SELECT 1 FROM memories a INDEXED BY memory_recording_sessions_v1 WHERE a.kind='audio'
+                        AND \(session) COLLATE BINARY IN (linked.native_id,linked.wire_id)
+                        AND a.id NOT IN (SELECT id FROM temp.erasure_ids)))
                 """)
             }
         }

@@ -41,7 +41,7 @@ extension SyncIncomingSourceTests {
         XCTAssertEqual(hits.count,1);XCTAssertEqual(hits.first?.id,scope.id);XCTAssertNotEqual(scope.id,"legacy");XCTAssertEqual(hits.first?.memory.evidenceHash,scope.revision)
         try drain(b,bc)
     }
-    func testRecordingScopedRunPreservesQuietRestoreAndRefusesLostSessionProvenance()throws {
+    func testRecordingScopedRunPreservesRecoveredProofAndRefusesTrulyMissingSessionProvenance()throws {
         for single in [false,true] {
             let suffix=single ? "single":"session"
             let (a,ac)=try endpoint("run-producer-"+suffix,producerID),(b,bc)=try endpoint("run-receiver-"+suffix,receiverID)
@@ -71,17 +71,26 @@ extension SyncIncomingSourceTests {
                 _=try SyncChangeCapture.activate(db);let catalog=try SyncIdentityCatalog.install(db),journal=try SyncJournal.install(database:db,replica:"00000000-0000-0000-0000-000000006109",group:group,epoch:epoch)
                 return try SyncVersionStore.install(catalog:catalog,journal:journal)
             }
-            if !single {
-                XCTAssertThrowsError(try drain(restored,fresh)) {error in
-                    XCTAssertTrue(error.localizedDescription.contains("Original sync session binding is unavailable"),"Expected explicit original-provenance refusal: \(error)")
-                }
-                XCTAssertEqual(try restored.routineRuns().first?.filter.recordingScope,retained)
-                continue
-            }
             try drain(restored,fresh)
             let forwardedOperation=try XCTUnwrap(fresh.journal.outbox().first {$0.key.kind == .routineRun}),forwarded=try packet(forwardedOperation,fresh)
             XCTAssertEqual(try fresh.resolve(forwarded.identity,content:nil,admit:{_ in}).encoded(),try forwarded.encoded())
             let localRun=try XCTUnwrap(restored.routineRuns().first);XCTAssertEqual(localRun.filter.recordingScope,retained)
+            if !single {
+                // This second restore deliberately removes only public session
+                // proof. It must still refuse; a retained opaque ID is not proof.
+                let missingRoot=root.appendingPathComponent("restored-proofless-session")
+                _=try LibraryBackup.restore(archive,to:missingRoot)
+                let proofless=try MemoryStore(root:missingRoot);defer {try? proofless.close()}
+                let missing=try proofless.withRoutineDatabase {db in
+                    try SyncChangeCapture.transaction(db) {try db.execute("DELETE FROM recording_session_continuity")}
+                    _=try SyncChangeCapture.activate(db);let catalog=try SyncIdentityCatalog.install(db),journal=try SyncJournal.install(database:db,replica:"00000000-0000-0000-0000-000000006110",group:group,epoch:epoch)
+                    return try SyncVersionStore.install(catalog:catalog,journal:journal)
+                }
+                XCTAssertThrowsError(try drain(proofless,missing)) {error in
+                    XCTAssertTrue(error.localizedDescription.contains("Original sync session binding is unavailable"),"Expected explicit missing-provenance refusal: \(error)")
+                }
+                XCTAssertEqual(try proofless.routineRuns().first?.filter.recordingScope,retained)
+            }
         }
     }
 }

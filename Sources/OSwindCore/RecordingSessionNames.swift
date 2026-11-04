@@ -33,21 +33,22 @@ public extension MemoryStore {
                     // One bound JSON argument avoids variable-count limits. Each
                     // correlated index probe returns at most one row: even a
                     // session with many conflicting names stays bounded at two.
-                    let encoded=try JSONEncoder().encode(representatives.map {[$0.memoryID,$0.revision,$0.recordingID,$0.sessionKey]})
+                    let aliases=try RecordingSessionAliases.wireIDs(representatives.map {($0.memoryID,$0.recordingID)},db:db)
+                    let encoded=try JSONEncoder().encode(representatives.map {[$0.memoryID,$0.revision,$0.recordingID,$0.sessionKey,aliases[Data($0.memoryID.utf8)]]})
                     let rows=try db.statement("""
                     WITH wanted AS (SELECT json_extract(value,'$[0]') AS memory_id,
                         json_extract(value,'$[1]') AS revision,json_extract(value,'$[2]') AS recording_id,
-                        json_extract(value,'$[3]') AS session_key FROM json_each(?))
+                        json_extract(value,'$[3]') AS session_key,json_extract(value,'$[4]') AS wire_id FROM json_each(?))
                     SELECT w.revision,w.recording_id,w.session_key,s.revision,s.grouped,s.recording_id,s.app,s.bundle_id,s.title,s.url,
                         first.memory_id,first.name,first.app,first.bundle_id,second.memory_id,second.name,second.app,second.bundle_id
                     FROM wanted w LEFT JOIN recorded_meeting_sources s ON s.memory_id=w.memory_id
                     LEFT JOIN recorded_meeting_details first ON first.memory_id=(
                         SELECT memory_id FROM recorded_meeting_details INDEXED BY recorded_meeting_details_scope
-                        WHERE selector='session' AND scope_id=w.recording_id COLLATE BINARY AND evidence_revision IS NULL
+                        WHERE selector='session' AND scope_id COLLATE BINARY IN (w.recording_id,w.wire_id) AND evidence_revision IS NULL
                         ORDER BY memory_id COLLATE BINARY LIMIT 1)
                     LEFT JOIN recorded_meeting_details second ON second.memory_id=(
                         SELECT memory_id FROM recorded_meeting_details INDEXED BY recorded_meeting_details_scope
-                        WHERE selector='session' AND scope_id=w.recording_id COLLATE BINARY AND evidence_revision IS NULL
+                        WHERE selector='session' AND scope_id COLLATE BINARY IN (w.recording_id,w.wire_id) AND evidence_revision IS NULL
                         ORDER BY memory_id COLLATE BINARY LIMIT 1 OFFSET 1)
                     """)
                     defer {sqlite3_finalize(rows)};db.bind(rows,1,String(decoding:encoded,as:UTF8.self))

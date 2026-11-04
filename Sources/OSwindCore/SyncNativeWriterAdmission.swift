@@ -72,6 +72,7 @@ final class SyncNativeWriterAdmission {
                 let verified=try SyncDeliveryAnchor.nativeWriterProof(library:library,db:db,environment:environment)
                 if version==34 {try self.installGuards(db,replacingLegacy:true)}
                 else {try Self.requireGuards(db);try self.epoch.validate(db);try self.epoch.adopt(db)}
+                try Self.extendRecordingSessionContinuity(db)
                 return verified
             }
             schemaCookie=try db.eraseCount("PRAGMA schema_version")
@@ -291,6 +292,23 @@ final class SyncNativeWriterAdmission {
             result[name]="CREATE TRIGGER \(name) BEFORE \(op.uppercased()) ON store_metadata WHEN \(predicate) AND oswind_native_sync_membership_v1()<>1 BEGIN SELECT RAISE(ABORT,'Membership metadata requires its saved operation owner'); END"
         }}
         return result
+    }
+    /// Only a verified native open may extend guards for these two new public
+    /// provenance tables. Existing or partial guards are never repaired here.
+    private static func extendRecordingSessionContinuity(_ db:RoutineDatabase)throws {
+        if try RecordingSessionContinuity.available(db) {return}
+        try requireGuards(db)
+        let version=try db.eraseCount("PRAGMA user_version"),before=try guards(db,membership:version==membershipSchemaVersion)
+        try RecordingSessionContinuity.install(db)
+        let after=try guards(db,membership:version==membershipSchemaVersion)
+        let added=Set(after.keys).subtracting(before.keys)
+        let expected=Set(["recording_session_continuity","recording_session_continuity_state"].flatMap {table in ["insert","update","delete"].map {"sync_native_writer_\(table)_\($0)"}})
+        guard added==expected else {throw OSwindError.invalid("Recording session continuity native guard extension differs")}
+        for name in added.sorted() {
+            guard try db.eraseCount("SELECT COUNT(*) FROM sqlite_master WHERE name='\(name)'")==0 else {throw OSwindError.invalid("Recording session continuity native guard already exists")}
+            try db.execute(after[name]!)
+        }
+        try requireGuards(db)
     }
     private static func requireGuards(_ db:RoutineDatabase,legacy:Bool=false)throws {
         let version=try db.eraseCount("PRAGMA user_version")

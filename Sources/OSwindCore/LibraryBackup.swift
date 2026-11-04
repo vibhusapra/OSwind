@@ -49,6 +49,7 @@ final class BackupDataReader {
     init(_ url: URL) throws {
         db = try BackupDatabase(url)
         schema = Int(try db.integer("PRAGMA user_version"))
+        try RecordingSessionContinuity.checkAccounting(RoutineDatabase(handle:db.handle!))
         guard (6...MemoryStore.maximumSupportedSchemaVersion).contains(schema) else { throw BackupFileError.invalid("Unsupported backup database schema") }
         for name in ["memories","chat_sessions","chat_turns","chat_sources","semantic_vectors","semantic_passages","passage_manifests"] { try db.requireTable(name) }
         if schema>=13 {for name in ["routines","routine_runs"] {try db.requireTable(name)}}

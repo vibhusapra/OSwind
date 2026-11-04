@@ -117,7 +117,14 @@ struct SyncSourceBody:Codable,Equatable,Sendable {
         transcript=speech
         if let sessionBinding {
             try sessionBinding.validate()
-            guard memory.audioSessionID.map({Data($0.utf8)})==Data(sessionBinding.localProjection.utf8) else {throw OSwindError.invalid("Sync audio session projection/binding differs")}
+            guard let native=memory.audioSessionID else {throw OSwindError.invalid("Sync audio session projection/binding differs")}
+            if Data(native.utf8) != Data(sessionBinding.localProjection.utf8) {
+                // Returning a peer edit can retain the creator's raw native
+                // ID. Its existing binding must still be this exact source
+                // origin's token; opaque projections never enter this branch.
+                guard !(native.hasPrefix("sync-") && native.utf8.count==106),
+                      try SyncSessionToken(origin:origin,localID:native)==sessionBinding else {throw OSwindError.invalid("Sync audio session projection/binding differs")}
+            }
             audioSession=sessionBinding
         } else {audioSession=try memory.audioSessionID.map {try SyncSessionToken(origin:origin,localID:$0)}}
         display=memory.display;regions=memory.regions;favorite=memory.favorite;tags=memory.tags;self.media=media.sorted {$0.role.rawValue<$1.role.rawValue}
