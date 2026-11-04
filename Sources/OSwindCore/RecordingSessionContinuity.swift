@@ -6,10 +6,13 @@ import CSQLite
 /// refuse re-export of an opaque peer session, never infer a new namespace.
 /// Built-in SQL triggers invalidate it for compatible native source writers.
 enum RecordingSessionContinuity {
-    static let defaultBudget=8*1024*1024,maximumBudget=32*1024*1024
+    // Per-source public proof must accommodate a long audio history. This is
+    // an accounting ceiling, not a preallocation of memory or media storage.
+    static let defaultBudget=128*1024*1024,maximumBudget=512*1024*1024
+    private static let legacyMaximumBudget=32*1024*1024
     private static let charge="160+length(CAST(new.memory_id AS BLOB))+length(new.native_session)+length(new.token)"
     static let schemas:[String:String]=[
-        "recording_session_continuity_state":"CREATE TABLE recording_session_continuity_state(singleton INTEGER PRIMARY KEY CHECK(singleton=1),used_bytes INTEGER NOT NULL CHECK(used_bytes>=0),budget INTEGER NOT NULL CHECK(budget BETWEEN 1 AND 33554432 AND used_bytes<=budget))",
+        "recording_session_continuity_state":"CREATE TABLE recording_session_continuity_state(singleton INTEGER PRIMARY KEY CHECK(singleton=1),used_bytes INTEGER NOT NULL CHECK(used_bytes>=0),budget INTEGER NOT NULL CHECK(budget BETWEEN 1 AND 536870912 AND used_bytes<=budget))",
         "recording_session_continuity":"CREATE TABLE recording_session_continuity(memory_id TEXT PRIMARY KEY REFERENCES memories(id) ON DELETE CASCADE CHECK(length(CAST(memory_id AS BLOB)) BETWEEN 1 AND 65536),native_session BLOB NOT NULL CHECK(typeof(native_session)='blob' AND length(native_session) BETWEEN 1 AND 32768),token BLOB NOT NULL CHECK(typeof(token)='blob' AND length(token) BETWEEN 1 AND 4096),checksum TEXT NOT NULL CHECK(length(checksum)=64)) WITHOUT ROWID",
         "recording_session_continuity_session":"CREATE INDEX recording_session_continuity_session ON recording_session_continuity(native_session,token,memory_id)",
         "recording_session_continuity_budget":"CREATE TRIGGER recording_session_continuity_budget BEFORE INSERT ON recording_session_continuity BEGIN SELECT CASE WHEN (SELECT used_bytes+\(charge)>budget FROM recording_session_continuity_state WHERE singleton=1) THEN RAISE(ABORT,'Recording session continuity metadata is full') END; END",
@@ -21,18 +24,23 @@ enum RecordingSessionContinuity {
     ]
     /// Read-only and bounded by the fixed schema. Never install from a read.
     static func available(_ db:RoutineDatabase)throws->Bool {
-        var found=0
+        var found=0,storedMaximum=maximumBudget
         for (name,sql) in schemas {
             let row=try db.statement("SELECT sql FROM sqlite_master WHERE name=?");defer {sqlite3_finalize(row)};db.bind(row,1,name)
             let code=sqlite3_step(row)
-            if code==SQLITE_ROW {guard db.text(row,0)==sql else {throw OSwindError.database("Recording session continuity protection differs")};found+=1}
+            if code==SQLITE_ROW {
+                let actual=db.text(row,0)
+                if name=="recording_session_continuity_state",actual==sql.replacingOccurrences(of:"536870912",with:"33554432") {storedMaximum=legacyMaximumBudget}
+                else {guard actual==sql else {throw OSwindError.database("Recording session continuity protection differs")}}
+                found+=1
+            }
             else {guard code==SQLITE_DONE else {throw db.error()}}
         }
         guard found==0 || found==schemas.count else {throw OSwindError.database("Recording session continuity protection is incomplete")}
         guard found>0 else {return false}
         let row=try db.statement("SELECT used_bytes,budget FROM recording_session_continuity_state WHERE singleton=1");defer {sqlite3_finalize(row)}
         guard sqlite3_step(row)==SQLITE_ROW,sqlite3_column_type(row,0)==SQLITE_INTEGER,sqlite3_column_type(row,1)==SQLITE_INTEGER,
-              sqlite3_column_int64(row,0)>=0,sqlite3_column_int64(row,0)<=sqlite3_column_int64(row,1),(1...Int64(maximumBudget)).contains(sqlite3_column_int64(row,1)) else {throw OSwindError.database("Recording session continuity budget differs")}
+              sqlite3_column_int64(row,0)>=0,sqlite3_column_int64(row,0)<=sqlite3_column_int64(row,1),(1...Int64(storedMaximum)).contains(sqlite3_column_int64(row,1)) else {throw OSwindError.database("Recording session continuity budget differs")}
         return true
     }
     static func install(_ db:RoutineDatabase)throws {

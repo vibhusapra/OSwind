@@ -158,6 +158,23 @@ final class RecordingSessionContinuityTests:XCTestCase {
             XCTAssertThrowsError(try RecordingSessionContinuity.tokens([(memory.id,memory.audioSessionID!)],db:db))
         }
     }
+    func testActualEarlierPublicArchiveRestoresItsTokensWithCurrentCapacity()throws {
+        guard let path=ProcessInfo.processInfo.environment["OSWIND_TEST_RECORDING_PUBLIC_ARCHIVE"] else {throw XCTSkip("Supply an actual preserved earlier public-proof archive; do not synthesize its schema")}
+        let archive=URL(fileURLWithPath:path),review=try LibraryBackup.inspect(archive,workspaceParent:root),original=try BackupDatabase(archive.appendingPathComponent("memory.sqlite"));defer {original.close()}
+        let db=RoutineDatabase(handle:original.handle!)
+        XCTAssertEqual(try db.eraseCount("SELECT budget FROM recording_session_continuity_state"),8*1024*1024)
+        XCTAssertEqual(try db.eraseCount("SELECT COUNT(*) FROM recording_session_continuity"),1)
+        let destination=root.appendingPathComponent("restored-earlier-public")
+        _=try LibraryBackup.restore(archive,to:destination,expectedFingerprint:review.archiveFingerprint)
+        let restored=try MemoryStore(root:destination);defer {try? restored.close()}
+        let memory=try XCTUnwrap(restored.get("owned-audio")),token=try SyncSessionToken(origin:origin,localID:XCTUnwrap(memory.audioSessionID))
+        try restored.withRoutineDatabase {db in
+            XCTAssertEqual(try db.eraseCount("SELECT budget FROM recording_session_continuity_state"),RecordingSessionContinuity.defaultBudget)
+            XCTAssertEqual(try RecordingSessionContinuity.tokens([(memory.id,memory.audioSessionID!)],db:db)[Data(memory.id.utf8)],token)
+            XCTAssertEqual(try db.eraseCount("SELECT enabled FROM personal_sync_capture"),0)
+            XCTAssertEqual(try db.eraseCount("SELECT COUNT(*) FROM sqlite_master WHERE name IN ('personal_sync_identities','personal_sync_version_sessions')"),0)
+        }
+    }
     func testReviewedRestorePreservesOnlyPublicContinuityAndNativeEvidence()throws {
         let memory=try audio(),token=try retain(memory),evidence=memory.evidenceHash
         let archive=root.appendingPathComponent("public-session.oswindbackup"),receipt=try LibraryBackup.create(store:store,destination:archive),destination=root.appendingPathComponent("restored")
