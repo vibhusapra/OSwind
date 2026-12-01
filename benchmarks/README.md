@@ -1,5 +1,12 @@
 # Benchmark protocol and results
 
+[Query-matched OCR regions](query-image-highlights-v1.json), runtime `751a717`: selected 85 methods pass in Debug/optimized/TSan with zero skips/failures/races. Actual Vision on authored pixels, three reviewed native sample modes, 135 bounded warm selection samples and fresh canonical/signature/CLI/ZIP package checks pass. No full-current-suite, drawing/capture/energy or competitor claim. [Scope](../docs/QUERY-IMAGE-HIGHLIGHTS.md).
+
+[Chrome-first private-window proof](browser-private-proof-v1.json), runtime `31b44d0`: whole Debug 2,979 passed / 203 skipped, focused 191 passed / one skipped each in three builds, zero failures/races. Current actual native Debug/TSan 3 passed / 3 skipped each: private/hidden/minimized and real-lock refusal pass; unlocked normal proof/capture remain unqualified. [Scope](../docs/BROWSER-PRIVATE-PROOF-WIP.md).
+
+[Recording name query budget](recording-name-query-budget-v1.json), runtime `c16ddee`: unchanged 12-statement test now observes 9/12/12/12 statements across authored densities; selected sanitizer and actual matched optimized warm component evidence retained. Published head f508a61 passes all three hosted jobs. Older 33-statement failure stays retained; no energy or overall ranking claim.
+
+
 [Recording session transport](recording-session-transport-v1.json), runtime `5eac92b`: whole optimized 2,946 passed / 192 skipped / 0 failed. Sanitizer selection: broad 962 passed / 23 skipped / 10 fixture-setup failures; corrected ten unchanged methods passed on the same engine without rebuild, zero race reports. Original failed setup/launch and interrupted attempts are retained; corrected methods use the same actual engine without rebuild. Fresh ad-hoc package passes CLI/code/signature/ZIP checks. This is software qualification, not a competitor-performance or full-v0 result. [Scope and open gates](../docs/RECORDING-DETAILS-WIP.md).
 
 

@@ -1,5 +1,16 @@
 # OSwind delivery ledger
 
+## 2026-12-01 — query-specific OCR line highlights
+
+Runtime `751a717` adds Search matches / All OCR controls to screenshots, guarded semantic image previews and sampled replay. Existing line regions use shared lexical matching; no-match states and bounded/invalid metadata are explicit. Utility selection and exact-input publication suppress stale query/frame results. **85 selected methods pass in Debug, optimized and TSan, zero skips/failures/races**, including actual native Vision on authored pixels and source/image/replay regressions. Ten behavioral methods are new; a separate opt-in measurement method passes on the same optimized engine.
+
+All 135 timed samples remain: matching medians 0.405 ms at 200 regions and 3.711 ms at2,000; the 100,000-region input is intentionally prefix-limited (7.541 ms), not full-array or drawing performance. Six native inspector scenes render; three representative modes are reviewed. The fresh normal ad-hoc app passes canonical products, exact note-ID search and every-file ZIP/signature round trip. First incomplete scope of 49 methods, same-engine 36-method App follow-up and first sample UI issues remain retained. F024 stays partial; natural interactive/device, full-current-suite, energy, full parity and ranking gates remain open. [Details](QUERY-IMAGE-HIGHLIGHTS.md) · [Qualification](../benchmarks/query-image-highlights-v1.json) · [Raw evidence](../benchmarks/query-image-highlights-raw-v1.zip).
+
+
+## PR #167 hosted follow-up (exact head 3319811)
+
+The recording job passes 201 methods / two skips and the benchmark-harness job passes. The main hosted suite has one entity-navigation media-admission-lock failure, retained for diagnosis; the local complete Debug run remains separately successful. The new browser job was cancelled before execution because GitHub could not allocate a Mac runner, with an explicit capacity annotation. The isolated retry passes both 192-method Debug/TSan selections (191 passed / one skipped each) and both log reviewers. GitHub carries the original native failure forward with its original timestamps; no all-green hosted claim is made. The query-highlight selection does not resolve the parent failure.
+
 ## 2026-12-01 — Chrome-first browser proof; native unlocked capture remains open
 
 Runtime `31b44d0` requires fresh signed Chrome mode/process/physical-window proof before live browser capture by default. Unknown or unsupported recognized browsers skip; positively observed private mode vetoes the process. Snapshot/replay/text/clipboard/audio admission and strict settings migration are covered. Whole Debug **2,979 passed / 203 skipped / zero failed** (3,182 defined); focused Debug, optimized and TSan each **191 passed / one skipped / zero failed**, zero races. Four later native condition methods were tested separately against unchanged production inputs.

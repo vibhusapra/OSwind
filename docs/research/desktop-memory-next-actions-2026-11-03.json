@@ -52,7 +52,7 @@
     },
     "F024": {
       "kind": "implementation and native UX",
-      "next": "Finish query-only OCR box selection and verify clicked highlights, copy and source reopening against actual matched text/frame identity under current privacy and source revisions."
+      "next": "Exercise matching, no-match and All OCR through the normal app while changing real image/replay sources; confirm source deletion/privacy departure, Copy/link and sustained interaction. Keep line-level versus word-level bounds explicit."
     },
     "F028": {
       "kind": "optional provider integration",

@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "width": 1600,
+      "vendors": 24,
+      "requirements": 83,
+      "partial": 45,
+      "byok": 7,
+      "overflow": {
+        "document": 1600,
+        "viewport": 1600
+      },
+      "pageErrors": [],
+      "scope": "Actual headless layout and filters, no native capture or competitor runtime claims."
+    },
+    {
+      "width": 390,
+      "vendors": 24,
+      "requirements": 83,
+      "partial": 45,
+      "byok": 7,
+      "overflow": {
+        "document": 390,
+        "viewport": 390
+      },
+      "pageErrors": [],
+      "scope": "Actual headless layout and filters, no native capture or competitor runtime claims."
+    }
+  ],
+  "reportSHA256": "dcbe70814de0518877340156355c85a7d7233ccfe02addd1c286bb97bed57944",
+  "manualVisualReview": "Both current desktop and narrow sections inspected after spacing correction: readable wrapping without overlap or horizontal clipping. Functional filters and counts pass.",
+  "screenshots": [
+    {
+      "path": "docs/research/query-highlights-1600.png",
+      "sha256": "b5e5ae78f9037fd1376c95e8dbaa9c3cf8f79c4882970f4dd6d4c47e3ad97025"
+    },
+    {
+      "path": "docs/research/query-highlights-390.png",
+      "sha256": "fe7d4df26a14dc97d6ee710845d2e146f829e97d23069430500432cf7a7de94b"
+    }
+  ]
+}

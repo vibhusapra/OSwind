@@ -1,0 +1,210 @@
+{
+  "format": "oswind-query-image-highlights-v1",
+  "runtimeSource": "751a7176b35e561800e46e79eb504c2932150383",
+  "baseSource": "33198112e91e252cee0d3ad6243d47f315cb6dd5",
+  "checkedDate": "2026-12-01",
+  "feature": "F024",
+  "featureStatus": "partial",
+  "scope": "Query-matched existing OCR line regions in retained screenshots, semantic image previews and sampled replay, explicit All OCR, bounded utility selection and exact-input asynchronous publication. No generated word coordinates or semantic-match fallback.",
+  "selectedQualifications": {
+    "focused-debug-v3": {
+      "defined": 85,
+      "counts": {
+        "passed": 85,
+        "skipped": 0,
+        "failed": 0
+      },
+      "logSHA256": "6b8596bcdcdeee05d9717ca838d9f41210ed80db82bf41bd729c84baa865bfca"
+    },
+    "focused-tsan-v1": {
+      "defined": 85,
+      "counts": {
+        "passed": 85,
+        "skipped": 0,
+        "failed": 0
+      },
+      "logSHA256": "e28ea876cbae4892790659b224458968d9cfcab2606bc6b1f8a05a17a0da192e"
+    },
+    "focused-optimized-v1": {
+      "defined": 85,
+      "counts": {
+        "passed": 85,
+        "skipped": 0,
+        "failed": 0
+      },
+      "logSHA256": "e66b89cca6fcfb1dee2bf6dc59ee2b61d37d4a88e65034bd731eefb5c148e61a"
+    },
+    "optimized-performance-v1": {
+      "defined": 1,
+      "counts": {
+        "passed": 1,
+        "skipped": 0,
+        "failed": 0
+      },
+      "logSHA256": "d121148275ea1827d35bcb864212f2ea0910f027d7e1f0657fcf331192ffe260"
+    }
+  },
+  "threadSanitizerRaceWarnings": 0,
+  "host": {
+    "OS": "26.6.2",
+    "architecture": "arm64",
+    "hw.model": "Mac17,6",
+    "machdep.cpu.brand_string": "Apple M5 Max",
+    "hw.ncpu": "18",
+    "hw.memsize": "137438953472"
+  },
+  "currentWholeSuiteExecution": false,
+  "newBehavioralMethods": 10,
+  "optionalMeasurementMethods": 1,
+  "limits": {
+    "scanRegions": 4096,
+    "textPerRegionUTF16": 8192,
+    "totalScannedUTF16": 1048576,
+    "queryUTF16": 2048,
+    "drawnBoxes": 256,
+    "boundedOrInvalidData": "Explicit omitted-region/no-match-in-inspected-text wording; not a claim the complete source has no match."
+  },
+  "warmSelection": {
+    "source": "Warm pure lexical OCR-region selection on authored arrays already in memory. Shared-host wall time; excludes hydration, SwiftUI layout, pixel acquisition, energy and competitor runtime.",
+    "summaries": [
+      {
+        "regions": 200,
+        "mode": "matching",
+        "medianMS": 0.4045,
+        "p95NearestRankMS": 0.410333,
+        "minimumMS": 0.391083,
+        "maximumMS": 0.410333,
+        "observations": 15,
+        "drawn": 20,
+        "scanLimited": false
+      },
+      {
+        "regions": 200,
+        "mode": "absent",
+        "medianMS": 0.3765,
+        "p95NearestRankMS": 0.441167,
+        "minimumMS": 0.358417,
+        "maximumMS": 0.441167,
+        "observations": 15,
+        "drawn": 0,
+        "scanLimited": false
+      },
+      {
+        "regions": 200,
+        "mode": "all",
+        "medianMS": 0.001166,
+        "p95NearestRankMS": 0.00125,
+        "minimumMS": 0.001125,
+        "maximumMS": 0.00125,
+        "observations": 15,
+        "drawn": 200,
+        "scanLimited": false
+      },
+      {
+        "regions": 2000,
+        "mode": "matching",
+        "medianMS": 3.710792,
+        "p95NearestRankMS": 3.870625,
+        "minimumMS": 3.51,
+        "maximumMS": 3.870625,
+        "observations": 15,
+        "drawn": 200,
+        "scanLimited": false
+      },
+      {
+        "regions": 2000,
+        "mode": "absent",
+        "medianMS": 3.725292,
+        "p95NearestRankMS": 3.862042,
+        "minimumMS": 3.556292,
+        "maximumMS": 3.862042,
+        "observations": 15,
+        "drawn": 0,
+        "scanLimited": false
+      },
+      {
+        "regions": 2000,
+        "mode": "all",
+        "medianMS": 0.007542,
+        "p95NearestRankMS": 0.007625,
+        "minimumMS": 0.0075,
+        "maximumMS": 0.007625,
+        "observations": 15,
+        "drawn": 256,
+        "scanLimited": false
+      },
+      {
+        "regions": 100000,
+        "mode": "matching",
+        "medianMS": 7.54125,
+        "p95NearestRankMS": 7.946083,
+        "minimumMS": 7.275875,
+        "maximumMS": 7.946083,
+        "observations": 15,
+        "drawn": 256,
+        "scanLimited": true
+      },
+      {
+        "regions": 100000,
+        "mode": "absent",
+        "medianMS": 7.49825,
+        "p95NearestRankMS": 7.715834,
+        "minimumMS": 7.158833,
+        "maximumMS": 7.715834,
+        "observations": 15,
+        "drawn": 0,
+        "scanLimited": true
+      },
+      {
+        "regions": 100000,
+        "mode": "all",
+        "medianMS": 0.01475,
+        "p95NearestRankMS": 0.014834,
+        "minimumMS": 0.013916,
+        "maximumMS": 0.014834,
+        "observations": 15,
+        "drawn": 256,
+        "scanLimited": true
+      }
+    ],
+    "actualOptimizedEngineFrozenAndUnchanged": true,
+    "measuredSamples": 135,
+    "warmupsPerCase": 2,
+    "measurementSHA256": "02b04410ae6806fb15a1d16bd0e1f3ead6687d5fc28c2f66a09fdf2360da9e53"
+  },
+  "nativeSampleUI": {
+    "rendered": 6,
+    "manuallyReviewed": {
+      "reviewed": [
+        "QueryOCRMatches-light",
+        "QueryOCRAll-dark",
+        "QueryOCRNoMatch-light"
+      ],
+      "result": "Expected target line alone, all-row outlines, and honest no-match state visible; light/dark controls readable without overlap. Lower source content continues within the existing scroll viewport.",
+      "otherThreeImages": "Rendered successfully, not separately manually inspected."
+    },
+    "actualDebugProductSHA256": "00390ac01ddd86614309a9ad917506a04f7b695c9d7b665a82076a964e49bfcb",
+    "scope": "Actual native source inspector on authored CoreText pixels and native Vision observations, isolated libraries, no desktop read."
+  },
+  "retainedCorrections": {
+    "firstSelection": "49 core methods passed, wrapper refused qualification because the App namespace was omitted. Missing36 App methods passed on the same byte-checked engine, then final complete85 selections passed.",
+    "firstUI": "Original six v1 renders retained locally; representative match render exposed singular-label and fixture status issues. Corrected v2 scenes retain actual own-store unchecked status."
+  },
+  "package": {
+    "archiveBytes": 25690021,
+    "archiveSHA256": "44de98dbe8dd32e9760e6dc53a8ace914cdf431d30a55492e087e7d2b5bc08e6",
+    "ownCanonicalProductsAndStrictAdHocSignature": true,
+    "exactAuthoredNoteIDSearch": true,
+    "everyFileZIPAndSignatureRoundTrip": true,
+    "notarized": false
+  },
+  "rawEvidence": {
+    "path": "query-image-highlights-raw-v1.zip",
+    "bytes": 1818739,
+    "sha256": "55e786b2645c23ff03d5ebe979eb4f07845ad4a6ab999c22aa1210ce2f7e9d47",
+    "files": 114,
+    "credentialPatternHits": 0,
+    "excluded": "Engines, model weights, user libraries and unrelated private references."
+  },
+  "remaining": "Word-level coordinates are not invented from line geometry. Natural interactive source/replay transitions, full-current-suite, physical capture/energy, whole-v0 parity and ranking remain separate gates."
+}
