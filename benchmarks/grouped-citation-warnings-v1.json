@@ -1,0 +1,72 @@
+{
+  "format": "oswind-grouped-citation-warnings-v1",
+  "runtimeSource": "7a6da31f2b70dca95473f585891d47597a104185",
+  "change": "Accept comma-separated source numbers with whitespace, preserving nil conversions so oversized numeric references cannot be silently discarded. Warning behavior only; original prompt, Apple guide, retrieval, provider configuration and all other AI bytes match preceding base.",
+  "newMethods": {
+    "syntacticControls": 6,
+    "retainedAnswerCorpusReplay": 1
+  },
+  "retainedAnswerSyntaxReplaysPerSelection": 72,
+  "red": {
+    "defined": 13,
+    "counts": {
+      "passed": 8,
+      "skipped": 0,
+      "failed": 5
+    },
+    "exitCode": 1,
+    "logSHA256": "b9518f9a141c149f8f62eda569ebec53e289e84a60c9f091050b9c54f6731614"
+  },
+  "redScope": "Six initial syntax-control methods plus seven preceding EvidenceText methods. Five methods fail with ten assertions before product change. Later72-answer replay is added after first65-method Debug pass; no claim that replay was part of the initial red run.",
+  "selected": {
+    "focused-debug-v2": {
+      "defined": 66,
+      "counts": {
+        "passed": 66,
+        "skipped": 0,
+        "failed": 0
+      },
+      "logSHA256": "10f71149564ca5843217844eb65b4da2ca58b69a7c9108bdc1f790f43689d14d",
+      "selectionComplete": true
+    },
+    "focused-optimized-v1": {
+      "defined": 66,
+      "counts": {
+        "passed": 66,
+        "skipped": 0,
+        "failed": 0
+      },
+      "logSHA256": "9754b11f3ebf04e182fee4776ac07dfc5bda0633bb63d30e3a1eaabcbd62c7cb",
+      "selectionComplete": true
+    }
+  },
+  "scopeGuard": {
+    "promptAppleGuideRetrievalProviderAndAllOtherAIBytesUnchanged": true,
+    "onlyChangedMethod": "AnswerEngine.citationWarnings",
+    "comparisonBase": "d57b9914423ca4dfac04e4eeaf51ca056154cf9e"
+  },
+  "package": {
+    "source": "7a6da31f2b70dca95473f585891d47597a104185",
+    "canonicalCodeStrictSignatureExactAuthoredIDAndEveryFileZipRoundTrip": true,
+    "archiveBytes": 25699582,
+    "archiveSHA256": "632262fb1081d444f18514225d4a6032bc81b967a5847d82e3b1149f3e5b3b4e",
+    "durableAppFiles": 34,
+    "durableAppHashAndSignatureVerified": true,
+    "notarized": false
+  },
+  "rawEvidence": {
+    "path": "benchmarks/grouped-citation-warnings-raw-v1.zip",
+    "bytes": 1049769,
+    "sha256": "590ebdd7d4dc87f8e4783da25126400457c29e93dea6c87d6597d49973efa688",
+    "files": 59,
+    "credentialPatternHits": 0
+  },
+  "limits": [
+    "Citation syntax/range warnings do not establish factual support, entity correctness, completeness, safety or absence of hallucination.",
+    "Unrecognized bracket syntax such as[1-3] or[1,x] is not treated as a valid comma group; this is not a universal reference grammar.",
+    "No new model inference, semantic accuracy score, new localTSan or whole-current-suite run for this patch. Existing source/evidence/lifecycle checks are selected, not full v0 or physical-device acceptance.",
+    "Rejected expanded guidance remains reverted. Its72 answers include retained factual/completeness failures and are replayed only for citation syntax.",
+    "No power, controlled latency, broad feature parity or competitor-ranking claim."
+  ],
+  "featureStatusesChanged": false
+}
