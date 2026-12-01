@@ -11,6 +11,56 @@ final class EvidenceTextTests: XCTestCase {
         XCTAssertTrue(AnswerEngine.citationWarnings("Insufficient evidence.",sourceCount:2).isEmpty)
         XCTAssertFalse(AnswerEngine.citationWarnings("Insufficient evidence, but the budget is $100.",sourceCount:2).isEmpty)
     }
+    func testGroupedCitationsFromRecordedConflictAnswerAreRecognized() {
+        let answer = "The ownership is recorded as Arun in one record, and Bea in another record [2, 3]."
+        XCTAssertTrue(AnswerEngine.citationWarnings(answer,sourceCount:3).isEmpty)
+    }
+    func testGroupedCitationsWithSeparateSingleReferencesAreRecognized() {
+        for answer in ["Owner [1,2]. Other fact [3].", "Owner [ 1, 2 ].", "Owner [1, 1].", "Owner [1,\n 2]."] {
+            XCTAssertTrue(AnswerEngine.citationWarnings(answer,sourceCount:3).isEmpty,answer)
+        }
+    }
+    func testGroupedOutOfRangeCitationIsNotHiddenByValidSingleReference() {
+        let warnings = AnswerEngine.citationWarnings("Fact [1]. Another claim [2, 99].",sourceCount:3)
+        XCTAssertEqual(warnings.count,1);XCTAssertTrue(warnings.first?.contains("outside") == true)
+    }
+    func testGroupedOverflowCitationIsNotSilentlyDropped() {
+        let answer = "Fact [1]. Another claim [2, " + String(repeating:"9",count:80) + "]."
+        let warnings = AnswerEngine.citationWarnings(answer,sourceCount:3)
+        XCTAssertEqual(warnings.count,1);XCTAssertTrue(warnings.first?.contains("outside") == true)
+    }
+    func testGroupedZeroAndEmptySourceRangeAreInvalid() {
+        for (answer,count) in [("Fact [0, 1].",3),("Fact [1, 2].",0)] {
+            let warnings = AnswerEngine.citationWarnings(answer,sourceCount:count)
+            XCTAssertEqual(warnings.count,1);XCTAssertTrue(warnings.first?.contains("outside") == true)
+        }
+    }
+    func testUnsupportedBracketTextStillRequiresCitation() {
+        for answer in ["No numbers [source].", "Malformed reference [1, x].", "Unsupported range [1-3]."] {
+            XCTAssertTrue(AnswerEngine.citationWarnings(answer,sourceCount:3).first?.contains("omitted") == true)
+        }
+    }
+    func testRetainedSeventyTwoModelAnswersHaveNoFalseCitationSyntaxWarnings() throws {
+        struct Observation:Decodable {
+            let profile:String,question:String,beforeText:String,candidateText:String
+            let sourceOrder:[String]
+        }
+        struct Corpus:Decodable {let sourceBasedEngineeringObservations:[Observation]}
+        let root=URL(fileURLWithPath:#filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let data=try Data(contentsOf:root.appendingPathComponent("benchmarks/answer-guidance-experiment-v1.json"))
+        let observations=try JSONDecoder().decode(Corpus.self,from:data).sourceBasedEngineeringObservations
+        XCTAssertEqual(observations.count,36)
+        XCTAssertEqual(Set(observations.map {$0.profile+"/"+$0.question}).count,36)
+        var checked=0
+        for observation in observations {
+            for answer in [observation.beforeText,observation.candidateText] {
+                XCTAssertFalse(answer.isEmpty)
+                XCTAssertTrue(AnswerEngine.citationWarnings(answer,sourceCount:observation.sourceOrder.count).isEmpty,observation.profile+"/"+observation.question)
+                checked += 1
+            }
+        }
+        XCTAssertEqual(checked,72) // Syntax only: these answers include retained factual/completeness failures.
+    }
     func testAnswerFactsDeepInLongSourceReplaceIrrelevantOpening() {
         let text = String(repeating:"Routine unrelated screen context. ",count:200) + "Zephyr owner is Lina. The deadline is Thursday." + String(repeating:" Other background.",count:200)
         let excerpt = EvidenceText.excerpt(text,query:"Zephyr owner deadline",budget:300)

@@ -84,11 +84,14 @@ public final class AnswerEngine {
     }
     public static func citationWarnings(_ text: String, sourceCount: Int) -> [String] {
         if text.trimmingCharacters(in:.whitespacesAndNewlines.union(.punctuationCharacters)).lowercased() == "insufficient evidence" { return [] }
-        let expression = try! NSRegularExpression(pattern:"\\[(\\d+)\\]")
+        let expression = try! NSRegularExpression(pattern:"\\[\\s*([0-9]+(?:\\s*,\\s*[0-9]+)*)\\s*\\]")
         let matches = expression.matches(in:text,range:NSRange(text.startIndex...,in:text))
-        let numbers = matches.compactMap { match -> Int? in guard let range = Range(match.range(at:1),in:text) else { return nil }; return Int(text[range]) }
+        let numbers: [Int?] = matches.flatMap { match in
+            guard let range = Range(match.range(at:1),in:text) else { return [Int?]() }
+            return text[range].split(separator:",").map { Int(String($0).trimmingCharacters(in:.whitespacesAndNewlines)) }
+        }
         if numbers.isEmpty { return ["The model omitted inline citations. Check the source cards."] }
-        if numbers.contains(where:{ $0 < 1 || $0 > sourceCount }) { return ["The model cited a source number outside the provided evidence. Check the source cards."] }
+        if numbers.contains(where:{ guard let number = $0 else { return true }; return number < 1 || number > sourceCount }) { return ["The model cited a source number outside the provided evidence. Check the source cards."] }
         return []
     }
     /// A token-limited response can contain only planning or a partial claim.
