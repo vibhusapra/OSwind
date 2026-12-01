@@ -1,0 +1,66 @@
+{
+  "scope": "Owned headless file-page QA at desktop/narrow widths, all3provider toggles and source-window control. No normal-app/device or general accessibility certification.",
+  "htmlSHA256": "3e49927e36c4daea445bbf95efb29ddc54a1ffa572241ae72ee5c5660d804401",
+  "results": [
+    {
+      "width": 1600,
+      "dimensions": {
+        "viewport": 1600,
+        "document": 1600,
+        "body": 1600
+      },
+      "models": [
+        {
+          "id": "apple",
+          "beforeLength": 134,
+          "afterLength": 120
+        },
+        {
+          "id": "qwen3.5-4b",
+          "beforeLength": 250,
+          "afterLength": 136
+        },
+        {
+          "id": "gemma4-e4b",
+          "beforeLength": 129,
+          "afterLength": 111
+        }
+      ],
+      "sourceLiteralTextPreserved": true,
+      "beforeWindows": 2,
+      "afterWindows": 4,
+      "pageErrors": [],
+      "externalRequests": 0
+    },
+    {
+      "width": 390,
+      "dimensions": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390
+      },
+      "models": [
+        {
+          "id": "apple",
+          "beforeLength": 134,
+          "afterLength": 120
+        },
+        {
+          "id": "qwen3.5-4b",
+          "beforeLength": 250,
+          "afterLength": 136
+        },
+        {
+          "id": "gemma4-e4b",
+          "beforeLength": 129,
+          "afterLength": 111
+        }
+      ],
+      "sourceLiteralTextPreserved": true,
+      "beforeWindows": 2,
+      "afterWindows": 4,
+      "pageErrors": [],
+      "externalRequests": 0
+    }
+  ]
+}

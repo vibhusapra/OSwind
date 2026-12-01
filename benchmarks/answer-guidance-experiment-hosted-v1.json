@@ -1,0 +1,32 @@
+{
+  "head": "d57b9914423ca4dfac04e4eeaf51ca056154cf9e",
+  "run": 46761734680,
+  "job": 143051818572,
+  "logBytes": 10519370,
+  "logSHA256": "f9ebfc3f7319ba780ae9be65ccc24995931f0a8a98b2b637deca117bc55ae31a",
+  "observedTerminalMethods": 3201,
+  "counts": {
+    "passed": 2993,
+    "skipped": 207,
+    "failed": 1
+  },
+  "failedMethods": [
+    "OSwindAppTests.PeerMembershipAppSessionTests testCancelledOwnerExportJoinsActualWorkerBeforeLibraryClose"
+  ],
+  "errors": [
+    "2026-12-01T22:52:42.5577570Z /Users/runner/work/OSwind/OSwind/Tests/OSwindAppTests/OwnerAdditionAppSessionTests.swift:606: error: -[OSwindAppTests.PeerMembershipAppSessionTests testCancelledOwnerExportJoinsActualWorkerBeforeLibraryClose] : XCTAssertTrue failed"
+  ],
+  "scope": "Completed failed native job on prior experiment-documentation head, not current multipart feature. Full raw log retained; no retry.",
+  "wholeSuiteTerminalFailureAndUnique3201MethodIDsVerified": true,
+  "failureStatement": "The cancelled owner-page export joins its worker and closes its store without earlier assertion errors, then the whole-fixture fake Keychain equality assertion fails at line606. Which account changed and the cause are not yet observed. Adjacent read-only export test joins other-peer delivery before its baseline; whether that explains this failure is a hypothesis to reproduce, not a fix.",
+  "consolidatedRecordingBrowserQueryJobSeparatelyPassed": 143051818134,
+  "originalMediaLockFailureNotRelabeled": true,
+  "rawEvidence": {
+    "path": "benchmarks/answer-guidance-experiment-hosted-raw-v1.zip",
+    "bytes": 919973,
+    "sha256": "b940e00aa40bf8172beb9c7f6ba54a5e44856258e8befae24f322d8bbbd5c3b2",
+    "files": 2,
+    "credentialPatternHits": 0
+  },
+  "limits": "Actual prior d57 whole-suite failure remains unresolved; no retry or current multipart-head whole-suite claim."
+}

@@ -1,0 +1,109 @@
+{
+  "format": "oswind-ci-guard-reuse-hosted-v1",
+  "head": "d57b9914423ca4dfac04e4eeaf51ca056154cf9e",
+  "run": 46761734680,
+  "job": 143051818134,
+  "consolidatedJobSuccess": true,
+  "selections": [
+    {
+      "label": "recording-native",
+      "defined": 203,
+      "counts": {
+        "passed": 201,
+        "skipped": 2,
+        "failed": 0
+      },
+      "raceWarnings": 0
+    },
+    {
+      "label": "browser-debug",
+      "defined": 192,
+      "counts": {
+        "passed": 191,
+        "skipped": 1,
+        "failed": 0
+      },
+      "raceWarnings": 0
+    },
+    {
+      "label": "query-debug",
+      "defined": 85,
+      "counts": {
+        "passed": 85,
+        "skipped": 0,
+        "failed": 0
+      },
+      "raceWarnings": 0
+    },
+    {
+      "label": "browser-tsan",
+      "defined": 192,
+      "counts": {
+        "passed": 191,
+        "skipped": 1,
+        "failed": 0
+      },
+      "raceWarnings": 0
+    },
+    {
+      "label": "query-tsan",
+      "defined": 85,
+      "counts": {
+        "passed": 85,
+        "skipped": 0,
+        "failed": 0
+      },
+      "raceWarnings": 0
+    }
+  ],
+  "logSHA256": "62a21874ae05084fc8c2dcdb0f4e77c1762ea6129b9a0acdea8fed3c44365efc",
+  "sourceEquivalence": {
+    "before": "3dc12b9eeb091fb413ef02cb2c76e94057f1c786",
+    "after": "d57b9914423ca4dfac04e4eeaf51ca056154cf9e",
+    "allNetChangedFiles": [
+      "benchmarks/answer-guidance-experiment-raw-v1.zip",
+      "benchmarks/answer-guidance-experiment-v1.json",
+      "docs/ANSWER-GUIDANCE-EXPERIMENT.md",
+      "docs/PROGRESS.md"
+    ],
+    "productTestDependencyScriptsResourcesAndWorkflowUnchanged": true
+  },
+  "independentExactPriorReviewerVersions": {
+    "head": "d57b9914423ca4dfac04e4eeaf51ca056154cf9e",
+    "checks": [
+      {
+        "label": "browser-debug",
+        "defined": 192,
+        "reviewerSHA256": "fa0098152d78785c396ea654ac2dfbefca8e86eb091b8929c5339597b880f7e4",
+        "logSHA256": "35285016f0e5c51c31343869195fdb22da67e9d8d2a22fd470d8f154ca78914b"
+      },
+      {
+        "label": "browser-tsan",
+        "defined": 192,
+        "reviewerSHA256": "fa0098152d78785c396ea654ac2dfbefca8e86eb091b8929c5339597b880f7e4",
+        "logSHA256": "29343d15ca6396167ea481c669d1400ca0782442b0970b04e8ff5adeabcb2f64"
+      },
+      {
+        "label": "query-debug",
+        "defined": 85,
+        "reviewerSHA256": "d5f850d904f3b54ec569fda805ee9e7b9ff23061dcddffb932f5b7faa2e026a2",
+        "logSHA256": "fc64db6fe32ea4bbc31ec368001c185f586da92fee273244b8cbc987581b57fb"
+      },
+      {
+        "label": "query-tsan",
+        "defined": 85,
+        "reviewerSHA256": "d5f850d904f3b54ec569fda805ee9e7b9ff23061dcddffb932f5b7faa2e026a2",
+        "logSHA256": "5ac66c394fdafd56ffea04c57406917207625c7bf908d20f88cb0f19cfcc27e2"
+      }
+    ],
+    "exactPriorReviewerVersionsUsed": true
+  },
+  "rawEvidence": {
+    "path": "benchmarks/ci-guard-reuse-hosted-raw-v1.zip",
+    "bytes": 2359927,
+    "sha256": "dbce15b392dc16aabbca8ec348a151cb7d95f3fc07540ee1bdd728fb5e77b33e",
+    "files": 17,
+    "credentialPatternHits": 0
+  },
+  "limits": "First completed consolidated recording/native plus four guard selections on one acquired hosted runner, exact descendantd57 head. Not an exact3dc all-green claim or current new-excerpt qualification. The failed prompt is reverted in this descendant; no runtime/test/workflow change from3dc. No physical capture, normal permission, fullv0, power or ranking qualification. Exact3dc native run and its unacquired jobs remain separate."
+}
