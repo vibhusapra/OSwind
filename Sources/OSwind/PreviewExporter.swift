@@ -177,6 +177,10 @@ import OSwindCore
             content=AnyView(Form {VisualModelSettingsView()}.formStyle(.grouped).padding(12).environmentObject(model))
         } else if model.section == "SettingsModels" {
             size = NSSize(width:760,height:720); content = AnyView(SettingsView(initialTab:"Models").environmentObject(model))
+        } else if ["QueryOCRMatches","QueryOCRAll","QueryOCRNoMatch"].contains(model.section) {
+            let memory = try OCRHighlightsPreview.memory(in:model)
+            size = NSSize(width:850,height:760)
+            content = AnyView(MemoryDetail(memory:memory,query:model.section == "QueryOCRNoMatch" ? "nebula":"budget",initialHighlightAll:model.section == "QueryOCRAll").environmentObject(model))
         } else if model.section == "MemoryDetail", let candidate = model.hits.first?.memory,let memory=try? model.store.hydrate(candidate) {
             size = NSSize(width:850,height:760); content = AnyView(MemoryDetail(memory:memory,query:model.query).environmentObject(model))
         } else { content = AnyView(WorkspaceView().environmentObject(model)) }
