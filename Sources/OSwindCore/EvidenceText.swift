@@ -85,7 +85,7 @@ public enum EvidenceText {
         }
         return merged
     }
-    private static func bestRange(length: Int, width: Int, matches: [Match], weights: [Double], avoiding: NSRange? = nil) -> NSRange? {
+    private static func bestRange(length: Int, width: Int, matches: [Match], weights: [Double], avoiding: [NSRange] = []) -> NSRange? {
         let starts = Set(matches.map { min(max(0,$0.range.location-width/3),max(0,length-width)) }).sorted()
         var left = 0, right = 0, counts = [Int](repeating:0,count:weights.count), score = 0.0, best = -Double.infinity, selected: NSRange?
         for start in starts {
@@ -101,7 +101,7 @@ public enum EvidenceText {
                 counts[term] -= 1; if counts[term] == 0 { score -= weights[term] }; if counts[term] < 3 { score -= 0.02 }
                 left += 1
             }
-            if let avoiding, NSIntersectionRange(range,avoiding).length > 0 { continue }
+            if avoiding.contains(where:{NSIntersectionRange(range,$0).length > 0}) { continue }
             if right > left && (score > best+1e-9 || abs(score-best) <= 1e-9 && start > (selected?.location ?? -1)) { best = score; selected = range }
         }
         return selected
@@ -117,13 +117,42 @@ public enum EvidenceText {
             let weights = frequency.map { $0 > 0 ? 1/sqrt(Double($0)) : 0 }
             if let whole = bestRange(length:value.length,width:size,matches:found,weights:weights) {
                 let covered = Set(found.filter { NSIntersectionRange($0.range,whole).length == $0.range.length }.map(\.term))
-                if covered.count < Set(found.map(\.term)).count,
+                let allTerms=Set(found.map(\.term))
+                if covered.count < allTerms.count,
                    let first = bestRange(length:value.length,width:size/2,matches:found,weights:weights) {
                     let firstTerms = Set(found.filter { NSIntersectionRange($0.range,first).length == $0.range.length }.map(\.term))
                     let remainingWeights = weights.enumerated().map { firstTerms.contains($0.offset) ? $0.element*0.1 : $0.element*4 }
-                    if let second = bestRange(length:value.length,width:size-size/2,matches:found,weights:remainingWeights,avoiding:first) { ranges = [first,second] }
+                    if let second = bestRange(length:value.length,width:size-size/2,matches:found,weights:remainingWeights,avoiding:[first]) { ranges = [first,second] }
                 }
                 if ranges.isEmpty { ranges = [whole] }
+                func coveredMatches(_ windows:[NSRange]) -> Set<Int> {
+                    Set(found.indices.filter {index in windows.contains {NSIntersectionRange(found[index].range,$0).length == found[index].range.length}})
+                }
+                let maximumParts=min(4,size/80)
+                // Try only bounded extra splits. Keep all previously visible
+                // match occurrences, and require an additional distinct term.
+                // Matching terms still do not prove that a claim is supported.
+                if maximumParts>=3 && covered.count<allTerms.count {
+                    var retained=coveredMatches(alignedRanges(ranges,in:value))
+                    var retainedTerms=Set(retained.map {found[$0].term})
+                    for parts in 3...maximumParts {
+                        if Task.isCancelled || retainedTerms==allTerms {break}
+                        var candidate=[NSRange](),candidateTerms=Set<Int>()
+                        for part in 0..<parts {
+                            let width=size/parts+(part<size%parts ? 1:0)
+                            let remaining=weights.enumerated().map {candidateTerms.contains($0.offset) ? $0.element*0.1:$0.element*4}
+                            guard let next=bestRange(length:value.length,width:width,matches:found,weights:part==0 ? weights:remaining,avoiding:candidate) else {break}
+                            candidate.append(next)
+                            candidateTerms=Set(coveredMatches(candidate).map {found[$0].term})
+                        }
+                        let visible=coveredMatches(alignedRanges(candidate,in:value))
+                        let terms=Set(visible.map {found[$0].term})
+                        if candidate.count==parts && visible.isSuperset(of:retained) && terms.isStrictSuperset(of:retainedTerms) {
+                            ranges=candidate;retained=visible;retainedTerms=terms
+                        }
+                        if retainedTerms==allTerms {break}
+                    }
+                }
             }
         }
         if ranges.isEmpty {
@@ -132,6 +161,9 @@ public enum EvidenceText {
             let head = size/2
             ranges = [NSRange(location:0,length:head),NSRange(location:value.length-(size-head),length:size-head)]
         }
+        return alignedRanges(ranges,in:value)
+    }
+    private static func alignedRanges(_ ranges:[NSRange],in value:NSString) -> [NSRange] {
         var merged = [NSRange]()
         for range in ranges.sorted(by: { $0.location < $1.location }) {
             var aligned = value.rangeOfComposedCharacterSequences(for:range)

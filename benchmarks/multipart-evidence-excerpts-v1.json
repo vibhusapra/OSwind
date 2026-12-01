@@ -1,0 +1,443 @@
+{
+  "format": "oswind-multipart-evidence-excerpts-v1",
+  "runtimeSource": "b239710a7caf097b41c18362bbaeedca8ac352c8",
+  "change": "Retain legacy one/two-window behavior, then try at most3/4 windows within the same raw UTF16 budget. Accept a candidate only when it retains every previously visible scanned match occurrence after existing alignment and adds a distinct query term. Minimum raw window80units; query normalization/matching unchanged.",
+  "newFunctionalMethods": 7,
+  "newOptInMeasurementMethods": 1,
+  "red": {
+    "exitCode": 1,
+    "seconds": 5.5167927499860525,
+    "command": [
+      "swift",
+      "test",
+      "--jobs",
+      "2",
+      "--filter",
+      "OSwindCoreTests\\.MultipartEvidenceTests"
+    ],
+    "defined": 7,
+    "counts": {
+      "passed": 1,
+      "skipped": 0,
+      "failed": 6
+    },
+    "expectedClasses": [
+      "MultipartEvidenceTests"
+    ],
+    "actualClasses": [
+      "MultipartEvidenceTests"
+    ],
+    "selectionComplete": true,
+    "logSHA256": "7516ac2900ecbe21d0073c8edf87e16e0bb36d74c6a82ff46f79fbabcc179408",
+    "errors": [
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/MultipartEvidenceTests.swift:28: error: -[OSwindCoreTests.MultipartEvidenceTests testThreeDistantRequestedFactsFitTheSameExcerptBudget] : XCTAssertTrue failed - Halcyon owner is Lina.",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/MultipartEvidenceTests.swift:36: error: -[OSwindCoreTests.MultipartEvidenceTests testFourDistantRequestedFactsRemainLiteralAndOrdered] : XCTAssertTrue failed - Halcyon owner is Lina.",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/MultipartEvidenceTests.swift:36: error: -[OSwindCoreTests.MultipartEvidenceTests testFourDistantRequestedFactsRemainLiteralAndOrdered] : XCTAssertTrue failed - Halcyon region is Oslo.",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/MultipartEvidenceTests.swift:45: error: -[OSwindCoreTests.MultipartEvidenceTests testFourUnicodeFactsPreserveComposedCharacters] : XCTAssertTrue failed - \u676d\u5dde region is Oslo.",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/MultipartEvidenceTests.swift:45: error: -[OSwindCoreTests.MultipartEvidenceTests testFourUnicodeFactsPreserveComposedCharacters] : XCTAssertTrue failed - \u676d\u5dde \u8d1f\u8d23\u4eba\u662fLina\u3002",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/MultipartEvidenceTests.swift:63: error: -[OSwindCoreTests.MultipartEvidenceTests testAnswerEngineReceivesAllFourDistantFactsWithoutAModel] : XCTAssertTrue failed - Halcyon owner is Lina.",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/MultipartEvidenceTests.swift:63: error: -[OSwindCoreTests.MultipartEvidenceTests testAnswerEngineReceivesAllFourDistantFactsWithoutAModel] : XCTAssertTrue failed - Halcyon region is Oslo.",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/MultipartEvidenceTests.swift:78: error: -[OSwindCoreTests.MultipartEvidenceTests testAudioEvidenceKeepsFourFactsWithOriginalSpeakerAndTimeAnnotations] : XCTAssertTrue failed - Halcyon owner is Lina.",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/MultipartEvidenceTests.swift:78: error: -[OSwindCoreTests.MultipartEvidenceTests testAudioEvidenceKeepsFourFactsWithOriginalSpeakerAndTimeAnnotations] : XCTAssertTrue failed - Halcyon region is Oslo.",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/MultipartEvidenceTests.swift:79: error: -[OSwindCoreTests.MultipartEvidenceTests testAudioEvidenceKeepsFourFactsWithOriginalSpeakerAndTimeAnnotations] : XCTAssertTrue failed",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/MultipartEvidenceTests.swift:90: error: -[OSwindCoreTests.MultipartEvidenceTests testVisualEvidenceKeepsFourFactsAtTheirRecordedFrameOffsets] : XCTAssertTrue failed - Halcyon owner is Lina.",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/MultipartEvidenceTests.swift:90: error: -[OSwindCoreTests.MultipartEvidenceTests testVisualEvidenceKeepsFourFactsAtTheirRecordedFrameOffsets] : XCTAssertTrue failed - Halcyon region is Oslo.",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/MultipartEvidenceTests.swift:91: error: -[OSwindCoreTests.MultipartEvidenceTests testVisualEvidenceKeepsFourFactsAtTheirRecordedFrameOffsets] : XCTAssertTrue failed"
+    ],
+    "scope": "Three/four distant literal facts in bounded excerpts and actual evidence-only AnswerEngine. Expected red on current two-window selection; no model inference.",
+    "qualificationPassed": false
+  },
+  "selected": {
+    "focused-debug-v2": {
+      "defined": 151,
+      "counts": {
+        "passed": 151,
+        "skipped": 0,
+        "failed": 0
+      },
+      "logSHA256": "9d215a74819fed9d8ad949bcfa7b0bb86ba8d6d74d1da66498619e38654ac7d8"
+    },
+    "focused-optimized-v1": {
+      "defined": 151,
+      "counts": {
+        "passed": 151,
+        "skipped": 0,
+        "failed": 0
+      },
+      "logSHA256": "3c2b62b11f9825219b13c52e9a9f73829911e964a6385d36ca375c8c09bdf0ac"
+    },
+    "focused-tsan-v1": {
+      "defined": 151,
+      "counts": {
+        "passed": 151,
+        "skipped": 0,
+        "failed": 0
+      },
+      "logSHA256": "46a7969a58a66aaee1bbea031dd92e9d1fcabfa1ddfc5804c96c9a18ff90087e"
+    }
+  },
+  "raceWarnings": 0,
+  "actualEnginesFrozenWithAllExecutableResourceCompanions": true,
+  "cost": {
+    "runs": 6,
+    "measuredObservations": 810,
+    "order": [
+      "before",
+      "after",
+      "after",
+      "before",
+      "before",
+      "after"
+    ],
+    "medianOfRunMediansMS": {
+      "before": {
+        "three-separated": 0.21975,
+        "four-separated": 0.343416,
+        "four-unicode": 1.037084,
+        "dense-one-window": 0.143333,
+        "long-separated": 12.95425,
+        "twenty-four-terms": 0.920208,
+        "tiny-budget": 0.344292,
+        "unanchored": 0.04925,
+        "summary": 0.34275
+      },
+      "after": {
+        "three-separated": 0.22525,
+        "four-separated": 0.354791,
+        "four-unicode": 1.049583,
+        "dense-one-window": 0.143166,
+        "long-separated": 13.00875,
+        "twenty-four-terms": 0.919916,
+        "tiny-budget": 0.322916,
+        "unanchored": 0.049834,
+        "summary": 0.342375
+      }
+    },
+    "coverage": [
+      {
+        "case": "three-separated",
+        "rangesChanged": true,
+        "beforeRangeCount": 2,
+        "afterRangeCount": 3,
+        "beforeVisibleQueryTerms": 3,
+        "afterVisibleQueryTerms": 4,
+        "allPreviouslyVisibleScannedMatchesRetained": true,
+        "beforeLiteralFacts": [
+          "Halcyon region is Oslo.",
+          "Halcyon deadline is Thursday."
+        ],
+        "afterLiteralFacts": [
+          "Halcyon owner is Lina.",
+          "Halcyon region is Oslo.",
+          "Halcyon deadline is Thursday."
+        ]
+      },
+      {
+        "case": "four-separated",
+        "rangesChanged": true,
+        "beforeRangeCount": 2,
+        "afterRangeCount": 4,
+        "beforeVisibleQueryTerms": 3,
+        "afterVisibleQueryTerms": 5,
+        "allPreviouslyVisibleScannedMatchesRetained": true,
+        "beforeLiteralFacts": [
+          "Halcyon deadline is Thursday.",
+          "Halcyon capacity is 640."
+        ],
+        "afterLiteralFacts": [
+          "Halcyon owner is Lina.",
+          "Halcyon region is Oslo.",
+          "Halcyon deadline is Thursday.",
+          "Halcyon capacity is 640."
+        ]
+      },
+      {
+        "case": "four-unicode",
+        "rangesChanged": true,
+        "beforeRangeCount": 2,
+        "afterRangeCount": 4,
+        "beforeVisibleQueryTerms": 3,
+        "afterVisibleQueryTerms": 5,
+        "allPreviouslyVisibleScannedMatchesRetained": true,
+        "beforeLiteralFacts": [
+          "Halcyon deadline is Thursday.",
+          "Halcyon capacity is 640."
+        ],
+        "afterLiteralFacts": [
+          "Halcyon owner is Lina.",
+          "Halcyon region is Oslo.",
+          "Halcyon deadline is Thursday.",
+          "Halcyon capacity is 640."
+        ]
+      },
+      {
+        "case": "dense-one-window",
+        "rangesChanged": false,
+        "beforeRangeCount": 1,
+        "afterRangeCount": 1,
+        "beforeVisibleQueryTerms": 5,
+        "afterVisibleQueryTerms": 5,
+        "allPreviouslyVisibleScannedMatchesRetained": true,
+        "beforeLiteralFacts": [
+          "Halcyon owner is Lina.",
+          "Halcyon region is Oslo.",
+          "Halcyon deadline is Thursday.",
+          "Halcyon capacity is 640."
+        ],
+        "afterLiteralFacts": [
+          "Halcyon owner is Lina.",
+          "Halcyon region is Oslo.",
+          "Halcyon deadline is Thursday.",
+          "Halcyon capacity is 640."
+        ]
+      },
+      {
+        "case": "long-separated",
+        "rangesChanged": true,
+        "beforeRangeCount": 2,
+        "afterRangeCount": 4,
+        "beforeVisibleQueryTerms": 3,
+        "afterVisibleQueryTerms": 5,
+        "allPreviouslyVisibleScannedMatchesRetained": true,
+        "beforeLiteralFacts": [
+          "Halcyon deadline is Thursday.",
+          "Halcyon capacity is 640."
+        ],
+        "afterLiteralFacts": [
+          "Halcyon owner is Lina.",
+          "Halcyon region is Oslo.",
+          "Halcyon deadline is Thursday.",
+          "Halcyon capacity is 640."
+        ]
+      },
+      {
+        "case": "twenty-four-terms",
+        "rangesChanged": true,
+        "beforeRangeCount": 2,
+        "afterRangeCount": 4,
+        "beforeVisibleQueryTerms": 2,
+        "afterVisibleQueryTerms": 4,
+        "allPreviouslyVisibleScannedMatchesRetained": true,
+        "beforeLiteralFacts": [],
+        "afterLiteralFacts": []
+      },
+      {
+        "case": "tiny-budget",
+        "rangesChanged": false,
+        "beforeRangeCount": 2,
+        "afterRangeCount": 2,
+        "beforeVisibleQueryTerms": 3,
+        "afterVisibleQueryTerms": 3,
+        "allPreviouslyVisibleScannedMatchesRetained": true,
+        "beforeLiteralFacts": [
+          "Halcyon deadline is Thursday.",
+          "Halcyon capacity is 640."
+        ],
+        "afterLiteralFacts": [
+          "Halcyon deadline is Thursday.",
+          "Halcyon capacity is 640."
+        ]
+      },
+      {
+        "case": "unanchored",
+        "rangesChanged": false,
+        "beforeRangeCount": 2,
+        "afterRangeCount": 2,
+        "beforeVisibleQueryTerms": 0,
+        "afterVisibleQueryTerms": 0,
+        "allPreviouslyVisibleScannedMatchesRetained": true,
+        "beforeLiteralFacts": [],
+        "afterLiteralFacts": []
+      },
+      {
+        "case": "summary",
+        "rangesChanged": false,
+        "beforeRangeCount": 2,
+        "afterRangeCount": 2,
+        "beforeVisibleQueryTerms": 0,
+        "afterVisibleQueryTerms": 0,
+        "allPreviouslyVisibleScannedMatchesRetained": true,
+        "beforeLiteralFacts": [],
+        "afterLiteralFacts": []
+      }
+    ],
+    "alteredRecordControls": [
+      {
+        "name": "missing-observation",
+        "rejected": true
+      },
+      {
+        "name": "duplicate-observation",
+        "rejected": true
+      },
+      {
+        "name": "changed-source",
+        "rejected": true
+      },
+      {
+        "name": "outside-range",
+        "rejected": true
+      },
+      {
+        "name": "negative-duration",
+        "rejected": true
+      },
+      {
+        "name": "lost-previous-visible-match",
+        "rejected": true
+      }
+    ],
+    "scope": "Six counterbalanced fresh process runs on actual retained optimized engines; three percondition. Each has two excluded warmups then15 measured pure excerptRanges selections for each of9 authored cases. Initial build-time135 observations excluded. Descriptive shared-host selection cost, not general factual accuracy, end-to-endRAG latency, power or competitor performance."
+  },
+  "modelDiagnostic": {
+    "questions": 1,
+    "attempts": 6,
+    "responses": 6,
+    "failedAttempts": 0,
+    "sameSourceIdentityFullTextAndBinaryModelPlanStability": true,
+    "modelsBefore": {
+      "gemma4:e4b": {
+        "name": "gemma4:e4b",
+        "digest": "eb2177adf7646d15faead94fdad6d3e170dc8015653418a3b7d5d52a6380be5b",
+        "size": 9461576343,
+        "details": {
+          "parent_model": "",
+          "format": "safetensors",
+          "family": "",
+          "families": null,
+          "parameter_size": "",
+          "quantization_level": "",
+          "runner": "mlx"
+        }
+      },
+      "qwen3.5:4b": {
+        "name": "qwen3.5:4b",
+        "digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+        "size": 3973305013,
+        "details": {
+          "parent_model": "",
+          "format": "safetensors",
+          "family": "",
+          "families": null,
+          "parameter_size": "",
+          "quantization_level": "nvfp4",
+          "runner": "mlx"
+        }
+      }
+    },
+    "versionBefore": {
+      "version": "0.40.8"
+    },
+    "evidenceFactsBefore": [
+      "Halcyon deadline is Thursday.",
+      "Halcyon capacity is 640."
+    ],
+    "evidenceFactsAfter": [
+      "Halcyon owner is Lina.",
+      "Halcyon region is Oslo.",
+      "Halcyon deadline is Thursday.",
+      "Halcyon capacity is 640."
+    ],
+    "sourceBasedEngineeringObservations": [
+      {
+        "profile": "apple",
+        "before": "Halcyon's owner is unknown. [1]\n\nHalcyon's region is unknown. [1]\n\nHalcyon's deadline is Thursday. [1]\n\nHalcyon's capacity is 640. [1]",
+        "after": "Halcyon owner is Lina. [1]\n\nHalcyon region is Oslo. [1]\n\nHalcyon deadline is Thursday. [1]\n\nHalcyon capacity is 640. [1]",
+        "sourceBasedEngineeringObservation": "Before: the selected context contains the deadline and capacity but omits owner/region, and this answer does not supply Lina/Oslo. After: all four original facts reach context and the answer names Lina, Oslo, Thursday and640 with source1 citations. One authored question, not a general factual-completeness guarantee."
+      },
+      {
+        "profile": "qwen3.5-4b",
+        "before": "Based on the provided sources, Halcyon's deadline is Thursday [1], and its capacity is 640 [1]. The sources do not contain information regarding Halcyon's owner or region; therefore, insufficient evidence exists to answer those parts of the question.",
+        "after": "Based on the recorded sources:\n*   **Owner**: Lina [1]\n*   **Region**: Oslo [1]\n*   **Deadline**: Thursday [1]\n*   **Capacity**: 640 [1]",
+        "sourceBasedEngineeringObservation": "Before: the selected context contains the deadline and capacity but omits owner/region, and this answer does not supply Lina/Oslo. After: all four original facts reach context and the answer names Lina, Oslo, Thursday and640 with source1 citations. One authored question, not a general factual-completeness guarantee."
+      },
+      {
+        "profile": "gemma4-e4b",
+        "before": "Halcyon's deadline is Thursday [1], and its capacity is 640 [1]. The owner and region of Halcyon are not provided in the sources.",
+        "after": "Halcyon's owner is Lina [1], its region is Oslo [1], its deadline is Thursday [1], and its capacity is 640 [1].",
+        "sourceBasedEngineeringObservation": "Before: the selected context contains the deadline and capacity but omits owner/region, and this answer does not supply Lina/Oslo. After: all four original facts reach context and the answer names Lina, Oslo, Thursday and640 with source1 citations. One authored question, not a general factual-completeness guarantee."
+      }
+    ],
+    "alteredRecordControls": [
+      {
+        "name": "missing-attempt",
+        "rejected": true
+      },
+      {
+        "name": "duplicate-attempt",
+        "rejected": true
+      },
+      {
+        "name": "changed-answer",
+        "rejected": true
+      },
+      {
+        "name": "changed-source-identity",
+        "rejected": true
+      },
+      {
+        "name": "changed-plan",
+        "rejected": true
+      }
+    ],
+    "scope": "One newly authored long-note question, known component failure category; actual retained optimized CLI engines and same source library. Six single observations, not natural heldout, factual accuracy rate, controlled latency, power or competitor benchmark."
+  },
+  "CI": {
+    "actualSameEngineTSanSelection": 99,
+    "passed": 99,
+    "skipped": 0,
+    "failed": 0,
+    "reviewerNegativeControls": 10,
+    "workflowChange": {
+      "onlyWorkflowChange": "Append seven-method MultipartEvidenceTests to existing query filter; same Debug/TSan commands, recording native step, runner jobs and all other steps/environment unchanged.",
+      "beforeWorkflowSHA256": "6b541d613567c003b79aae09e7896a13e0114f66ec0b76e819a2994647337007",
+      "afterWorkflowSHA256": "edea7db848c7114d9afc90c01342e9ad971a04c5847062881a6fdefd5f34222a",
+      "newReviewerMinimumMethods": 99,
+      "expectedClasses": 12,
+      "addsRunnerJobs": false
+    },
+    "currentHostedExecution": "Pending publication; local actual selection and reviewer only, not a current hosted whole-suite claim."
+  },
+  "reviewPage": {
+    "path": "docs/multipart-evidence-review.html",
+    "htmlSHA256": "3e49927e36c4daea445bbf95efb29ddc54a1ffa572241ae72ee5c5660d804401",
+    "viewportWidths": [
+      1600,
+      390
+    ],
+    "providerAndSourceControlsPass": true,
+    "pageErrors": 0,
+    "externalRequests": 0,
+    "visuallyInspectedBothFinalLayouts": true,
+    "screenshots": {
+      "docs/assets/multipart-evidence/desktop.png": "614b3e887fd6f611c21491545c29ffd3ea47d65d02e38fb129eb35aaffbded91",
+      "docs/assets/multipart-evidence/narrow.png": "2c839f80d451173711f01c5ab1c9bec8dca186e373dfe275b88636bfb82044a1"
+    },
+    "earlierQA": "First visibility wait targeted marks inside intentionally closed disclosure; corrected attached-state check. Earlier approximate legend placement and absolute heading were revised, final QA and manual inspection use recorded final hash."
+  },
+  "package": {
+    "source": "b239710a7caf097b41c18362bbaeedca8ac352c8",
+    "canonicalCodeStrictSignatureExactAuthoredNoteIDAndEveryFileZipRoundTrip": true,
+    "archiveBytes": 25700779,
+    "archiveSHA256": "663ac6f83753a245140adb5f6648dd94d656fdd9c79283eb445fdbba18294fff",
+    "durableCopiedAppFiles": 34,
+    "durableAllFileHashesAndStrictSignatureVerified": true,
+    "notarized": false
+  },
+  "rawEvidence": {
+    "path": "benchmarks/multipart-evidence-excerpts-raw-v1.zip",
+    "bytes": 3708592,
+    "sha256": "9e8f8ea785df4e83c91ed09b1dada93161c54a9475de245bbf8310ff29aab973",
+    "files": 160,
+    "credentialPatternHits": 0
+  },
+  "limits": [
+    "Lexical matches are not entailment or semantic completeness. Retained matches refer to the existing first256matches/term and up to256speaker anchors, not all possible matches in arbitrary sources.",
+    "Shorter windows can omit neighboring qualification/context even while retaining query matches. More than four clusters, repeated terms and long anchors can remain incomplete. Existing16audio-span/frame output bounds and omission markers remain.",
+    "Raw budget remains40...12000UTF16 units before existing composed-character expansion/leading-word trimming; no new hard byte/token guarantee.",
+    "One authored model question with one observation per provider/condition is not an independent natural-history or aggregate factual-accuracy evaluation. Localtemperature0.2 and modelstate/caches are uncontrolled; Apple assets unversioned, Ollama digests serverreported.",
+    "Initial build-time135 timing observations remain retained but excluded from810 matched selections. Timings exclude retrieval/hydration/generation/rendering and provide no controlled latency, energy/battery or competitor ranking.",
+    "No whole-current-suite or physical capture acceptance. Fresh doctor observes the desktop still locked; packaged CLI grants do not prove normal-app setup. Fullv0, deviceSync, notarization and broad parity remain open."
+  ],
+  "featureStatusesChanged": false
+}

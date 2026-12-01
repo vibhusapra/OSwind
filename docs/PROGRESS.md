@@ -1,6 +1,18 @@
 # OSwind delivery ledger
 
 
+## 2026-12-01 — more distant requested evidence within the same budget
+
+Prior `d57b991` native whole-suite CI is **failed**: 3,201 methods / 2,993 passed / 207 skipped / one failed final storage-invariance assertion in owner-export cancellation. Account/cause not yet observed; no retry. Its consolidated guard job separately passed. [Failure and raw log](../benchmarks/answer-guidance-experiment-hosted-v1.json).
+
+Runtime `b239710` retains up to four literal source windows only when they preserve previously visible scanned matches and add a query term. Seven new functional controls cover text, actual evidence-only answers, Unicode and audio/frame annotations; six fail before the change. **151 selected checks pass in Debug, optimized and TSan**, zero skips/failures/races. The expanded existing99-method CI selection passes on the same sanitizer engine, with ten rejection controls and no additional runner.
+
+Six counterbalanced optimized-engine runs retain810 selections; the four-fact probe changes0.3434→0.3548ms while retaining all four rather than two facts. One actual long-note question returns all four facts after the change in Apple/Qwen/Gemma; all six before/after responses remain. These authored/component observations are not general accuracy, controlled end-to-end latency, power or ranking scores. [Interactive source/answer review](multipart-evidence-review.html) · [Contract/limits](MULTIPART-EVIDENCE-EXCERPTS.md) · [Receipt](../benchmarks/multipart-evidence-excerpts-v1.json).
+
+Fresh normal app passes canonical code, strict ad-hoc signature, exact note-ID and ZIP/file/signature round trip; all34 copied app files are reverified. Not notarized. F031/all83 feature statuses and physical/full-v0 gates remain open. The separate [prior hosted guard-reuse receipt](../benchmarks/ci-guard-reuse-hosted-v1.json) records a complete one-runner job on byte-equivalent descendantd57, without relabeling newer-head CI or the unresolved original lock failure.
+
+
+
 ## 2026-12-01 — grouped citation warnings; prior query-highlight CI complete
 
 Runtime `7a6da31` recognizes comma-separated references without silently dropping invalid or oversized source numbers. Five methods reproduce the bug before the fix. **66 selected methods pass in Debug and optimized builds**, including syntax replay of all72 retained model answers. The rejected prompt remains reverted; syntax checks do not validate facts. Fresh normal app passes canonical code, strict ad-hoc signature, exact note-ID and every-file ZIP/signature checks; all34 durable app files are reverified. [Contract and limits](GROUPED-CITATION-WARNINGS.md) · [Receipt](../benchmarks/grouped-citation-warnings-v1.json).
