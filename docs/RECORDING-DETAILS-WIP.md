@@ -199,3 +199,12 @@ At exact public source `656a2ca`, the dedicated hosted recording-names job passe
 - [ ] Keep the broader physical microphone/system-audio, native wrapper/keyboard/VoiceOver, ASR/device quality, controlled power/current automatic24h, separate owner/peer failures and production distribution gates visible.
 
 [Core types and APIs](../Sources/OSwindCore/RecordingDetails.swift) · [Derived metadata index](../Sources/OSwindCore/RecordingDetailsSchema.swift) · [Owned behavior controls](../Tests/OSwindCoreTests/RecordingDetailsTests.swift).
+
+
+## Recording-name read budget — c16ddee, 1 December 2026
+
+Published d12 CI and the retained 5e optimized engine exposed 33 SQL statements against the unchanged limit of 12. Fresh batched protection checks and one call-local alias admission restore 12 statements for all three named authored densities, with 9 for no names. Confirmed-empty namespaces avoid empty probes; schema, budget, canonical identity and proof checks remain fresh. No test or assertion was changed.
+
+Focused Debug: 344 passed / 15 explicitly skipped / 0 failed. Focused optimized: 344 passed / 15 explicitly skipped / 0 failed. Broad TSan: 972 passed / 23 explicitly skipped / 0 failed, zero race reports and exact prior 995-method selection. A separate unchanged opt-in query-budget method passes on the same sanitizer engine, without rebuild. These overlapping selections are not additive; the earlier whole 3,138-method optimized run remains 5e evidence. Original negative/intermediate runs are retained.
+
+Matched warm optimized observations and all samples are in [the receipt](../benchmarks/recording-name-query-budget-v1.json). Shared-host results do not establish controlled energy, whole-app performance or competitor rank. The separately packaged c16 development app is ad-hoc signed and not notarized. All broader v0/live gates remain open.
