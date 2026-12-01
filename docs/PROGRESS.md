@@ -1,5 +1,12 @@
 # OSwind delivery ledger
 
+## 2026-12-01 — media refusal diagnostics; original hosted failure remains open
+
+Runtime `dc150d3` captures phase-specific POSIX codes without library paths or changed admission/recovery rules. Four real missing-root/bad-descriptor/unlinked-directory/symlink fault controls pass. Complete optimized/TSan selections each **75 passed / one skipped / zero failed**; disjoint Debug 61+15 observations reconcile to the same 76 methods, source unchanged. The first incomplete selector and invalid stopped old-engine full probe remain retained. Original hosted entity-navigation failure is not resolved by targeted passes or diagnostics.
+
+The CI patch preserves all existing commands and recording/native/harness steps while moving four software-guard selections onto the recording job's acquired runner. It avoids a separate Mac allocation; actual hosted consolidated execution is pending. Fresh normal package passes canonical code, strict ad-hoc signature, exact note-ID and every-file ZIP/signature checks. [Details](MEDIA-ADMISSION-DIAGNOSTICS.md) · [Qualification](../benchmarks/media-admission-diagnostics-v1.json).
+
+
 ## 2026-12-01 — query-specific OCR line highlights
 
 Runtime `751a717` adds Search matches / All OCR controls to screenshots, guarded semantic image previews and sampled replay. Existing line regions use shared lexical matching; no-match states and bounded/invalid metadata are explicit. Utility selection and exact-input publication suppress stale query/frame results. **85 selected methods pass in Debug, optimized and TSan, zero skips/failures/races**, including actual native Vision on authored pixels and source/image/replay regressions. Ten behavioral methods are new; a separate opt-in measurement method passes on the same optimized engine.
