@@ -1,0 +1,40 @@
+{
+  "format": "oswind-query-image-highlights-hosted-v1",
+  "head": "1d19787ce493c69067e7c333ceb22a201939685f",
+  "run": 46743761636,
+  "latestAllFourJobsSuccess": true,
+  "initialNativeWholeSelection": {
+    "defined": 3197,
+    "counts": {
+      "passed": 2990,
+      "skipped": 207,
+      "failed": 0
+    }
+  },
+  "nativeLogSHA256": "7eadb1fe721e800c5b163d62ad951833408817e6859d41fd76744057a142e54f",
+  "browserJobInitiallyUnacquired": true,
+  "isolatedRetryJob": 143044345996,
+  "browserDebugAndTSanEach": {
+    "defined": 192,
+    "passed": 191,
+    "skipped": 1,
+    "failed": 0
+  },
+  "queryDebugAndTSanEach": {
+    "defined": 85,
+    "passed": 85,
+    "skipped": 0,
+    "failed": 0
+  },
+  "raceWarnings": 0,
+  "originalNativeRecordingHarnessJobsCarriedNotRerun": true,
+  "independentExtractorFailureRetained": "First local invocation omitted the reviewers required selection environment. No host test failed and no successful host job was rerun. Corrected read-only review passes explicit unchanged filter from exact1d workflow.",
+  "rawEvidence": {
+    "path": "benchmarks/query-image-highlights-hosted-raw-v1.zip",
+    "bytes": 3353844,
+    "sha256": "3693cadb6b464fe9ef744ce89668de51ab819021ddf64c4654a4ca54b006e71f",
+    "files": 22,
+    "credentialPatternHits": 0
+  },
+  "limits": "Hosted qualification of exact prior1d19787 query-highlight head, not the current grouped-warning or media-diagnostic head. Original3319811 hosted media-lock cause remains unresolved. Native permission, continuous capture/energy, physical-device sync, notarization and complete-v0/ranking gates remain open."
+}

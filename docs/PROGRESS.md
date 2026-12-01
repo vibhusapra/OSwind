@@ -1,6 +1,14 @@
 # OSwind delivery ledger
 
 
+## 2026-12-01 — grouped citation warnings; prior query-highlight CI complete
+
+Runtime `7a6da31` recognizes comma-separated references without silently dropping invalid or oversized source numbers. Five methods reproduce the bug before the fix. **66 selected methods pass in Debug and optimized builds**, including syntax replay of all72 retained model answers. The rejected prompt remains reverted; syntax checks do not validate facts. Fresh normal app passes canonical code, strict ad-hoc signature, exact note-ID and every-file ZIP/signature checks; all34 durable app files are reverified. [Contract and limits](GROUPED-CITATION-WARNINGS.md) · [Receipt](../benchmarks/grouped-citation-warnings-v1.json).
+
+Prior query-highlight head `1d19787` now has all four hosted jobs successful: initial whole3197/2990passed/207skipped, browser Debug/TSan191passed+one skipped each, query Debug/TSan85passed each. Only the previously unacquired browser job reran. This is prior-head evidence, not a full-current-suite or original lock-cause resolution. [Hosted receipt](../benchmarks/query-image-highlights-hosted-v1.json).
+
+
+
 ## 2026-12-01 — expanded answer guidance rejected after paired source review
 
 All **72 attempts returned answers** across twelve new fictional questions and three local providers, with matching retrieved-source order for all36 pairs. Expanded guidance still omits requested calculations/conflict qualification, adds an unsupported year in Apple, and turns an unconfirmed launch into negative certainty. Candidate `cbf4367` is **rejected and reverted**; all767 runtime/test/dependency inputs match the prior base. Its mechanically qualified package is marked rejected, not recommended delivery.
