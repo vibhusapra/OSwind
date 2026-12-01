@@ -1,5 +1,7 @@
 # Snapshot admission and privacy
 
+Live browser capture now also requires [fresh browser-window proof by default](BROWSER-PRIVATE-PROOF-WIP.md). Chrome is the first adapter; unsupported or unverified recognized browsers skip. The linked WIP records actual locked/private checks and the still-open unlocked/setup/locale/profile gates.
+
 Snapshots now refresh their context around asynchronous source discovery, pixel acquisition and recognition. The original process, bundle, focused title, URL and available window bounds must still agree. A detected protected field, lock, permission loss, pause, capture-setting change or cancellation discards delayed work. Accessibility text is taken after image receipt, rather than merging the initial page's stale text into a later image.
 
 ```mermaid

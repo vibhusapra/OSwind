@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "width": 1600,
+      "vendors": 24,
+      "requirements": 83,
+      "partial": 45,
+      "byok": 7,
+      "overflow": {
+        "document": 1600,
+        "viewport": 1600
+      },
+      "pageErrors": [],
+      "scope": "Actual headless layout and filters, no native capture or competitor runtime claims."
+    },
+    {
+      "width": 390,
+      "vendors": 24,
+      "requirements": 83,
+      "partial": 45,
+      "byok": 7,
+      "overflow": {
+        "document": 390,
+        "viewport": 390
+      },
+      "pageErrors": [],
+      "scope": "Actual headless layout and filters, no native capture or competitor runtime claims."
+    }
+  ],
+  "reportSHA256": "abdf36930ec26e699e0033810e6f910b30f8dadf4606d21b8d7e4d31978e3249",
+  "manualVisualReview": "Both actual desktop and narrow private-proof sections inspected: readable wrapping, no clipping/overlap; quantitative and open-gate statements visible.",
+  "screenshots": [
+    {
+      "path": "docs/research/browser-private-proof-1600.png",
+      "sha256": "01b395cd45707f24ede005cbdfbf3b818508ebad586ecd1328053ab852ca5af7"
+    },
+    {
+      "path": "docs/research/browser-private-proof-390.png",
+      "sha256": "d35a252b85ea7cc41230e131638859d243133cea95659e52c4825beb7b0d1120"
+    }
+  ]
+}

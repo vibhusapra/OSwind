@@ -1,5 +1,16 @@
 # OSwind delivery ledger
 
+## 2026-12-01 — Chrome-first browser proof; native unlocked capture remains open
+
+Runtime `31b44d0` requires fresh signed Chrome mode/process/physical-window proof before live browser capture by default. Unknown or unsupported recognized browsers skip; positively observed private mode vetoes the process. Snapshot/replay/text/clipboard/audio admission and strict settings migration are covered. Whole Debug **2,979 passed / 203 skipped / zero failed** (3,182 defined); focused Debug, optimized and TSan each **191 passed / one skipped / zero failed**, zero races. Four later native condition methods were tested separately against unchanged production inputs.
+
+Current native Debug and TSan each **three passed / three skipped / zero failed**: private/hidden/minimized source reads, fifteen warm private reads and actual lock refusal pass. The real session is locked; normal-window and actual pixel canary checks remain unqualified. The earlier two normal-mode failures and actual geometry mismatch remain retained. Fresh normal ad-hoc packaging, own canonical products, exact authored-note search and ZIP/signature round trip pass. F045 stays partial, with browser/profile/locale/setup/energy and full-v0 gates open. [Scope/TODOs](BROWSER-PRIVATE-PROOF-WIP.md) · [Qualification](../benchmarks/browser-private-proof-v1.json) · [Raw evidence](../benchmarks/browser-private-proof-raw-v1.zip).
+
+## 2026-12-01 — recording name query budget fixed and hosted checks passed
+
+Runtime `c16ddee` fixes the original 33-statement regression without changing the 12-statement test budget: authored no-name/named cases now use **9 / 12 / 12 / 12** statements. Published head `f508a61` passes all three hosted jobs; whole hosted Debug **2,938 passed / 200 skipped / zero failed**, and dedicated recording **201 passed / two skipped / zero failed**. Local fixed 995-method TSan broad selection and the separate unchanged budget method pass, with zero race reports. Matched warm optimized component measurements and the normal development package remain in [the retained qualification](../benchmarks/recording-name-query-budget-v1.json); none establishes device power or full-v0 acceptance. [Hosted run](https://github.com/vibhusapra/OSwind/actions/runs/46651570227).
+
+
 ## 2026-12-01 — recording continuity qualified; v0 remains in development
 
 Runtime `5eac92b` preserves checked recording-session labels through late clips, returning edits, offline final-clip erasure and reviewed public-provenance restore without restoring old enrollment or credentials. Retained November 4 whole optimized: **2,946 passed / 192 skipped / 0 failed** (3,138 defined). Resolved 46-class TSan: **broad 962 passed / 23 skipped / 10 fixture-setup failures; corrected ten unchanged methods passed on the same engine without rebuild, zero race reports**. Original failed and interrupted runs remain retained. Counts overlap.

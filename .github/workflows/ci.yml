@@ -435,14 +435,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check live browser capture admission without device permissions
         run: |
+          set -o pipefail
           mkdir -p "$RUNNER_TEMP/oswind-browser-privacy"
           swift test --jobs 4 --filter "$OSWIND_BROWSER_PRIVACY_FILTER" 2>&1 | tee "$RUNNER_TEMP/oswind-browser-privacy/debug.log"
+          python3 scripts/review-browser-privacy-tests.py "$RUNNER_TEMP/oswind-browser-privacy/debug.log" > "$RUNNER_TEMP/oswind-browser-privacy/debug-review.json"
       - name: Check browser capture admission with Thread Sanitizer
-        run: swift test --sanitize=thread --jobs 4 --filter "$OSWIND_BROWSER_PRIVACY_FILTER" 2>&1 | tee "$RUNNER_TEMP/oswind-browser-privacy/tsan.log"
+        run: |
+          set -o pipefail
+          swift test --sanitize=thread --jobs 4 --filter "$OSWIND_BROWSER_PRIVACY_FILTER" 2>&1 | tee "$RUNNER_TEMP/oswind-browser-privacy/tsan.log"
+          python3 scripts/review-browser-privacy-tests.py "$RUNNER_TEMP/oswind-browser-privacy/tsan.log" > "$RUNNER_TEMP/oswind-browser-privacy/tsan-review.json"
       - name: Retain browser privacy software diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: browser-privacy-software-evidence
-          path: ${{ runner.temp }}/oswind-browser-privacy/*.log
+          path: ${{ runner.temp }}/oswind-browser-privacy/
           if-no-files-found: ignore

@@ -1,0 +1,98 @@
+{
+  "scriptSHA256": "fa0098152d78785c396ea654ac2dfbefca8e86eb091b8929c5339597b880f7e4",
+  "positiveActualLogs": {
+    "capture-integration-debug-v2": {
+      "defined": 192,
+      "counts": {
+        "passed": 191,
+        "skipped": 1
+      },
+      "classes": [
+        "AccessibilityCoordinatorTests",
+        "AccessibilityReaderTests",
+        "AccessibilityTextCaptureTests",
+        "AudioPrivacyTests",
+        "BrowserAppleEventCodecTests",
+        "BrowserCapturePrivacyTests",
+        "BrowserPrivacyContextTests",
+        "BrowserWindowPrivacyTests",
+        "ClipboardContextTests",
+        "PrivacyAndIntegrationTests",
+        "ReplayContextMonitorTests",
+        "SnapshotAdmissionTests",
+        "SnapshotDisplayPrivacyTests",
+        "TextObservationCaptureTests",
+        "VisualRecordingTests"
+      ],
+      "logSHA256": "fb8e720d400230cdd8f6e0f425d98a6c608614c4886fa944109440312a6825df",
+      "selectionComplete": true,
+      "scope": "Software capture admission selection only; no native permission, physical capture or full v0 acceptance."
+    },
+    "capture-integration-optimized-v1": {
+      "defined": 192,
+      "counts": {
+        "passed": 191,
+        "skipped": 1
+      },
+      "classes": [
+        "AccessibilityCoordinatorTests",
+        "AccessibilityReaderTests",
+        "AccessibilityTextCaptureTests",
+        "AudioPrivacyTests",
+        "BrowserAppleEventCodecTests",
+        "BrowserCapturePrivacyTests",
+        "BrowserPrivacyContextTests",
+        "BrowserWindowPrivacyTests",
+        "ClipboardContextTests",
+        "PrivacyAndIntegrationTests",
+        "ReplayContextMonitorTests",
+        "SnapshotAdmissionTests",
+        "SnapshotDisplayPrivacyTests",
+        "TextObservationCaptureTests",
+        "VisualRecordingTests"
+      ],
+      "logSHA256": "327eaba0edaf1e5e84c6e772ad038485a2ff07c1a026f483f9d9de363ec31621",
+      "selectionComplete": true,
+      "scope": "Software capture admission selection only; no native permission, physical capture or full v0 acceptance."
+    },
+    "capture-integration-tsan-v1": {
+      "defined": 192,
+      "counts": {
+        "passed": 191,
+        "skipped": 1
+      },
+      "classes": [
+        "AccessibilityCoordinatorTests",
+        "AccessibilityReaderTests",
+        "AccessibilityTextCaptureTests",
+        "AudioPrivacyTests",
+        "BrowserAppleEventCodecTests",
+        "BrowserCapturePrivacyTests",
+        "BrowserPrivacyContextTests",
+        "BrowserWindowPrivacyTests",
+        "ClipboardContextTests",
+        "PrivacyAndIntegrationTests",
+        "ReplayContextMonitorTests",
+        "SnapshotAdmissionTests",
+        "SnapshotDisplayPrivacyTests",
+        "TextObservationCaptureTests",
+        "VisualRecordingTests"
+      ],
+      "logSHA256": "cfbfbde09bfbdc6d01c3262979c52e443f0119c20dbeb958c0ecfff7ef40d6a6",
+      "selectionComplete": true,
+      "scope": "Software capture admission selection only; no native permission, physical capture or full v0 acceptance."
+    }
+  },
+  "negativeControlsRejected": [
+    "empty",
+    "truncated",
+    "duplicate",
+    "wrong-scope",
+    "failed"
+  ],
+  "scope": "CI log admission only; actual retained failed run remains failed.",
+  "currentWorkflowSHA256": "8b30f777dbc4cf7c11a56d943021cf4048cc9a5f17ab387372791eae088dac93",
+  "explicitPipefailBothSteps": true,
+  "priorThreeJobsUnchanged": true,
+  "hostedExecutionVerified": false
+}

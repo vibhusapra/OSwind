@@ -356,7 +356,7 @@
     "axis": "Privacy",
     "feature": "Private-window exclusion",
     "status": "partial",
-    "evidence": "Title heuristic; localized browser test matrix needed",
+    "evidence": "Runtime 31b44d0 requires fresh signed Chrome mode/process/physical-window proof before live capture by default; unknown/unsupported browsers skip, known private mode vetoes. Snapshot, replay, text, clipboard and audio guards plus strict settings migration tested. Whole Debug 2979 pass/203 skip/0 fail; focused Debug/optimized/TSan 191 pass/1 skip/0 fail each, no races. Current native Debug/TSan 3 pass/3 skip each: private hidden/minimized and actual lock refusal pass, unlocked normal proof/capture skipped. Locales, profiles, adapters, normal-app setup and sustained power remain open. See BROWSER-PRIVATE-PROOF-WIP.md.",
     "references": "Recall, TimeScroll, Retrace"
   },
   {
