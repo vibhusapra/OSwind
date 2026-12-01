@@ -1,0 +1,186 @@
+{
+  "format": "oswind-media-admission-diagnostics-v1",
+  "runtimeSource": "dc150d34f22cc1db2f9ab6dfb17593f09fbda869",
+  "checkedDate": "2026-12-01",
+  "change": "Phase-specific POSIX codes are captured immediately on directory open, fstat and lock openat failure. No paths, automatic retries, recovery policy or admission criteria changed.",
+  "debugComposite": {
+    "defined": 76,
+    "counts": {
+      "passed": 75,
+      "skipped": 1,
+      "failed": 0
+    },
+    "methodIDsMatchComplete76MethodTSanSelection": true,
+    "allSourceInputsEqualBetweenSelections": true,
+    "followupCommandUsesSkipBuild": true,
+    "scope": "Composite Debug observation; original incomplete wrapper remains false. No claim a second full76 Debug selection ran."
+  },
+  "currentSelections": {
+    "focused-tsan-v1": {
+      "defined": 76,
+      "counts": {
+        "passed": 75,
+        "skipped": 1,
+        "failed": 0
+      },
+      "logSHA256": "2e1ebe0287df5634a991eddd6a24d6289d6c9d432ccf5f5a5ebc5e23ac7bfd76"
+    },
+    "focused-optimized-v1": {
+      "defined": 76,
+      "counts": {
+        "passed": 75,
+        "skipped": 1,
+        "failed": 0
+      },
+      "logSHA256": "110ea164fb99179eb80612f23704fea456fe0f95f2121e50f0279e3277955e53"
+    }
+  },
+  "newFaultMethods": 4,
+  "raceWarnings": 0,
+  "originalHostedFailureUnresolved": true,
+  "originalHostedFailure": {
+    "head": "33198112e91e252cee0d3ad6243d47f315cb6dd5",
+    "run": 46678078361,
+    "job": 142751418141,
+    "logBytes": 10466231,
+    "logSHA256": "90e6aaea435e23cd56119b9d3f934ad24ea45e2ad0c319b82d7a4f1c5646c215",
+    "failedMethods": [
+      [
+        "OSwindAppTests.EntityMemoryModelTests testEntityNavigationKeepsVisibleScopeAndClearsOnOtherSection",
+        "2.057"
+      ]
+    ],
+    "errors": [
+      "2026-12-01T15:35:05.0338920Z /Users/runner/work/OSwind/OSwind/Sources/OSwindCore/MediaAdmissionLease.swift:41: error: -[OSwindAppTests.EntityMemoryModelTests testEntityNavigationKeepsVisibleScopeAndClearsOnOtherSection] : failed: caught error: \"unavailable(\"Cannot open the media admission lock\")\"",
+      "2026-12-01T16:07:22.0505800Z ##[error]Process completed with exit code 1."
+    ],
+    "defined": 3186,
+    "counts": {
+      "passed": 2979,
+      "skipped": 206,
+      "failed": 1
+    }
+  },
+  "targetedOldEngine": {
+    "actualFrozenPrivateEngineUnchanged": true,
+    "entityTestSourceIdentical": "0b61e79371e042fad46a58b708b3d56fe44435a5a612dbbe6398dcc50e21f29d",
+    "parentDescriptorLimitUnchanged": [
+      1048575,
+      9223372036854775807
+    ],
+    "observations": [
+      {
+        "condition": "normal",
+        "childDescriptorLimit": null,
+        "exitCode": 0,
+        "seconds": 1.9873390831053257,
+        "defined": 6,
+        "counts": {
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0
+        },
+        "logSHA256": "848872a43808d8f48874e8b92fbb47931f0b142531c4133e6ecc0dd83635513d",
+        "errors": []
+      },
+      {
+        "condition": "descriptor256",
+        "childDescriptorLimit": 256,
+        "exitCode": 0,
+        "seconds": 0.6848670418839902,
+        "defined": 6,
+        "counts": {
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0
+        },
+        "logSHA256": "132503f8491739caf173554f1587f18acc282778319ffc169a84b6082af847b2",
+        "errors": []
+      }
+    ],
+    "scope": "Targeted original entity suite on retained actual private Debug engine, normal and child-only descriptor limit256. Does not resolve the retained broader hosted failure."
+  },
+  "invalidFullProbe": {
+    "status": "Stopped by SIGTERM; helper companion missing beside frozen bundle. Six unrelated failures and partial observations cannot establish resource-pressure cause or qualify a runtime.",
+    "observations": {
+      "exitCode": -15,
+      "seconds": 851.965719249798,
+      "timedOut": false,
+      "defined": 2093,
+      "counts": {
+        "passed": 1967,
+        "skipped": 120,
+        "failed": 6
+      },
+      "failedMethods": [
+        "OSwindCoreTests.PersonalSyncMembershipUpdateTests testThreePublicSessionsExchangeAllThirteenKindsThenWriteOfflineAndReconnectWithoutDuplicates",
+        "OSwindAppTests.PersonalSyncPairingModelTests testEnrolledAppWipeReplacesClosedOwnerWithQuietFreshWorkspace",
+        "OSwindAppTests.PersonalSyncPairingModelTests testTerminationJoinsActualRestrictedRecoveryAfterCancellation",
+        "OSwindCoreTests.PreparationProcessTests testGuardianCancellationStopsTermIgnoringGrandchild",
+        "OSwindCoreTests.PreparationProcessTests testGuardianPreservesNormalExitStatus",
+        "OSwindCoreTests.PreparationProcessTests testGuardianStopsDescendantsAndReleasesLeaseAfterAbruptParentDeath"
+      ],
+      "errors": [
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/PersonalSyncMembershipUpdateTests.swift:175: error: -[OSwindCoreTests.PersonalSyncMembershipUpdateTests testThreePublicSessionsExchangeAllThirteenKindsThenWriteOfflineAndReconnectWithoutDuplicates] : failed: caught error: \"unavailable(\"Owned public three-device cycle did not finish: preparing\")\"",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindAppTests/PersonalSyncPairingModelTests.swift:84: error: -[OSwindAppTests.PersonalSyncPairingModelTests testEnrolledAppWipeReplacesClosedOwnerWithQuietFreshWorkspace] : failed: caught error: \"unavailable(\"Owned app connection did not reach upToDate; configured=true, preparing=false, changing=false, phase=preparing, sanitizer=false, budget=20s\")\"",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindAppTests/PersonalSyncPairingModelTests.swift:84: error: -[OSwindAppTests.PersonalSyncPairingModelTests testTerminationJoinsActualRestrictedRecoveryAfterCancellation] : failed: caught error: \"unavailable(\"Owned app connection did not reach upToDate; configured=true, preparing=false, changing=false, phase=preparing, sanitizer=false, budget=20s\")\"",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/PreparationProcessTests.swift:34: error: -[OSwindCoreTests.PreparationProcessTests testGuardianCancellationStopsTermIgnoringGrandchild] : XCTAssertTrue failed",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/PreparationProcessTests.swift:36: error: -[OSwindCoreTests.PreparationProcessTests testGuardianCancellationStopsTermIgnoringGrandchild] : XCTAssertFalse failed - Cannot start local model preparation (system error 2)",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/PreparationProcessTests.swift:48: error: -[OSwindCoreTests.PreparationProcessTests testGuardianPreservesNormalExitStatus] : XCTAssertTrue failed",
+        "<unknown>:0: error: -[OSwindCoreTests.PreparationProcessTests testGuardianPreservesNormalExitStatus] : failed: caught error: \"Cannot start local model preparation (system error 2)\"",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/PreparationProcessTests.swift:59: error: -[OSwindCoreTests.PreparationProcessTests testGuardianStopsDescendantsAndReleasesLeaseAfterAbruptParentDeath] : XCTUnwrap failed: threw error \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cparent.json\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/var/folders/p0/pvbw136x5yj_6yybdln6w60c0000gn/T/oswind-owned-preparation-AD37113D-5195-423E-8E6C-D450667AFDB7/parent.json, NSURL=file:///var/folders/p0/pvbw136x5yj_6yybdln6w60c0000gn/T/oswind-owned-preparation-AD37113D-5195-423E-8E6C-D450667AFDB7/parent.json, NSUnderlyingError=0xabbecf060 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/PreparationProcessTests.swift:59: error: -[OSwindCoreTests.PreparationProcessTests testGuardianStopsDescendantsAndReleasesLeaseAfterAbruptParentDeath] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cparent.json\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/var/folders/p0/pvbw136x5yj_6yybdln6w60c0000gn/T/oswind-owned-preparation-AD37113D-5195-423E-8E6C-D450667AFDB7/parent.json, NSURL=file:///var/folders/p0/pvbw136x5yj_6yybdln6w60c0000gn/T/oswind-owned-preparation-AD37113D-5195-423E-8E6C-D450667AFDB7/parent.json, NSUnderlyingError=0xabbecf060 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\""
+      ],
+      "peakObservedNumericDescriptors": 161,
+      "samples": 406,
+      "parentLimitUnchanged": [
+        1048575,
+        9223372036854775807
+      ],
+      "actualFrozenEngineUnchanged": true,
+      "logSHA256": "65d0d97420c103cf709de40bf5a28b08164b7bbdd4fc2b6e2a91b5e4894af20e",
+      "scope": "Diagnostic full retained privacy Debug test binary with a child-only256 descriptor limit; no runtime source edits. Resource pressure is a hypothesis, not established root cause. No current-query-source qualification."
+    },
+    "stopReason": {
+      "reason": "Invalid full diagnostic protocol: adjacent oswind-preparation-guardian not present beside frozen bundle; preparation/sync failures cannot be attributed to FD pressure. Entity-specific checks did not use that helper.",
+      "ownedPID": 92063,
+      "action": "SIGTERM verified owned xctest only",
+      "qualification": false
+    }
+  },
+  "CIReuse": {
+    "YAMLParsed": true,
+    "jobsBefore": [
+      "native",
+      "benchmark-harnesses",
+      "recording-names",
+      "browser-privacy"
+    ],
+    "jobsAfter": [
+      "native",
+      "benchmark-harnesses",
+      "recording-names"
+    ],
+    "originalRecordingStepsUnchanged": true,
+    "allSoftwareCommandsAndFiltersPreserved": true,
+    "runStepsContinueUnlessCancelled": true,
+    "nativeFlagsRemainStepScoped": true,
+    "hostedExecutionVerified": false
+  },
+  "package": {
+    "source": "dc150d34f22cc1db2f9ab6dfb17593f09fbda869",
+    "archiveBytes": 25698941,
+    "archiveSHA256": "c68246743d7398ff07ddd12597979dce4f1ddb5ca5b43e15a2c737ce74a875fa",
+    "canonicalCodeStrictSignatureExactNoteAndZIPRoundTrip": true,
+    "notarized": false,
+    "CIOnlyWorkingPatchPinned": "51014d259e5d5d14dce578fc43363dac5be7b197a74ad09abb40eec540ffa4ce"
+  },
+  "rawEvidence": {
+    "path": "media-admission-diagnostics-raw-v1.zip",
+    "bytes": 678595,
+    "sha256": "bc684927e1486be56311fcb5991b0237bdb02cbd95184b9589cfdd959cebb5ec",
+    "files": 52,
+    "credentialPatternHits": 0
+  },
+  "scope": "Observability and CI scheduling improvement only. Does not fix or explain the original hosted failure, establish whole-current-suite/device/energy acceptance, or promote any feature status."
+}
