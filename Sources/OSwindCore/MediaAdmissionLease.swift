@@ -29,16 +29,29 @@ public final class MediaAdmissionLease:@unchecked Sendable {
     deinit {release()}
     static func acquire(root:URL,exclusive:Bool,timeout:TimeInterval=30,expectedRoot:BackupFileStamp?=nil,onBusy:(()->Void)?=nil) throws -> MediaAdmissionLease {
         try Task.checkCancellation()
-        let directory=open(root.standardizedFileURL.resolvingSymlinksInPath().path,O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
-        guard directory>=0 else {throw OSwindError.unavailable("Cannot open the media admission directory")};defer {close(directory)}
+        let opened=root.standardizedFileURL.resolvingSymlinksInPath().path.withCString {path in
+            let file=open(path,O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+            return (file,file<0 ? errno:0)
+        }
+        let directory=opened.0
+        guard directory>=0 else {throw OSwindError.unavailable("Cannot open the media admission directory (POSIX \(opened.1))")};defer {close(directory)}
         return try acquire(directory:directory,exclusive:exclusive,timeout:timeout,expectedRoot:expectedRoot,onBusy:onBusy)
     }
     static func acquire(directory:Int32,exclusive:Bool,timeout:TimeInterval=30,expectedRoot:BackupFileStamp?=nil,onBusy:(()->Void)?=nil) throws -> MediaAdmissionLease {
         try Task.checkCancellation()
-        var rootMetadata=stat();guard fstat(directory,&rootMetadata)==0 else {throw OSwindError.unavailable("Cannot inspect the media directory")}
+        var rootMetadata=stat()
+        let inspected=fstat(directory,&rootMetadata),inspectionError=errno
+        guard inspected==0 else {throw OSwindError.unavailable("Cannot inspect the media directory (POSIX \(inspectionError))")}
         if let expectedRoot {guard rootMetadata.st_dev==expectedRoot.device,rootMetadata.st_ino==expectedRoot.inode else {throw OSwindError.invalid("The library directory changed. Reopen the intended library before writing or wiping.")}}
-        let name=".media-admission.lock",file=openat(directory,name,O_RDWR | O_CREAT | O_NOFOLLOW | O_CLOEXEC,0o600)
-        guard file>=0 else {throw OSwindError.unavailable("Cannot open the media admission lock")}
+        let name=".media-admission.lock"
+        // Capture errno before Swift releases the temporary C string. Do not
+        // guess a recovery policy or expose the library path in the message.
+        let opened=name.withCString {path in
+            let file=openat(directory,path,O_RDWR | O_CREAT | O_NOFOLLOW | O_CLOEXEC,0o600)
+            return (file,file<0 ? errno:0)
+        }
+        let file=opened.0
+        guard file>=0 else {throw OSwindError.unavailable("Cannot open the media admission lock (POSIX \(opened.1))")}
         var retained=false;defer {if !retained {close(file)}}
         var initial=stat();guard fstat(file,&initial)==0,initial.st_mode & S_IFMT==S_IFREG,initial.st_uid==getuid(),initial.st_nlink==1,initial.st_mode & 0o077==0 else {throw OSwindError.invalid("The media admission lock must be a private regular file")}
         let deadline=ProcessInfo.processInfo.systemUptime+timeout
