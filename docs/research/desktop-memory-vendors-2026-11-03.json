@@ -1,16 +1,16 @@
 {
   "format": "OSwind24-offering comparison with explicit per-row and per-field source dates",
   "checkedDate": "2026-12-01",
-  "scope": "Original20 rows retain November3 source dates, with explicit December1 field refreshes for Screenpipe/Rewind/Limitless. Four December1 additions: Anarlog, Cluely, ActivityWatch and Dayflow. Plans/features are publisher-stated; no new installed-app, encryption, checkout, energy or ranking validation. December 1 follow-up refreshes reviewed fields for Pieces, Littlebird, Granola and ScreenMemory; older unreviewed fields keep their original dates.",
+  "scope": "Original20 rows retain November3 source dates, with explicit December1 field refreshes for Screenpipe/Rewind/Limitless. Four December1 additions: Anarlog, Cluely, ActivityWatch and Dayflow. Plans/features are publisher-stated; no new installed-app, encryption, checkout, energy or ranking validation. December 1 follow-up refreshes reviewed fields for Pieces, Littlebird, Granola and ScreenMemory; older unreviewed fields keep their original dates. December 1 follow-up also checks Screenpipe private-capture PR status and contrasts the Retrace/haseab README with its website.",
   "vendors": [
     {
       "name": "Screenpipe",
       "lane": "Multimodal",
-      "plans": "Free recent-history plan. Annual list/renewal: Basic $250/year; Business $500/seat/year. A December 1 snapshot displayed a time-limited first-year $200/$400 promotion; no checkout or continuing promotion verified. Enterprise custom; Max/Ultra price not established.",
+      "plans": "Free recent-history plan. Standard annual page: Basic $250/year (~$21/month); Business $500/seat/year (~$42/month). An earlier December 1 snapshot displayed a first-year $200/$400 promotion; a later public page showed standard prices. No checkout or continuing promotion verified. Enterprise custom; Max/Ultra prices not established.",
       "features": "Screen, microphone/system audio, OCR and Accessibility text; timeline, search, AI questions, MCP, scheduled workflows, meeting reminders, saved model presets and narrated SOP exports.",
       "models": "Local/Ollama and supported cloud providers or own API credentials. Capture, cloud transcription, model requests, sync and connected apps have separate data paths. Local and enclave privacy-filter options.",
       "difference": "Broad capture/agent-workflow reference. Business adds personal-device sync, frontier models/400 monthly AI credits and seat management; shared teammate context, automatic workflow discovery and cloud API require Enterprise.",
-      "caveat": "December 1 pricing refresh only; other feature/model/license fields retain November 3 source dates. Promotion is an observed temporary display. No current binary, power, accuracy or checkout test.",
+      "caveat": "December 1 plans and private-capture source refresh; other feature/model/license fields retain November 3 dates. The background-incognito fix in PR6260 merged August21; the earlier focused-window bug is not claimed as a current unfixed defect. No current binary, power, accuracy, privacy or checkout audit.",
       "tags": [
         "pixels",
         "audio",
@@ -25,7 +25,9 @@
         "https://docs.screenpipe.com/privacy-filter",
         "https://docs.screenpipe.com/local-or-cloud-ai",
         "https://screenpipe.com/changelog",
-        "https://github.com/screenpipe/screenpipe/blob/main/LICENSE.md"
+        "https://github.com/screenpipe/screenpipe/blob/main/LICENSE.md",
+        "https://github.com/screenpipe/screenpipe/issues/6198",
+        "https://github.com/screenpipe/screenpipe/pull/6260"
       ],
       "checkedDate": "2026-11-03",
       "fieldCheckedDates": {
@@ -200,15 +202,16 @@
       "features": "Configurable captures, Apple Vision OCR, FTS5, timeline, app/date/exclusion filters, dashboard, Rewind import, hotkeys, HEVC storage and result highlighting.",
       "models": "Local Apple Silicon Mac app. README marks audio as disabled, semantic embeddings as prepared but inactive, and stored-data encryption as in progress.",
       "difference": "Clear visual-history and migration reference, with an explicit early-development status.",
-      "caveat": "README reports 50\u201370 GB/month and targets 15\u201320 GB/month; these are publisher figures and a target, not measured current parity or energy results.",
+      "caveat": "README still reports 50\u201370 GB/month and targets 15\u201320 GB/month; the website advertises 10\u201315 GB/month and has different coming-soon labels. These are conflicting publisher statements, not measured current storage, parity or energy results.",
       "tags": [
         "pixels",
         "source"
       ],
       "sources": [
-        "https://github.com/haseab/retrace/blob/main/README.md"
+        "https://github.com/haseab/retrace/blob/main/README.md",
+        "https://retrace.to/"
       ],
-      "checkedDate": "2026-11-03"
+      "checkedDate": "2026-12-01"
     },
     {
       "name": "Retrace / jhammant",

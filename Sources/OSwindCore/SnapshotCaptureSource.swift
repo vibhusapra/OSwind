@@ -12,6 +12,7 @@ struct SnapshotCaptureDeferral:Error {var reason:String}
     var capture:() async throws -> CGImage
     var includeAccessibilityText:Bool = true
     var privacyStillMasked:() async throws -> Bool = {true}
+    var windowID:UInt32? = nil
 }
 @MainActor struct SnapshotCaptureEnvironment {
     var locked:()->Bool = {SessionState.locked}
@@ -40,7 +41,7 @@ struct SnapshotCaptureDeferral:Error {var reason:String}
 }
 enum SnapshotContextBinding {
     static func matches(_ original:WindowContext,_ current:WindowContext)->Bool {
-        guard !original.secure,!current.secure,original.pid>0,original.pid==current.pid,original.bundle==current.bundle,original.title==current.title,original.url==current.url,original.bounds==current.bounds else {return false}
+        guard !original.secure,!current.secure,original.pid>0,original.pid==current.pid,original.bundle==current.bundle,original.processLaunchedAt==current.processLaunchedAt,original.title==current.title,original.url==current.url,original.bounds==current.bounds else {return false}
         if let b=current.bounds {return [b.minX,b.minY,b.width,b.height].allSatisfy(\.isFinite) && b.width>0 && b.height>0}
         return true
     }
@@ -50,7 +51,7 @@ struct DisplayPrivacyWindow:Sendable {var application:DisplayPrivacyApplication?
 enum SnapshotDisplayPrivacy {
     static func blocked(_ applications:[DisplayPrivacyApplication],windows:[DisplayPrivacyWindow],policy:PrivacyPolicy,ownBundle:String?)->Set<DisplayPrivacyApplication> {
         Set(Set(applications).union(windows.compactMap(\.application)).filter {app in
-            let browser=WindowContext(app:"",bundle:app.bundle,pid:app.pid,title:"",url:nil,accessibilityText:"",secure:false).browser
+            let browser=WindowContext.isBrowser(bundle:app.bundle) || NativeBrowserWindowPrivacy.declaresWebBrowsing(pid:app.pid,bundle:app.bundle)
             return browser || app.bundle==ownBundle || app.bundle=="com.oswind.desktop" || policy.exclusion(app:app.bundle,title:"",url:nil) != nil || windows.contains {window in window.application==app && policy.exclusion(app:app.bundle,title:window.title,url:nil) != nil}
         })
     }
@@ -67,6 +68,7 @@ enum SnapshotDisplayPrivacy {
         var crop:SnapshotRegion?=nil
         var includeAX:Bool=true
         var attached:(SCShareableContent)->Bool={_ in true}
+        var windowID:UInt32? = nil
     }
     static func applications(_ content:SCShareableContent)->[SCRunningApplication] {
         var seen=Set<DisplayPrivacyApplication>()
@@ -115,11 +117,11 @@ enum SnapshotDisplayPrivacy {
             let candidates=content.windows.filter {$0.owningApplication?.processID==context.pid && $0.windowLayer==0 && $0.frame.width>100 && $0.frame.height>100}
             guard let index=FocusedWindowBinding.select(candidates.map {.init(frame:$0.frame,title:$0.title)},context:context) else {throw SnapshotCaptureDeferral(reason:"Waiting for an unambiguous focused window")}
             let window=candidates[index]
-            guard settings.privacy.exclusion(app:context.bundle,title:window.title ?? context.title,url:context.url,isBrowser:context.browser)==nil else {throw SnapshotCaptureDeferral(reason:"Excluded window")}
+            guard context.captureExclusion(policy:settings.privacy,title:window.title ?? context.title,windowID:window.windowID)==nil else {throw SnapshotCaptureDeferral(reason:"Excluded window")}
             let crop=settings.snapshotRegions.focusedWindowCrop
             if let crop {_ = try crop.rect(in:window.frame.size)}
             let suffix=crop.map {"-crop-\($0.x)-\($0.y)-\($0.width)-\($0.height)"} ?? ""
-            plans.append(.init(filter:SCContentFilter(desktopIndependentWindow:window),display:"window-\(window.windowID)"+suffix,title:window.title ?? context.title,crop:crop,includeAX:crop==nil))
+            plans.append(.init(filter:SCContentFilter(desktopIndependentWindow:window),display:"window-\(window.windowID)"+suffix,title:window.title ?? context.title,crop:crop,includeAX:crop==nil,windowID:window.windowID))
             let id=window.windowID,title=window.title,frame=window.frame,policy=settings.privacy
             validate={latest in
                 let current=latest.windows.filter {$0.owningApplication?.processID==context.pid && $0.windowLayer==0 && $0.frame.width>100 && $0.frame.height>100}
@@ -142,7 +144,7 @@ enum SnapshotDisplayPrivacy {
             },includeAccessibilityText:plan.includeAX,privacyStillMasked:{
                 let latest=try await SCShareableContent.excludingDesktopWindows(true,onScreenWindowsOnly:true)
                 return validate(latest) && plan.attached(latest)
-            })
+            },windowID:plan.windowID)
         }
     }
 }

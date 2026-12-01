@@ -245,7 +245,7 @@ private struct AudioPrivacyFailure:LocalizedError {
         try current(token)
         guard startup.identityCurrent(context) else {throw AudioPrivacyFailure(message:"Application changed during privacy check · audio stopped")}
         guard !context.secure else {throw AudioPrivacyFailure(message:"Secure input · audio stopped")}
-        if let reason=settings.privacy.exclusion(app:context.bundle,title:context.title,url:context.url,isBrowser:context.browser) {throw AudioPrivacyFailure(message:"Audio stopped · "+reason)}
+        if let reason=context.captureExclusion(policy:settings.privacy) {throw AudioPrivacyFailure(message:"Audio stopped · "+reason)}
         return context
     }
     private func validateStartup(_ token:UUID) async throws {_ = try await privacyContext(token)}

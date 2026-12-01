@@ -37,7 +37,7 @@ enum AccessibilityCaptureRecord {
               context.app.utf8.count<=512,context.bundle.utf8.count<=512,context.title.utf8.count<=16384,
               (context.url?.utf8.count ?? 0)<=8192 else {throw OSwindError.invalid("Accessible context is protected or exceeds the text-only capture bounds")}
         guard !context.accessibilityText.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty else {throw SnapshotCaptureDeferral(reason:"No accessible window text · nothing saved")}
-        guard policy.exclusion(app:context.bundle,title:context.title,url:context.url,isBrowser:context.browser)==nil else {throw SnapshotCaptureDeferral(reason:"Excluded context · text not saved")}
+        guard context.captureExclusion(policy:policy)==nil else {throw SnapshotCaptureDeferral(reason:"Excluded context · text not saved")}
         let app=policy.sanitize(context.app).text,title=policy.sanitize(context.title).text,url=policy.sanitize(context.url ?? "").text,text=policy.sanitize(context.accessibilityText).text
         return Memory(timestamp:date,kind:.screen,app:app,bundleID:context.bundle,title:title,url:url.isEmpty ? nil:url,text:text,display:display,regions:[])
     }

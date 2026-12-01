@@ -14,6 +14,8 @@ struct SettingsView: View {
     @State private var keyStatus = ""
     @State private var deleteConfirm = false
     @State private var showHistoryErasure=false
+    @State private var browserPrivacySetup = ""
+    @State private var browserPrivacySetupBusy = false
     @State private var showSyncPairing=false
     @State private var downloadName = "qwen3-embedding:0.6b"
     init(initialTab: String = "Capture") { _tab = State(initialValue:initialTab) }
@@ -79,7 +81,7 @@ struct SettingsView: View {
                     permissionRow("Screen Recording",ready:CGPreflightScreenCaptureAccess(),detail:"Required to capture screen pixels and system audio.",url:"x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")
                     Button("Request Screen Recording") { _ = CGRequestScreenCaptureAccess() }
                 }
-                permissionRow("Accessibility",ready:AXIsProcessTrusted(),detail:textCaptureActive ? "Required for text-only capture. System audio and microphone access are separate." : "Optional for native apps; required by default for browser URL privacy rules.",url:"x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
+                permissionRow("Accessibility",ready:AXIsProcessTrusted(),detail:textCaptureActive ? "Required for text-only capture. System audio and microphone access are separate." : "Optional for native apps; required for verified browser capture and website rules.",url:"x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
                 Button("Request Accessibility") { let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String:true] as CFDictionary; _ = AXIsProcessTrustedWithOptions(options) }
                 Text("Global search: ⇧⌘Space. Pause/resume in app: ⇧⌘P. OSwind shows capture status in the menu bar.").font(.caption).foregroundStyle(.secondary)
             }
@@ -91,6 +93,17 @@ struct SettingsView: View {
                 multiline("Application bundle IDs",value:Binding(get:{m.settings.privacy.excludedApps.joined(separator:"\n")},set:{m.settings.privacy.excludedApps = entries($0)}))
                 multiline("Website domains",value:Binding(get:{m.settings.privacy.excludedDomains.joined(separator:"\n")},set:{m.settings.privacy.excludedDomains = entries($0)}))
                 multiline("Window title contains",value:Binding(get:{m.settings.privacy.excludedTitles.joined(separator:"\n")},set:{m.settings.privacy.excludedTitles = entries($0)}))
+                Toggle("Require verified browser privacy",isOn:$m.settings.privacy.requireBrowserPrivacyProof)
+                Text("Google Chrome is supported first. Other recognized browsers and unverified windows are skipped with verification on. Turning it off allows unverified capture; known private windows are still excluded.").font(.caption).foregroundStyle(.secondary)
+                HStack {
+                    Button("Set up Chrome privacy checks") {
+                        browserPrivacySetupBusy = true
+                        Task {browserPrivacySetup = await BrowserPrivacySetup.requestChromeAccess();browserPrivacySetupBusy = false}
+                    }.disabled(browserPrivacySetupBusy)
+                    if browserPrivacySetupBusy {ProgressView().controlSize(.small)}
+                    Button("Automation settings") {NSWorkspace.shared.open(URL(string:"x-apple.systempreferences:com.apple.preference.security?Privacy_Automation")!)}
+                }
+                if !browserPrivacySetup.isEmpty {Text(browserPrivacySetup).font(.caption).foregroundStyle(.secondary)}
                 Toggle("Skip browser capture if URL is unavailable",isOn:$m.settings.privacy.requireBrowserContext)
                 Text("With website exclusions, recognized browsers need an HTTP(S) URL with a hostname. Missing, invalid and internal-page URLs are skipped unless you turn this off.").font(.caption).foregroundStyle(.secondary)
             }

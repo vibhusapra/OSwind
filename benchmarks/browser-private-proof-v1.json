@@ -1,0 +1,123 @@
+{
+  "format": "oswind-browser-private-proof-v1",
+  "checkedUTC": "2026-12-01",
+  "runtimeSource": "31b44d0a7b001646b1cf4a1155fa311bc2abb183",
+  "baseSource": "f508a61b74eaa9f5e74f6618a07630902880663b",
+  "feature": "F045",
+  "featureStatus": "partial",
+  "wholeDebug": {
+    "defined": 3182,
+    "counts": {
+      "passed": 2979,
+      "skipped": 203,
+      "failed": 0
+    },
+    "logSHA256": "0bccf092c4dc245553c559fe4812be701b997e990a2daba4ac7b15963cd5ee0a"
+  },
+  "focused": {
+    "capture-integration-debug-v2": {
+      "defined": 192,
+      "counts": {
+        "passed": 191,
+        "skipped": 1,
+        "failed": 0
+      },
+      "logSHA256": "fb8e720d400230cdd8f6e0f425d98a6c608614c4886fa944109440312a6825df"
+    },
+    "capture-integration-optimized-v1": {
+      "defined": 192,
+      "counts": {
+        "passed": 191,
+        "skipped": 1,
+        "failed": 0
+      },
+      "logSHA256": "327eaba0edaf1e5e84c6e772ad038485a2ff07c1a026f483f9d9de363ec31621"
+    },
+    "capture-integration-tsan-v1": {
+      "defined": 192,
+      "counts": {
+        "passed": 191,
+        "skipped": 1,
+        "failed": 0
+      },
+      "logSHA256": "cfbfbde09bfbdc6d01c3262979c52e443f0119c20dbeb958c0ecfff7ef40d6a6"
+    }
+  },
+  "native": {
+    "native-integrated-debug-v2": {
+      "defined": 6,
+      "counts": {
+        "passed": 3,
+        "skipped": 3,
+        "failed": 0
+      },
+      "logSHA256": "ba32b48f4816fa4e2824d4b4787b9115b05514f467fe33dea26fd65c029d4e9f",
+      "normalMetadataQualified": false,
+      "privateMetadataQualified": true,
+      "nativeCaptureQualified": false,
+      "actualLockRefusalQualified": true
+    },
+    "native-integrated-tsan-v1": {
+      "defined": 6,
+      "counts": {
+        "passed": 3,
+        "skipped": 3,
+        "failed": 0
+      },
+      "logSHA256": "d53aacd1207da5e318cf3229e0c4258a9cfe5aebe87fc81ba08b783e04d4bb8b",
+      "normalMetadataQualified": false,
+      "privateMetadataQualified": true,
+      "nativeCaptureQualified": false,
+      "actualLockRefusalQualified": true
+    }
+  },
+  "threadSanitizerRaceWarnings": 0,
+  "productionInputsUnchangedAcrossQualifications": true,
+  "wholeDebugDefinitionLimit": "3182-method whole run precedes four added native condition methods. Current native class has six methods, separately run in Debug/TSan. No 3186-method whole-suite execution claim.",
+  "warmPrivateMetadata": {
+    "observations": 15,
+    "accepted": 15,
+    "medianMS": 71.887417,
+    "p95NearestRankMS": 79.185667,
+    "minimumMS": 64.529083,
+    "maximumMS": 79.185667,
+    "scope": "Fifteen warm native metadata source reads on one owned process/window per mode. Shared-host wall time includes signer checks and IPC. No pixel/OCR, energy, sustained cadence, whole app or competitor measurement."
+  },
+  "retainedFailures": {
+    "capture-integration-debug-v1": {
+      "defined": 192,
+      "passed": 161,
+      "skipped": 1,
+      "failed": 30
+    },
+    "native-integrated-debug-v1": {
+      "defined": 4,
+      "counts": {
+        "passed": 1,
+        "skipped": 1,
+        "failed": 2
+      },
+      "logSHA256": "13f42562082d98eaa476177abe1330c35c21aa67ec460ffc7ee12b5e95c4520d"
+    },
+    "otherCompileAttempts": "Original matcher/reader compile failures remain in raw evidence."
+  },
+  "nativeGeometryDiagnostic": "Actual locked session: Chrome source bounds x22/y55/1200x1040 differ from CG x106/y105/1081x937. Exact matching correctly refuses; no tolerance or lock-state override added.",
+  "package": {
+    "source": "31b44d0a7b001646b1cf4a1155fa311bc2abb183",
+    "archiveBytes": 25661938,
+    "archiveSHA256": "9a194e477ec36798723b634fba470ea73f5df8ac0c4042afa6a659921918beab",
+    "strictAdHocSignatureAndExactOwnCanonicalProducts": true,
+    "exactAuthoredNoteIDSearch": true,
+    "zipRoundTripAllFileHashesAndStrictSignature": true,
+    "notarized": false
+  },
+  "rawEvidence": {
+    "path": "browser-private-proof-raw-v1.zip",
+    "bytes": 3673589,
+    "sha256": "3503d9686b64bf086a0e20c43989b7284eb0e446660de1face0364d67084d425",
+    "files": 271,
+    "credentialPatternHits": 0,
+    "excluded": "All browser profile directories, engines/binaries and unrelated private signed download references."
+  },
+  "scope": "Chrome-first live proof integration and software admission; current actual private/lock controls. Normal-app permission setup, unlocked normal capture, broader browsers/locales/profiles, sustained energy, full v0 parity and ranking remain open."
+}

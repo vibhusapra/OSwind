@@ -36,7 +36,7 @@ enum AccessibilityReadScope:Sendable {case binding,full}
     init(scopedOperation:@escaping (WindowContext,AccessibilityReadScope) async ->WindowContext?) {operation=scopedOperation}
     func read(_ identity:WindowContext,scope:AccessibilityReadScope = .full) async ->WindowContext? {
         guard !Task.isCancelled else {return nil}
-        if let previous=active,previous.task.isCancelled || previous.identity.pid != identity.pid || previous.identity.bundle != identity.bundle || (previous.scope == .binding && scope == .full) {
+        if let previous=active,previous.task.isCancelled || previous.identity.pid != identity.pid || previous.identity.bundle != identity.bundle || previous.identity.processLaunchedAt != identity.processLaunchedAt || (previous.scope == .binding && scope == .full) {
             // Do not queue more IPC while a different/cancelled observation is
             // releasing its slot. Recheck admission after its actual completion.
             _=await previous.task.value
@@ -44,7 +44,7 @@ enum AccessibilityReadScope:Sendable {case binding,full}
         }
         let observer=UUID(),id:UUID,task:Task<WindowContext?,Never>
         if let current=active {
-            guard current.identity.pid==identity.pid,current.identity.bundle==identity.bundle,!current.task.isCancelled else {return nil}
+            guard current.identity.pid==identity.pid,current.identity.bundle==identity.bundle,current.identity.processLaunchedAt==identity.processLaunchedAt,!current.task.isCancelled else {return nil}
             // A new metadata request can start while an older one finishes.
             // A full reader must never join that narrower replacement.
             guard current.scope == .full || scope == .binding else {return nil}
@@ -179,16 +179,28 @@ private struct NativeAccessibilityTree:AccessibilityTreeSource {
 }
 public enum AccessibilityContext {
     @MainActor private static let coordinator=AccessibilityContextCoordinator(scopedOperation:{identity,scope in
-        await AccessibilityWorker.shared.run {try? AccessibilityTraversal.read(NativeAccessibilityTree(pid:identity.pid),identity:identity,budget:AccessibilityReadBudget(),scope:scope)}
+        await AccessibilityWorker.shared.run {
+            var observed = identity
+            if observed.browser {
+                observed.browserPrivacy = NativeBrowserWindowPrivacy.read(observed)
+                if case .privateWindow = observed.browserPrivacy { return observed }
+            }
+            guard AXIsProcessTrusted() else { return observed }
+            return try? AccessibilityTraversal.read(NativeAccessibilityTree(pid: observed.pid), identity: observed,
+                                                     budget: AccessibilityReadBudget(), scope: scope)
+        }
     })
     @MainActor private static func identity(targetBundleID:String?)->WindowContext? {
         let application=targetBundleID.flatMap {bundle in NSWorkspace.shared.runningApplications.first {$0.bundleIdentifier==bundle}} ?? (targetBundleID==nil ? NSWorkspace.shared.frontmostApplication:nil)
         guard let app=application,!app.isTerminated else {return nil}
-        return WindowContext(app:app.localizedName ?? "Unknown",bundle:app.bundleIdentifier ?? "",pid:app.processIdentifier,title:"",accessibilityText:"",secure:false)
+        var context = WindowContext(app:app.localizedName ?? "Unknown",bundle:app.bundleIdentifier ?? "",pid:app.processIdentifier,title:"",accessibilityText:"",secure:false)
+        context.processLaunchedAt = app.launchDate
+        context.declaredBrowserRole = NativeBrowserWindowPrivacy.declaresWebBrowsing(pid: context.pid, bundle: context.bundle)
+        return context
     }
     @MainActor public static func identityCurrent(_ context:WindowContext,targetBundleID:String?)->Bool {
         guard let now=identity(targetBundleID:targetBundleID) else {return false}
-        return context.pid==now.pid && context.bundle==now.bundle
+        return context.pid==now.pid && context.bundle==now.bundle && context.processLaunchedAt==now.processLaunchedAt
     }
     @MainActor public static func read(targetBundleID:String?=nil) async -> WindowContext? {
         await observe(targetBundleID:targetBundleID,scope:.full)
@@ -207,7 +219,6 @@ public enum AccessibilityContext {
         // Preserve the explicit optional-AX path for native apps. Browser URL
         // policy and unambiguous ScreenCaptureKit binding still apply; without
         // AX permission, secure-field detection and accessible text are absent.
-        if !AXIsProcessTrusted() {return selected}
         let context=await coordinator.read(selected,scope:scope)
         guard !Task.isCancelled,let context,identityCurrent(context,targetBundleID:targetBundleID) else {return nil}
         return context
