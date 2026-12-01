@@ -1,5 +1,13 @@
 # OSwind delivery ledger
 
+
+## 2026-12-01 — expanded answer guidance rejected after paired source review
+
+All **72 attempts returned answers** across twelve new fictional questions and three local providers, with matching retrieved-source order for all36 pairs. Expanded guidance still omits requested calculations/conflict qualification, adds an unsupported year in Apple, and turns an unconfirmed launch into negative certainty. Candidate `cbf4367` is **rejected and reverted**; all767 runtime/test/dependency inputs match the prior base. Its mechanically qualified package is marked rejected, not recommended delivery.
+
+All outputs,36 source-based engineering observations, exact prompts, five altered-record controls,59-method Debug/optimized/TSan checks and packaging receipts are retained. No semantic accuracy/ranking or completed-v0 claim. [Experiment and next steps](ANSWER-GUIDANCE-EXPERIMENT.md) · [Receipt](../benchmarks/answer-guidance-experiment-v1.json).
+
+
 ## 2026-12-01 — media refusal diagnostics; original hosted failure remains open
 
 Runtime `dc150d3` captures phase-specific POSIX codes without library paths or changed admission/recovery rules. Four real missing-root/bad-descriptor/unlinked-directory/symlink fault controls pass. Complete optimized/TSan selections each **75 passed / one skipped / zero failed**; disjoint Debug 61+15 observations reconcile to the same 76 methods, source unchanged. The first incomplete selector and invalid stopped old-engine full probe remain retained. Original hosted entity-navigation failure is not resolved by targeted passes or diagnostics.
