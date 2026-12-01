@@ -255,6 +255,20 @@ final class SyncPortableRecordTests:XCTestCase {
         var absent=projected;absent.audioSessionID=nil
         XCTAssertThrowsError(try SyncSourceBody(memory:absent,origin:origin,media:[],sessionBinding:first.audioSession) {_,_ in throw OSwindError.invalid("No recap")})
     }
+    func testCreatorRawSessionAcceptsOnlyItsExactOriginBinding()throws {
+        var memory=Memory(id:sourceID,timestamp:now,kind:.audio,text:"Owned returning peer edit")
+        memory.audioSessionID="native-session-\0-e\u{301}"
+        let token=try SyncSessionToken(origin:origin,localID:memory.audioSessionID!)
+        let implicit=try SyncSourceBody(memory:memory,origin:origin,media:[]) {_,_ in throw OSwindError.invalid("No recap")}
+        let explicit=try SyncSourceBody(memory:memory,origin:origin,media:[],sessionBinding:token) {_,_ in throw OSwindError.invalid("No recap")}
+        XCTAssertEqual(try SyncProtocolLimits.encode(implicit),try SyncProtocolLimits.encode(explicit))
+        let foreign=try SyncSessionToken(origin:"00000000-0000-0000-0000-000000009999",localID:memory.audioSessionID!)
+        XCTAssertThrowsError(try SyncSourceBody(memory:memory,origin:origin,media:[],sessionBinding:foreign) {_,_ in throw OSwindError.invalid("No recap")})
+        memory.audioSessionID="native-session-\0-\u{e9}"
+        XCTAssertThrowsError(try SyncSourceBody(memory:memory,origin:origin,media:[],sessionBinding:token) {_,_ in throw OSwindError.invalid("No recap")})
+        memory.audioSessionID=foreign.localProjection
+        XCTAssertThrowsError(try SyncSourceBody(memory:memory,origin:origin,media:[],sessionBinding:token) {_,_ in throw OSwindError.invalid("No recap")})
+    }
     func testRecapMetadataMustRemainAdmissibleBeforeLocalProjection()throws {
         try seedGraph();let all=try prepareGraph();let recap=try XCTUnwrap(all.first {if case .source(let body)=$0.body {return body.recap != nil};return false})
         let provider=try changed(recap) {fields in var provenance=fields["recap"] as! [String:Any];provenance["provider"]="owned\0provider";fields["recap"]=provenance};XCTAssertThrowsError(try provider.encoded())

@@ -1,0 +1,37 @@
+{
+  "createdUTC": "2026-12-01T12:55:41.236Z",
+  "reportSHA256": "01f350cc103f1126dea753e39c237b144796dca5c04e55543e7df4d0ed23ed3a",
+  "checks": {
+    "vendorCount": 24,
+    "featureCount": 83,
+    "updatedPrices": {
+      "Pieces": "$18.99",
+      "Littlebird": "$204/year",
+      "Granola": "$14/user/month",
+      "ScreenMemory": "$39"
+    },
+    "desktop": {
+      "viewport": 1600,
+      "document": 1600
+    },
+    "narrow": {
+      "viewport": 390,
+      "document": 390
+    }
+  },
+  "consoleErrors": [],
+  "scope": "Headless report filters, four reviewed prices, benchmark case count, unchanged feature counts and desktop/narrow layout. Images require separate visual inspection. No native-app or clipboard interaction.",
+  "visuals": [
+    {
+      "path": "docs/research/oswind-query-budget-desktop-2026-12-01.png",
+      "sha256": "02fcf8190a99961f565e9f35d3949709ce3ae7fce5d2b98f626a5318de73dd78",
+      "visuallyInspected": true
+    },
+    {
+      "path": "docs/research/oswind-query-budget-narrow-2026-12-01.png",
+      "sha256": "71255c2c15d2ee6a041f186c138c0a4da790dc9f13f586803923c5d4cacf7add",
+      "visuallyInspected": true
+    }
+  ],
+  "visualReview": "Desktop new benchmark panel and narrow Granola card inspected. Corrected narrow framing keeps its heading beneath the sticky navigation. All83 feature statuses unchanged. Narrow capture waited two animation frames for sticky positioning; nav top0,height52.5,scrollTop0."
+}

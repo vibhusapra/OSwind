@@ -1,0 +1,1885 @@
+{
+  "format": "oswind-recording-name-query-budget",
+  "version": 1,
+  "createdUTC": "2026-12-01T12:54:15.996927+00:00",
+  "runtimeDefinitionCommit": "c16ddee35cde1ce0f18e12227a90b726278945cd",
+  "status": "Read-budget regression corrected; full v0 incomplete",
+  "problem": "Actual published d12 head CI and retained5e optimized engine fail unchanged12-statement guard with33 statements at all three named densities.",
+  "implementation": [
+    "Fresh batched complete schema checks; no persistent schema admission cache.",
+    "One call-local continuity admission serves direct/group alias reads. Exact protected schema, budget, source bytes, checksums, catalog and canonical frame checks remain.",
+    "Only confirmed empty proof/catalog namespaces avoid their empty probes. Existing/protected namespaces still require complete current checks.",
+    "No test assertion,12-statement budget, wire format or schema definition changed."
+  ],
+  "publishedHeadFailure": {
+    "head": "d12c9c230036e33554bef1184aa4e7c5319aca7a",
+    "runURL": "https://github.com/vibhusapra/OSwind/actions/runs/46635879361",
+    "jobID": 142602117766,
+    "originalJobLogSHA256": "b8c28cbd91683b9a2760c2b4c85a8c3fffea2fe91c71649a66461fe103816a50",
+    "rawLogPath": "publication-v1/ci-d12-job-api.log",
+    "failure": "One method, three33-versus12assertions"
+  },
+  "originalNegative": {
+    "exitCode": 1,
+    "defined": 1,
+    "counts": {
+      "passed": 0,
+      "skipped": 0,
+      "failed": 1
+    },
+    "sourceAndSameActualEngineUnchanged": true,
+    "logSHA256": "78d1c3f8b5ee6d8010311d2172da552ee39495e0c9533fe682392dd3b7fafd36",
+    "errors": [
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionNamePerformanceTests.swift:57: error: -[OSwindCoreTests.RecordingSessionNamePerformanceTests testOwnedSessionNameLookupCostAtDifferentDensities] : XCTAssertLessThanOrEqual failed: (\"33\") is greater than (\"12\") - Ready lookup must batch its bounded representatives",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionNamePerformanceTests.swift:57: error: -[OSwindCoreTests.RecordingSessionNamePerformanceTests testOwnedSessionNameLookupCostAtDifferentDensities] : XCTAssertLessThanOrEqual failed: (\"33\") is greater than (\"12\") - Ready lookup must batch its bounded representatives",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionNamePerformanceTests.swift:57: error: -[OSwindCoreTests.RecordingSessionNamePerformanceTests testOwnedSessionNameLookupCostAtDifferentDensities] : XCTAssertLessThanOrEqual failed: (\"33\") is greater than (\"12\") - Ready lookup must batch its bounded representatives"
+    ],
+    "scope": "Reproduce actual CI33-versus12statement regression using unchanged original opt-in test on actual retained5e optimized engine; not a qualification replay for provenance."
+  },
+  "intermediateCandidate": {
+    "exitCode": 1,
+    "defined": 85,
+    "counts": {
+      "passed": 84,
+      "skipped": 0,
+      "failed": 1
+    },
+    "sourceAndAllPriorFrozenEnginesUnchanged": true,
+    "logSHA256": "80997e9e591c716fab503a59a17275203825fd02d38abcc32403f5b2a7d5572c",
+    "errors": [
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionNamePerformanceTests.swift:57: error: -[OSwindCoreTests.RecordingSessionNamePerformanceTests testOwnedSessionNameLookupCostAtDifferentDensities] : XCTAssertLessThanOrEqual failed: (\"17\") is greater than (\"12\") - Ready lookup must batch its bounded representatives",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionNamePerformanceTests.swift:57: error: -[OSwindCoreTests.RecordingSessionNamePerformanceTests testOwnedSessionNameLookupCostAtDifferentDensities] : XCTAssertLessThanOrEqual failed: (\"17\") is greater than (\"12\") - Ready lookup must batch its bounded representatives",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionNamePerformanceTests.swift:57: error: -[OSwindCoreTests.RecordingSessionNamePerformanceTests testOwnedSessionNameLookupCostAtDifferentDensities] : XCTAssertLessThanOrEqual failed: (\"17\") is greater than (\"12\") - Ready lookup must batch its bounded representatives"
+    ],
+    "scope": "Fresh batch-schema candidate; unchanged CI12-statement test plus current continuity/transport/identity/erasure/read-only guards.",
+    "actualEngineFrozen": true
+  },
+  "focusedDebug": {
+    "exitCode": 0,
+    "defined": 359,
+    "counts": {
+      "passed": 344,
+      "skipped": 15,
+      "failed": 0
+    },
+    "sourceAndAllPriorFrozenEnginesUnchanged": true,
+    "logSHA256": "44c0ec422e82e7c83cb1ec266bce19ddb668284abc58d266bc078c8d659000d6",
+    "errors": [],
+    "scope": "Combined fresh alias admission; unchanged12-statement test, exact declared parent classes for incoming/transport extension methods and identity/proof/erasure/read-only guards. Explicit nativeKeychain/APFS flags; existing owned parent created. No test assertion or budget changed.",
+    "expectedClasses": [
+      "RecordingDetailsTests",
+      "RecordingSessionContinuityTests",
+      "RecordingSessionNamePerformanceTests",
+      "SyncIdentityCatalogTests",
+      "SyncIncomingSourceTests",
+      "SyncNativeReceivedRetirementTests"
+    ],
+    "actualClasses": [
+      "RecordingDetailsTests",
+      "RecordingSessionContinuityTests",
+      "RecordingSessionNamePerformanceTests",
+      "SyncIdentityCatalogTests",
+      "SyncIncomingSourceTests",
+      "SyncNativeReceivedRetirementTests",
+      "SyncRecordingDetailsTests"
+    ],
+    "selectionComplete": true,
+    "qualificationPassed": true,
+    "actualEngineFrozen": true
+  },
+  "focusedOptimized": {
+    "exitCode": 0,
+    "defined": 359,
+    "counts": {
+      "passed": 344,
+      "skipped": 15,
+      "failed": 0
+    },
+    "sourceAndAllPriorFrozenEnginesUnchanged": true,
+    "logSHA256": "cb01279e293cece78de4e5768e7c4d5419640279e78109f81ac3e505e955654a",
+    "errors": [],
+    "scope": "Optimized qualification of committed batching fix; unchanged12-statement test, exact declared parent classes for incoming/transport extension methods and identity/proof/erasure/read-only guards. Explicit nativeKeychain/APFS flags; existing owned parent created. No test assertion or budget changed.",
+    "expectedClasses": [
+      "RecordingDetailsTests",
+      "RecordingSessionContinuityTests",
+      "RecordingSessionNamePerformanceTests",
+      "SyncIdentityCatalogTests",
+      "SyncIncomingSourceTests",
+      "SyncNativeReceivedRetirementTests"
+    ],
+    "actualClasses": [
+      "RecordingDetailsTests",
+      "RecordingSessionContinuityTests",
+      "RecordingSessionNamePerformanceTests",
+      "SyncIdentityCatalogTests",
+      "SyncIncomingSourceTests",
+      "SyncNativeReceivedRetirementTests",
+      "SyncRecordingDetailsTests"
+    ],
+    "selectionComplete": true,
+    "qualificationPassed": true,
+    "actualEngineFrozen": true
+  },
+  "broadThreadSanitizer": {
+    "sourceBase": "c16ddee35cde1ce0f18e12227a90b726278945cd",
+    "command": [
+      "swift",
+      "test",
+      "--sanitize",
+      "thread",
+      "--scratch-path",
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-links-v1/calendar-integration-v1/tsan-build",
+      "--jobs",
+      "2",
+      "--filter",
+      "OSwindAppTests.LibraryOpeningTests|OSwindAppTests.MeetingsModelTests|OSwindAppTests.OwnerAdditionAppSessionTests|OSwindAppTests.PeerMembershipAppSessionTests|OSwindAppTests.RecordedMeetingsModelTests|OSwindAppTests.RecordingCalendarModelTests|OSwindAppTests.RecordingCalendarRenderTests|OSwindAppTests.RecordingNameRenderTests|OSwindAppTests.RecordingNamesModelTests|OSwindAppTests.SourceWorkSessionTests|OSwindAppTests.VaultSessionTests|OSwindCoreTests.HistoricalErasureCrashTests|OSwindCoreTests.HistoricalErasureMigrationTests|OSwindCoreTests.HistoricalErasureScopeTests|OSwindCoreTests.HistoricalRecapTests|OSwindCoreTests.HistoryErasureTests|OSwindCoreTests.MeetingContextTests|OSwindCoreTests.MeetingRequestTests|OSwindCoreTests.NativeRecordedMeetingTests|OSwindCoreTests.RecordedMeetingIdentifierTests|OSwindCoreTests.RecordedMeetingPortabilityTests|OSwindCoreTests.RecordedMeetingRevisionTests|OSwindCoreTests.RecordedMeetingTests|OSwindCoreTests.RecordingCalendarLinkTests|OSwindCoreTests.RecordingDetailsTests|OSwindCoreTests.RecordingScopeTests|OSwindCoreTests.SyncHistoricalCitationTests|OSwindCoreTests.SyncIncomingSourceTests|OSwindCoreTests.SyncOriginalEvidenceTests|OSwindCoreTests.SyncOutgoingTests|OSwindCoreTests.SyncPortableRecordTests|OSwindCoreTests.SyncRecordingDetailsTests|OSwindCoreTests.SyncVersionStoreTests|OSwindCoreTests.SyncSignedFolderTests|OSwindCoreTests.RecordingSessionContinuityTests|OSwindCoreTests.SyncNativeReceivedRetirementTests|OSwindCoreTests.SyncNativeWriterAdmissionTests|OSwindCoreTests.LibraryBackupTests|OSwindCoreTests.LibraryRestoreTests|OSwindCoreTests.LibraryRecoveryTests|OSwindCoreTests.BackupFileTreeTests|OSwindCoreTests.BackupWorkspaceTests|OSwindCoreTests.BackupManifestTests|OSwindCoreTests.BackupCleanupTests|OSwindCoreTests.BackupMemberAccessTests|OSwindCoreTests.NativeVaultQueryRecoveryTests"
+    ],
+    "exitCode": 0,
+    "commandWallSeconds": 1301.626115166815,
+    "sourcePriorActualFilesAndCorporaUnchanged": true,
+    "defined": 995,
+    "counts": {
+      "passed": 972,
+      "skipped": 23,
+      "failed": 0
+    },
+    "logSHA256": "43c9051960374cb04ed91bc57886ba03a868b0e8848485b7cd14fea19deb2255",
+    "diagnostics": [],
+    "scope": "Broad sanitizer qualification of committedc16ddee fresh-schema/query-budget fix. Actual methodID set must equal prior995-method selection. Current perf flag, native Keychain/APFS, component renders, actual prior CLI and both real legacy archives supplied; parent owned directory explicitly created. Original12-statement assertion unchanged. No physical/provider/power/ranking acceptance.",
+    "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+    "methodSelectionMatchesPriorBroad": true,
+    "missingMethodIDs": [],
+    "unexpectedMethodIDs": [],
+    "sanitizerWarningReports": 0,
+    "qualificationPassed": true,
+    "actualEngineFrozen": true
+  },
+  "sanitizerSelectionReconciliation": {
+    "broad995DidNotSelectPerformanceClass": true,
+    "oneMethodSameEngineFollowup": {
+      "command": [
+        "swift",
+        "test",
+        "--sanitize",
+        "thread",
+        "--skip-build",
+        "--scratch-path",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-links-v1/calendar-integration-v1/tsan-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "RecordingSessionNamePerformanceTests.testOwnedSessionNameLookupCostAtDifferentDensities"
+      ],
+      "exitCode": 0,
+      "seconds": 52.29005458392203,
+      "defined": 1,
+      "methods": [
+        "OSwindCoreTests.RecordingSessionNamePerformanceTests testOwnedSessionNameLookupCostAtDifferentDensities"
+      ],
+      "counts": {
+        "passed": 1,
+        "skipped": 0,
+        "failed": 0
+      },
+      "sanitizerWarningReports": 0,
+      "sameActualEngineAndSourceUnchanged": true,
+      "logSHA256": "6def64e33e392e4cb9f077c17fe7064885499b4828d22934a146d00172980763",
+      "scope": "One unchanged12-statement query-budget method under TSan; source and actual995-method binary unchanged before/after. Instrumented timings are not comparable performance measurements.",
+      "qualificationPassed": true
+    }
+  },
+  "selectionsOverlap": true,
+  "actualSourceCommitBinding": {
+    "commit": "c16ddee35cde1ce0f18e12227a90b726278945cd",
+    "qualifiedSourceBytesEqualFocusedDebugV2": true,
+    "actualDebugRunBase": "d12c9c230036e33554bef1184aa4e7c5319aca7a",
+    "scope": "Real three-file runtime change; source bytes equal already executed359-method Debug run. No test replay or rebuild to add commit metadata.",
+    "observedUTC": "2026-12-01T12:14:06.921903+00:00"
+  },
+  "matchedOptimizedComparison": {
+    "host": {
+      "macOS": "26.6.2",
+      "architecture": "arm64",
+      "cpuCount": 18,
+      "hardware": [
+        "Mac17,6",
+        "18",
+        "137438953472",
+        "Apple M5 Max"
+      ],
+      "scope": "Same host for all runs, no exclusive CPU or thermal control"
+    },
+    "scope": "Matched alternating runs of retained actual optimized engines; same authored fixture generator, unchanged query-budget assertion; shared host, no controlled energy, UI or competitor claim. Old engine is expected to fail33>12; each failure retained. Followup justified by unresolved initial wall-clock regression.",
+    "runs": [
+      {
+        "startedUTC": "2026-12-01T12:48:10.007473+00:00",
+        "loadAverageBefore": [
+          5.5703125,
+          5.95068359375,
+          6.85107421875
+        ],
+        "loadAverageAfter": [
+          5.49267578125,
+          5.91845703125,
+          6.8232421875
+        ],
+        "engine": "before",
+        "index": 0,
+        "command": [
+          "xcrun",
+          "xctest",
+          "-XCTest",
+          "OSwindCoreTests.RecordingSessionNamePerformanceTests/testOwnedSessionNameLookupCostAtDifferentDensities",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-full-optimized-v1/actual-engine/OSwindPackageTests.xctest"
+        ],
+        "exitCode": 1,
+        "seconds": 16.222021207911894,
+        "logSHA256": "59989445dadb1fbdbdcb2bc64f3f3c15e8093be84f8b73d6edc5d02f077e00fd",
+        "cases": [
+          {
+            "name": "no-names",
+            "statementCount": 9,
+            "measuredSamples": 23,
+            "warmMedianMS": 0.111834
+          },
+          {
+            "name": "one-loaded-name",
+            "statementCount": 33,
+            "measuredSamples": 23,
+            "warmMedianMS": 5.6282499999999995
+          },
+          {
+            "name": "all-512-loaded-names",
+            "statementCount": 33,
+            "measuredSamples": 23,
+            "warmMedianMS": 9.000417
+          },
+          {
+            "name": "loaded-names-plus-4488-other-names",
+            "statementCount": 33,
+            "measuredSamples": 23,
+            "warmMedianMS": 8.771374999999999
+          }
+        ]
+      },
+      {
+        "startedUTC": "2026-12-01T12:48:26.525017+00:00",
+        "loadAverageBefore": [
+          5.49267578125,
+          5.91845703125,
+          6.8232421875
+        ],
+        "loadAverageAfter": [
+          5.8564453125,
+          5.98486328125,
+          6.8310546875
+        ],
+        "engine": "after",
+        "index": 1,
+        "command": [
+          "xcrun",
+          "xctest",
+          "-XCTest",
+          "OSwindCoreTests.RecordingSessionNamePerformanceTests/testOwnedSessionNameLookupCostAtDifferentDensities",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-name-query-budget-v1/focused-optimized-v1/actual-engine/OSwindPackageTests.xctest"
+        ],
+        "exitCode": 0,
+        "seconds": 17.002872582990676,
+        "logSHA256": "feb8c9ad7f71e8998851a64499f7f37a8805070b795175927a43e939765c7524",
+        "cases": [
+          {
+            "name": "no-names",
+            "statementCount": 9,
+            "measuredSamples": 23,
+            "warmMedianMS": 0.11591699999999999
+          },
+          {
+            "name": "one-loaded-name",
+            "statementCount": 12,
+            "measuredSamples": 23,
+            "warmMedianMS": 4.5632090000000005
+          },
+          {
+            "name": "all-512-loaded-names",
+            "statementCount": 12,
+            "measuredSamples": 23,
+            "warmMedianMS": 7.561458
+          },
+          {
+            "name": "loaded-names-plus-4488-other-names",
+            "statementCount": 12,
+            "measuredSamples": 23,
+            "warmMedianMS": 7.636457999999999
+          }
+        ]
+      },
+      {
+        "startedUTC": "2026-12-01T12:48:43.768164+00:00",
+        "loadAverageBefore": [
+          5.8564453125,
+          5.98486328125,
+          6.8310546875
+        ],
+        "loadAverageAfter": [
+          5.740234375,
+          5.9521484375,
+          6.8046875
+        ],
+        "engine": "after",
+        "index": 2,
+        "command": [
+          "xcrun",
+          "xctest",
+          "-XCTest",
+          "OSwindCoreTests.RecordingSessionNamePerformanceTests/testOwnedSessionNameLookupCostAtDifferentDensities",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-name-query-budget-v1/focused-optimized-v1/actual-engine/OSwindPackageTests.xctest"
+        ],
+        "exitCode": 0,
+        "seconds": 13.326070042094216,
+        "logSHA256": "421cf23b27108befc0dbce1388058a0d390a52eb3530a3ad3f8b66d43f9dba06",
+        "cases": [
+          {
+            "name": "no-names",
+            "statementCount": 9,
+            "measuredSamples": 23,
+            "warmMedianMS": 0.114875
+          },
+          {
+            "name": "one-loaded-name",
+            "statementCount": 12,
+            "measuredSamples": 23,
+            "warmMedianMS": 4.583292
+          },
+          {
+            "name": "all-512-loaded-names",
+            "statementCount": 12,
+            "measuredSamples": 23,
+            "warmMedianMS": 7.808083000000001
+          },
+          {
+            "name": "loaded-names-plus-4488-other-names",
+            "statementCount": 12,
+            "measuredSamples": 23,
+            "warmMedianMS": 7.712834
+          }
+        ]
+      },
+      {
+        "startedUTC": "2026-12-01T12:48:57.344417+00:00",
+        "loadAverageBefore": [
+          5.740234375,
+          5.9521484375,
+          6.8046875
+        ],
+        "loadAverageAfter": [
+          5.28662109375,
+          5.83935546875,
+          6.7490234375
+        ],
+        "engine": "before",
+        "index": 3,
+        "command": [
+          "xcrun",
+          "xctest",
+          "-XCTest",
+          "OSwindCoreTests.RecordingSessionNamePerformanceTests/testOwnedSessionNameLookupCostAtDifferentDensities",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-full-optimized-v1/actual-engine/OSwindPackageTests.xctest"
+        ],
+        "exitCode": 1,
+        "seconds": 13.03384487517178,
+        "logSHA256": "a558fe80fc86c4d15de5459b5a9b6439133636e3f5c73a56cec13467416141fe",
+        "cases": [
+          {
+            "name": "no-names",
+            "statementCount": 9,
+            "measuredSamples": 23,
+            "warmMedianMS": 0.12216700000000001
+          },
+          {
+            "name": "one-loaded-name",
+            "statementCount": 33,
+            "measuredSamples": 23,
+            "warmMedianMS": 6.060667
+          },
+          {
+            "name": "all-512-loaded-names",
+            "statementCount": 33,
+            "measuredSamples": 23,
+            "warmMedianMS": 8.619875
+          },
+          {
+            "name": "loaded-names-plus-4488-other-names",
+            "statementCount": 33,
+            "measuredSamples": 23,
+            "warmMedianMS": 9.216708
+          }
+        ]
+      },
+      {
+        "startedUTC": "2026-12-01T12:49:10.643617+00:00",
+        "loadAverageBefore": [
+          5.28662109375,
+          5.83935546875,
+          6.7490234375
+        ],
+        "loadAverageAfter": [
+          5.3759765625,
+          5.830078125,
+          6.72998046875
+        ],
+        "engine": "before",
+        "index": 4,
+        "command": [
+          "xcrun",
+          "xctest",
+          "-XCTest",
+          "OSwindCoreTests.RecordingSessionNamePerformanceTests/testOwnedSessionNameLookupCostAtDifferentDensities",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-full-optimized-v1/actual-engine/OSwindPackageTests.xctest"
+        ],
+        "exitCode": 1,
+        "seconds": 16.723994083004072,
+        "logSHA256": "82d9a26ae71a810d3534e7fad88d73259860fad878607ebbee7ac6b1045f1f01",
+        "cases": [
+          {
+            "name": "no-names",
+            "statementCount": 9,
+            "measuredSamples": 23,
+            "warmMedianMS": 0.133917
+          },
+          {
+            "name": "one-loaded-name",
+            "statementCount": 33,
+            "measuredSamples": 23,
+            "warmMedianMS": 5.931875
+          },
+          {
+            "name": "all-512-loaded-names",
+            "statementCount": 33,
+            "measuredSamples": 23,
+            "warmMedianMS": 8.479917
+          },
+          {
+            "name": "loaded-names-plus-4488-other-names",
+            "statementCount": 33,
+            "measuredSamples": 23,
+            "warmMedianMS": 8.536792
+          }
+        ]
+      },
+      {
+        "startedUTC": "2026-12-01T12:49:27.619862+00:00",
+        "loadAverageBefore": [
+          5.3759765625,
+          5.830078125,
+          6.72998046875
+        ],
+        "loadAverageAfter": [
+          12.97216796875,
+          7.48779296875,
+          7.30078125
+        ],
+        "engine": "after",
+        "index": 5,
+        "command": [
+          "xcrun",
+          "xctest",
+          "-XCTest",
+          "OSwindCoreTests.RecordingSessionNamePerformanceTests/testOwnedSessionNameLookupCostAtDifferentDensities",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-name-query-budget-v1/focused-optimized-v1/actual-engine/OSwindPackageTests.xctest"
+        ],
+        "exitCode": 0,
+        "seconds": 17.543835625052452,
+        "logSHA256": "7169553ed25b57d32b982cf3382819dfb1eeeae5f54588fc05776ec599254ec2",
+        "cases": [
+          {
+            "name": "no-names",
+            "statementCount": 9,
+            "measuredSamples": 23,
+            "warmMedianMS": 0.11649999999999999
+          },
+          {
+            "name": "one-loaded-name",
+            "statementCount": 12,
+            "measuredSamples": 23,
+            "warmMedianMS": 4.703792
+          },
+          {
+            "name": "all-512-loaded-names",
+            "statementCount": 12,
+            "measuredSamples": 23,
+            "warmMedianMS": 9.781958
+          },
+          {
+            "name": "loaded-names-plus-4488-other-names",
+            "statementCount": 12,
+            "measuredSamples": 23,
+            "warmMedianMS": 9.123167
+          }
+        ]
+      }
+    ],
+    "completed": true,
+    "actualRetainedEnginesUnchanged": true,
+    "medianOfRunMedians": {
+      "before": {
+        "no-names": 0.12216700000000001,
+        "one-loaded-name": 5.931875,
+        "all-512-loaded-names": 8.619875,
+        "loaded-names-plus-4488-other-names": 8.771374999999999
+      },
+      "after": {
+        "no-names": 0.11591699999999999,
+        "one-loaded-name": 4.583292,
+        "all-512-loaded-names": 7.808083000000001,
+        "loaded-names-plus-4488-other-names": 7.712834
+      }
+    }
+  },
+  "initialUnmatchedSamples": {
+    "before": {
+      "cases": [
+        {
+          "expectedNames": 0,
+          "name": "no-names",
+          "observations": [
+            {
+              "iteration": 0,
+              "seconds": 0.000225167,
+              "warmup": true
+            },
+            {
+              "iteration": 1,
+              "seconds": 0.000117167,
+              "warmup": true
+            },
+            {
+              "iteration": 2,
+              "seconds": 0.000109583,
+              "warmup": false
+            },
+            {
+              "iteration": 3,
+              "seconds": 0.000106875,
+              "warmup": false
+            },
+            {
+              "iteration": 4,
+              "seconds": 0.000107375,
+              "warmup": false
+            },
+            {
+              "iteration": 5,
+              "seconds": 0.000101625,
+              "warmup": false
+            },
+            {
+              "iteration": 6,
+              "seconds": 0.000101875,
+              "warmup": false
+            },
+            {
+              "iteration": 7,
+              "seconds": 0.000103833,
+              "warmup": false
+            },
+            {
+              "iteration": 8,
+              "seconds": 0.000109959,
+              "warmup": false
+            },
+            {
+              "iteration": 9,
+              "seconds": 0.000106875,
+              "warmup": false
+            },
+            {
+              "iteration": 10,
+              "seconds": 0.000106958,
+              "warmup": false
+            },
+            {
+              "iteration": 11,
+              "seconds": 0.000108167,
+              "warmup": false
+            },
+            {
+              "iteration": 12,
+              "seconds": 0.000107542,
+              "warmup": false
+            },
+            {
+              "iteration": 13,
+              "seconds": 0.000108209,
+              "warmup": false
+            },
+            {
+              "iteration": 14,
+              "seconds": 0.000110041,
+              "warmup": false
+            },
+            {
+              "iteration": 15,
+              "seconds": 0.000110167,
+              "warmup": false
+            },
+            {
+              "iteration": 16,
+              "seconds": 0.000108458,
+              "warmup": false
+            },
+            {
+              "iteration": 17,
+              "seconds": 0.000105875,
+              "warmup": false
+            },
+            {
+              "iteration": 18,
+              "seconds": 0.000107333,
+              "warmup": false
+            },
+            {
+              "iteration": 19,
+              "seconds": 0.000105584,
+              "warmup": false
+            },
+            {
+              "iteration": 20,
+              "seconds": 0.000110208,
+              "warmup": false
+            },
+            {
+              "iteration": 21,
+              "seconds": 0.00010625,
+              "warmup": false
+            },
+            {
+              "iteration": 22,
+              "seconds": 0.000107542,
+              "warmup": false
+            },
+            {
+              "iteration": 23,
+              "seconds": 0.000109458,
+              "warmup": false
+            },
+            {
+              "iteration": 24,
+              "seconds": 0.000108084,
+              "warmup": false
+            }
+          ],
+          "statementCount": 9
+        },
+        {
+          "expectedNames": 1,
+          "name": "one-loaded-name",
+          "observations": [
+            {
+              "iteration": 0,
+              "seconds": 0.005316542,
+              "warmup": true
+            },
+            {
+              "iteration": 1,
+              "seconds": 0.005123958,
+              "warmup": true
+            },
+            {
+              "iteration": 2,
+              "seconds": 0.005260709,
+              "warmup": false
+            },
+            {
+              "iteration": 3,
+              "seconds": 0.005302458,
+              "warmup": false
+            },
+            {
+              "iteration": 4,
+              "seconds": 0.005218791,
+              "warmup": false
+            },
+            {
+              "iteration": 5,
+              "seconds": 0.005171541,
+              "warmup": false
+            },
+            {
+              "iteration": 6,
+              "seconds": 0.005062042,
+              "warmup": false
+            },
+            {
+              "iteration": 7,
+              "seconds": 0.004753542,
+              "warmup": false
+            },
+            {
+              "iteration": 8,
+              "seconds": 0.00494075,
+              "warmup": false
+            },
+            {
+              "iteration": 9,
+              "seconds": 0.005130042,
+              "warmup": false
+            },
+            {
+              "iteration": 10,
+              "seconds": 0.005110292,
+              "warmup": false
+            },
+            {
+              "iteration": 11,
+              "seconds": 0.0051935,
+              "warmup": false
+            },
+            {
+              "iteration": 12,
+              "seconds": 0.005168833,
+              "warmup": false
+            },
+            {
+              "iteration": 13,
+              "seconds": 0.004878709,
+              "warmup": false
+            },
+            {
+              "iteration": 14,
+              "seconds": 0.004881791,
+              "warmup": false
+            },
+            {
+              "iteration": 15,
+              "seconds": 0.005058667,
+              "warmup": false
+            },
+            {
+              "iteration": 16,
+              "seconds": 0.00536625,
+              "warmup": false
+            },
+            {
+              "iteration": 17,
+              "seconds": 0.005156375,
+              "warmup": false
+            },
+            {
+              "iteration": 18,
+              "seconds": 0.005188583,
+              "warmup": false
+            },
+            {
+              "iteration": 19,
+              "seconds": 0.005556833,
+              "warmup": false
+            },
+            {
+              "iteration": 20,
+              "seconds": 0.005477625,
+              "warmup": false
+            },
+            {
+              "iteration": 21,
+              "seconds": 0.005249291,
+              "warmup": false
+            },
+            {
+              "iteration": 22,
+              "seconds": 0.005034834,
+              "warmup": false
+            },
+            {
+              "iteration": 23,
+              "seconds": 0.004862166,
+              "warmup": false
+            },
+            {
+              "iteration": 24,
+              "seconds": 0.005010417,
+              "warmup": false
+            }
+          ],
+          "statementCount": 33
+        },
+        {
+          "expectedNames": 512,
+          "name": "all-512-loaded-names",
+          "observations": [
+            {
+              "iteration": 0,
+              "seconds": 0.007577875,
+              "warmup": true
+            },
+            {
+              "iteration": 1,
+              "seconds": 0.007873375,
+              "warmup": true
+            },
+            {
+              "iteration": 2,
+              "seconds": 0.008142041,
+              "warmup": false
+            },
+            {
+              "iteration": 3,
+              "seconds": 0.008230667,
+              "warmup": false
+            },
+            {
+              "iteration": 4,
+              "seconds": 0.008003875,
+              "warmup": false
+            },
+            {
+              "iteration": 5,
+              "seconds": 0.007958125,
+              "warmup": false
+            },
+            {
+              "iteration": 6,
+              "seconds": 0.007616166,
+              "warmup": false
+            },
+            {
+              "iteration": 7,
+              "seconds": 0.007584583,
+              "warmup": false
+            },
+            {
+              "iteration": 8,
+              "seconds": 0.007578833,
+              "warmup": false
+            },
+            {
+              "iteration": 9,
+              "seconds": 0.007542,
+              "warmup": false
+            },
+            {
+              "iteration": 10,
+              "seconds": 0.007621666,
+              "warmup": false
+            },
+            {
+              "iteration": 11,
+              "seconds": 0.007892334,
+              "warmup": false
+            },
+            {
+              "iteration": 12,
+              "seconds": 0.00769,
+              "warmup": false
+            },
+            {
+              "iteration": 13,
+              "seconds": 0.007699166,
+              "warmup": false
+            },
+            {
+              "iteration": 14,
+              "seconds": 0.00757275,
+              "warmup": false
+            },
+            {
+              "iteration": 15,
+              "seconds": 0.00767925,
+              "warmup": false
+            },
+            {
+              "iteration": 16,
+              "seconds": 0.0082925,
+              "warmup": false
+            },
+            {
+              "iteration": 17,
+              "seconds": 0.008216208,
+              "warmup": false
+            },
+            {
+              "iteration": 18,
+              "seconds": 0.007781458,
+              "warmup": false
+            },
+            {
+              "iteration": 19,
+              "seconds": 0.007906334,
+              "warmup": false
+            },
+            {
+              "iteration": 20,
+              "seconds": 0.007738375,
+              "warmup": false
+            },
+            {
+              "iteration": 21,
+              "seconds": 0.007647792,
+              "warmup": false
+            },
+            {
+              "iteration": 22,
+              "seconds": 0.007611167,
+              "warmup": false
+            },
+            {
+              "iteration": 23,
+              "seconds": 0.007455542,
+              "warmup": false
+            },
+            {
+              "iteration": 24,
+              "seconds": 0.007643416,
+              "warmup": false
+            }
+          ],
+          "statementCount": 33
+        },
+        {
+          "expectedNames": 512,
+          "name": "loaded-names-plus-4488-other-names",
+          "observations": [
+            {
+              "iteration": 0,
+              "seconds": 0.007951167,
+              "warmup": true
+            },
+            {
+              "iteration": 1,
+              "seconds": 0.007766333,
+              "warmup": true
+            },
+            {
+              "iteration": 2,
+              "seconds": 0.008156083,
+              "warmup": false
+            },
+            {
+              "iteration": 3,
+              "seconds": 0.008297209,
+              "warmup": false
+            },
+            {
+              "iteration": 4,
+              "seconds": 0.008146083,
+              "warmup": false
+            },
+            {
+              "iteration": 5,
+              "seconds": 0.008498791,
+              "warmup": false
+            },
+            {
+              "iteration": 6,
+              "seconds": 0.008322875,
+              "warmup": false
+            },
+            {
+              "iteration": 7,
+              "seconds": 0.008104542,
+              "warmup": false
+            },
+            {
+              "iteration": 8,
+              "seconds": 0.008117958,
+              "warmup": false
+            },
+            {
+              "iteration": 9,
+              "seconds": 0.008351959,
+              "warmup": false
+            },
+            {
+              "iteration": 10,
+              "seconds": 0.008158667,
+              "warmup": false
+            },
+            {
+              "iteration": 11,
+              "seconds": 0.008351083,
+              "warmup": false
+            },
+            {
+              "iteration": 12,
+              "seconds": 0.008235792,
+              "warmup": false
+            },
+            {
+              "iteration": 13,
+              "seconds": 0.008151167,
+              "warmup": false
+            },
+            {
+              "iteration": 14,
+              "seconds": 0.00855375,
+              "warmup": false
+            },
+            {
+              "iteration": 15,
+              "seconds": 0.008374,
+              "warmup": false
+            },
+            {
+              "iteration": 16,
+              "seconds": 0.008439542,
+              "warmup": false
+            },
+            {
+              "iteration": 17,
+              "seconds": 0.008421542,
+              "warmup": false
+            },
+            {
+              "iteration": 18,
+              "seconds": 0.008789625,
+              "warmup": false
+            },
+            {
+              "iteration": 19,
+              "seconds": 0.008682458,
+              "warmup": false
+            },
+            {
+              "iteration": 20,
+              "seconds": 0.008830792,
+              "warmup": false
+            },
+            {
+              "iteration": 21,
+              "seconds": 0.009170292,
+              "warmup": false
+            },
+            {
+              "iteration": 22,
+              "seconds": 0.009096417,
+              "warmup": false
+            },
+            {
+              "iteration": 23,
+              "seconds": 0.008522209,
+              "warmup": false
+            },
+            {
+              "iteration": 24,
+              "seconds": 0.008447625,
+              "warmup": false
+            }
+          ],
+          "statementCount": 33
+        }
+      ],
+      "representatives": 512,
+      "scope": "Actual Core API on 5000 authored audio rows and up to 5000 authored session labels. Warm shared host; all samples including two labelled warmups retained. Timings include settings/snapshot/lookup and exclude setup/trace counting. Canonical payload reads and DML denied during lookup. Not UI, OS-cold, energy, ASR or competitive evidence.",
+      "sources": 5000
+    },
+    "after": {
+      "cases": [
+        {
+          "expectedNames": 0,
+          "name": "no-names",
+          "observations": [
+            {
+              "iteration": 0,
+              "seconds": 0.000217208,
+              "warmup": true
+            },
+            {
+              "iteration": 1,
+              "seconds": 0.000158042,
+              "warmup": true
+            },
+            {
+              "iteration": 2,
+              "seconds": 0.000143292,
+              "warmup": false
+            },
+            {
+              "iteration": 3,
+              "seconds": 0.000137458,
+              "warmup": false
+            },
+            {
+              "iteration": 4,
+              "seconds": 0.000135167,
+              "warmup": false
+            },
+            {
+              "iteration": 5,
+              "seconds": 0.000133959,
+              "warmup": false
+            },
+            {
+              "iteration": 6,
+              "seconds": 0.0001335,
+              "warmup": false
+            },
+            {
+              "iteration": 7,
+              "seconds": 0.000131041,
+              "warmup": false
+            },
+            {
+              "iteration": 8,
+              "seconds": 0.00013175,
+              "warmup": false
+            },
+            {
+              "iteration": 9,
+              "seconds": 0.000131291,
+              "warmup": false
+            },
+            {
+              "iteration": 10,
+              "seconds": 0.0001335,
+              "warmup": false
+            },
+            {
+              "iteration": 11,
+              "seconds": 0.000163667,
+              "warmup": false
+            },
+            {
+              "iteration": 12,
+              "seconds": 0.0001335,
+              "warmup": false
+            },
+            {
+              "iteration": 13,
+              "seconds": 0.000131166,
+              "warmup": false
+            },
+            {
+              "iteration": 14,
+              "seconds": 0.000130167,
+              "warmup": false
+            },
+            {
+              "iteration": 15,
+              "seconds": 0.000129833,
+              "warmup": false
+            },
+            {
+              "iteration": 16,
+              "seconds": 0.000128583,
+              "warmup": false
+            },
+            {
+              "iteration": 17,
+              "seconds": 0.000128708,
+              "warmup": false
+            },
+            {
+              "iteration": 18,
+              "seconds": 0.000130416,
+              "warmup": false
+            },
+            {
+              "iteration": 19,
+              "seconds": 0.00013375,
+              "warmup": false
+            },
+            {
+              "iteration": 20,
+              "seconds": 0.000132209,
+              "warmup": false
+            },
+            {
+              "iteration": 21,
+              "seconds": 0.000132375,
+              "warmup": false
+            },
+            {
+              "iteration": 22,
+              "seconds": 0.000247875,
+              "warmup": false
+            },
+            {
+              "iteration": 23,
+              "seconds": 0.000218375,
+              "warmup": false
+            },
+            {
+              "iteration": 24,
+              "seconds": 0.000150791,
+              "warmup": false
+            }
+          ],
+          "statementCount": 9
+        },
+        {
+          "expectedNames": 1,
+          "name": "one-loaded-name",
+          "observations": [
+            {
+              "iteration": 0,
+              "seconds": 0.005453292,
+              "warmup": true
+            },
+            {
+              "iteration": 1,
+              "seconds": 0.005803708,
+              "warmup": true
+            },
+            {
+              "iteration": 2,
+              "seconds": 0.006177625,
+              "warmup": false
+            },
+            {
+              "iteration": 3,
+              "seconds": 0.005842125,
+              "warmup": false
+            },
+            {
+              "iteration": 4,
+              "seconds": 0.007384375,
+              "warmup": false
+            },
+            {
+              "iteration": 5,
+              "seconds": 0.006547792,
+              "warmup": false
+            },
+            {
+              "iteration": 6,
+              "seconds": 0.008063875,
+              "warmup": false
+            },
+            {
+              "iteration": 7,
+              "seconds": 0.0080175,
+              "warmup": false
+            },
+            {
+              "iteration": 8,
+              "seconds": 0.007854875,
+              "warmup": false
+            },
+            {
+              "iteration": 9,
+              "seconds": 0.008204125,
+              "warmup": false
+            },
+            {
+              "iteration": 10,
+              "seconds": 0.007728709,
+              "warmup": false
+            },
+            {
+              "iteration": 11,
+              "seconds": 0.007584291,
+              "warmup": false
+            },
+            {
+              "iteration": 12,
+              "seconds": 0.0066025,
+              "warmup": false
+            },
+            {
+              "iteration": 13,
+              "seconds": 0.00747725,
+              "warmup": false
+            },
+            {
+              "iteration": 14,
+              "seconds": 0.008200375,
+              "warmup": false
+            },
+            {
+              "iteration": 15,
+              "seconds": 0.007443375,
+              "warmup": false
+            },
+            {
+              "iteration": 16,
+              "seconds": 0.006375459,
+              "warmup": false
+            },
+            {
+              "iteration": 17,
+              "seconds": 0.006163083,
+              "warmup": false
+            },
+            {
+              "iteration": 18,
+              "seconds": 0.006557458,
+              "warmup": false
+            },
+            {
+              "iteration": 19,
+              "seconds": 0.006922667,
+              "warmup": false
+            },
+            {
+              "iteration": 20,
+              "seconds": 0.00668525,
+              "warmup": false
+            },
+            {
+              "iteration": 21,
+              "seconds": 0.007453084,
+              "warmup": false
+            },
+            {
+              "iteration": 22,
+              "seconds": 0.007161875,
+              "warmup": false
+            },
+            {
+              "iteration": 23,
+              "seconds": 0.007578917,
+              "warmup": false
+            },
+            {
+              "iteration": 24,
+              "seconds": 0.006322334,
+              "warmup": false
+            }
+          ],
+          "statementCount": 12
+        },
+        {
+          "expectedNames": 512,
+          "name": "all-512-loaded-names",
+          "observations": [
+            {
+              "iteration": 0,
+              "seconds": 0.010701542,
+              "warmup": true
+            },
+            {
+              "iteration": 1,
+              "seconds": 0.010084,
+              "warmup": true
+            },
+            {
+              "iteration": 2,
+              "seconds": 0.009881416,
+              "warmup": false
+            },
+            {
+              "iteration": 3,
+              "seconds": 0.010104084,
+              "warmup": false
+            },
+            {
+              "iteration": 4,
+              "seconds": 0.010236916,
+              "warmup": false
+            },
+            {
+              "iteration": 5,
+              "seconds": 0.009350833,
+              "warmup": false
+            },
+            {
+              "iteration": 6,
+              "seconds": 0.010128708,
+              "warmup": false
+            },
+            {
+              "iteration": 7,
+              "seconds": 0.011194542,
+              "warmup": false
+            },
+            {
+              "iteration": 8,
+              "seconds": 0.011722,
+              "warmup": false
+            },
+            {
+              "iteration": 9,
+              "seconds": 0.011805333,
+              "warmup": false
+            },
+            {
+              "iteration": 10,
+              "seconds": 0.012966917,
+              "warmup": false
+            },
+            {
+              "iteration": 11,
+              "seconds": 0.010802375,
+              "warmup": false
+            },
+            {
+              "iteration": 12,
+              "seconds": 0.010826334,
+              "warmup": false
+            },
+            {
+              "iteration": 13,
+              "seconds": 0.010792917,
+              "warmup": false
+            },
+            {
+              "iteration": 14,
+              "seconds": 0.010691667,
+              "warmup": false
+            },
+            {
+              "iteration": 15,
+              "seconds": 0.011069916,
+              "warmup": false
+            },
+            {
+              "iteration": 16,
+              "seconds": 0.011310791,
+              "warmup": false
+            },
+            {
+              "iteration": 17,
+              "seconds": 0.01039425,
+              "warmup": false
+            },
+            {
+              "iteration": 18,
+              "seconds": 0.011668791,
+              "warmup": false
+            },
+            {
+              "iteration": 19,
+              "seconds": 0.011262458,
+              "warmup": false
+            },
+            {
+              "iteration": 20,
+              "seconds": 0.01136025,
+              "warmup": false
+            },
+            {
+              "iteration": 21,
+              "seconds": 0.011322083,
+              "warmup": false
+            },
+            {
+              "iteration": 22,
+              "seconds": 0.011740708,
+              "warmup": false
+            },
+            {
+              "iteration": 23,
+              "seconds": 0.011906375,
+              "warmup": false
+            },
+            {
+              "iteration": 24,
+              "seconds": 0.011709209,
+              "warmup": false
+            }
+          ],
+          "statementCount": 12
+        },
+        {
+          "expectedNames": 512,
+          "name": "loaded-names-plus-4488-other-names",
+          "observations": [
+            {
+              "iteration": 0,
+              "seconds": 0.015338375,
+              "warmup": true
+            },
+            {
+              "iteration": 1,
+              "seconds": 0.014143167,
+              "warmup": true
+            },
+            {
+              "iteration": 2,
+              "seconds": 0.015946042,
+              "warmup": false
+            },
+            {
+              "iteration": 3,
+              "seconds": 0.016241958,
+              "warmup": false
+            },
+            {
+              "iteration": 4,
+              "seconds": 0.0156155,
+              "warmup": false
+            },
+            {
+              "iteration": 5,
+              "seconds": 0.015322,
+              "warmup": false
+            },
+            {
+              "iteration": 6,
+              "seconds": 0.014664791,
+              "warmup": false
+            },
+            {
+              "iteration": 7,
+              "seconds": 0.013671625,
+              "warmup": false
+            },
+            {
+              "iteration": 8,
+              "seconds": 0.014322708,
+              "warmup": false
+            },
+            {
+              "iteration": 9,
+              "seconds": 0.01526325,
+              "warmup": false
+            },
+            {
+              "iteration": 10,
+              "seconds": 0.012793958,
+              "warmup": false
+            },
+            {
+              "iteration": 11,
+              "seconds": 0.015371958,
+              "warmup": false
+            },
+            {
+              "iteration": 12,
+              "seconds": 0.015688,
+              "warmup": false
+            },
+            {
+              "iteration": 13,
+              "seconds": 0.015913583,
+              "warmup": false
+            },
+            {
+              "iteration": 14,
+              "seconds": 0.018242709,
+              "warmup": false
+            },
+            {
+              "iteration": 15,
+              "seconds": 0.019311791,
+              "warmup": false
+            },
+            {
+              "iteration": 16,
+              "seconds": 0.01691475,
+              "warmup": false
+            },
+            {
+              "iteration": 17,
+              "seconds": 0.015080166,
+              "warmup": false
+            },
+            {
+              "iteration": 18,
+              "seconds": 0.015923167,
+              "warmup": false
+            },
+            {
+              "iteration": 19,
+              "seconds": 0.015383334,
+              "warmup": false
+            },
+            {
+              "iteration": 20,
+              "seconds": 0.014242292,
+              "warmup": false
+            },
+            {
+              "iteration": 21,
+              "seconds": 0.015802625,
+              "warmup": false
+            },
+            {
+              "iteration": 22,
+              "seconds": 0.014899542,
+              "warmup": false
+            },
+            {
+              "iteration": 23,
+              "seconds": 0.0148375,
+              "warmup": false
+            },
+            {
+              "iteration": 24,
+              "seconds": 0.014782084,
+              "warmup": false
+            }
+          ],
+          "statementCount": 12
+        }
+      ],
+      "representatives": 512,
+      "scope": "Actual Core API on 5000 authored audio rows and up to 5000 authored session labels. Warm shared host; all samples including two labelled warmups retained. Timings include settings/snapshot/lookup and exclude setup/trace counting. Canonical payload reads and DML denied during lookup. Not UI, OS-cold, energy, ASR or competitive evidence.",
+      "sources": 5000
+    },
+    "caveat": "Initial wall-clock regression triggered matched followup; original observations remain retained."
+  },
+  "normalDevelopmentPackage": {
+    "source": "c16ddee35cde1ce0f18e12227a90b726278945cd",
+    "testInputBaseSource": "c16ddee35cde1ce0f18e12227a90b726278945cd",
+    "testInputManifestSHA256": "15b4af41a42e5f372bf236cce7f934c3a1d7083b81202ea0d5fa1754dfb83d9d",
+    "focusedOptimizedQualificationManifestSHA256": "4b46b95d7d81eddbe6d659e42cdfd0138f129169d14f9bd3c2790c341167f1fe",
+    "scope": "Fresh normal release app packaging with strict ad-hoc signing; not notarized distribution or physical/interactive acceptance. This normal build has a packaging purpose, not a provenance rebuild of earlier tests.",
+    "command": [
+      "bash",
+      "scripts/build-app.sh",
+      "release"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 206.02786004194058,
+    "inputsAndAllPriorActualEnginesUnchanged": true,
+    "buildLogSHA256": "5bc2b84d519a874a6d1861cad3124c0fd9025f6804304ee4ff6d0f733efc9d0f",
+    "app": "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-name-query-budget-v1/normal-package-v1/OSwind.app",
+    "executables": {
+      "OSwind": {
+        "packagedSHA256": "99139de055ab49014664bb7599c59e76ecd60b535d94cfb6b8e2bd09117b466a",
+        "unsignedActualCanonicalBuildProductSHA256": "b468a1ca04d37d3093ca199315f2cd94d99229116f299d6c04d6903b6fc1d59b",
+        "textSection": {
+          "bytes": 18863908,
+          "sha256": "4f5bf09ab99a8c5e2bb2591a7b3bcc801b1f6098fbcb4e58cde9e57fe3433032"
+        },
+        "packagedBytes": 48454416,
+        "matchesOwnActualCanonicalBuild": true
+      },
+      "oswindctl": {
+        "packagedSHA256": "7f83c26facac5fb2a88b2089e6ab84f13c3a4d8b793ecc0afa9a54cb7ad5323f",
+        "unsignedActualCanonicalBuildProductSHA256": "35d0f4e25dc20418d28d2b7661df0fab5c6cab52f3635d1e77b76ebd74350623",
+        "textSection": {
+          "bytes": 16032860,
+          "sha256": "1182ef34ce7fbe1a0ec0c318d3c3da05e842fddfa0014a839aff13bdb5cc9501"
+        },
+        "packagedBytes": 36243168,
+        "matchesOwnActualCanonicalBuild": true
+      },
+      "oswind-preparation-guardian": {
+        "packagedSHA256": "c158c5f79fc2fb60eefec889a07d0451e89646c3fc54427bf7035fc34b6cdebb",
+        "unsignedActualCanonicalBuildProductSHA256": "f97fd2774e0dd1f7bd0432c6a85d1ec16ca3a894e6a3e9d7002e6cf69ccbe4da",
+        "textSection": {
+          "bytes": 1196,
+          "sha256": "2d8bf06c64bf813e8e9dc736f22e0bc2dccca94af17e99b622b2f3f328844502"
+        },
+        "packagedBytes": 53376,
+        "matchesOwnActualCanonicalBuild": true
+      }
+    },
+    "smoke": {
+      "emptyStats": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.5827811250928789,
+        "stdoutSHA256": "9a3f03131cae0f931c2555df9e1d086b542466f63d520b03c23bf6ae03b8666b",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "authoredNote": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.07862179190851748,
+        "stdoutSHA256": "979738e4458bcb4c27e491f36e20828a3fca28776e8846ac3fd086aa44eb0ab1",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "literalKeyword": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.029362250119447708,
+        "stdoutSHA256": "f4f2fb2e68051fb6d06c636001f78a093658e5f97cff7f2e0e6d816ed3cc5a39",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sourceCount": 1,
+      "exactAuthoredIDMatchesKeywordResult": true
+    },
+    "resources": [
+      {
+        "path": "Contents/Resources/OSwind.icns",
+        "bytes": 447716,
+        "sha256": "98ce5909def3822e43ab45307b1f352cbdffd0e6429d830d1fe438b92cb49a48"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/Apache-2.0.txt",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/FluidAudio/JapaneseG2P-LICENSE.md",
+        "bytes": 16008,
+        "sha256": "cb82031f608b056ffb378073d15fd840e070a1dd3063f8975556f9536d447103"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/FluidAudio/KokoroANE-v3/NOTICE",
+        "bytes": 1267,
+        "sha256": "bd1d8a43ff19e060124063c53f9dcd315e4766a745157d87a51e67d9a0efd8e4"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/FluidAudio/KokoroANE-v3/conversion-LICENSE",
+        "bytes": 11339,
+        "sha256": "f29080b0389b53eb15c81fd882c3c71dcbf92b99c5d94ea51df9d7d877fd9fe4"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/FluidAudio/KokoroANE-v3/mattmireles-LICENSE",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/FluidAudio/KokoroAneSpanishFrenchG2P-LICENSE.md",
+        "bytes": 2932,
+        "sha256": "82b80894661fb61209fc39f91bb50b2ed5d0c8628f9d1460ccc853b8bcf12043"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/FluidAudio/NemoTextProcessing-LICENSE.md",
+        "bytes": 1770,
+        "sha256": "300a31d86c7c5d809f0adc00ef7d35259226acc7e412b9767cd3029a3395c50e"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/FluidAudio/fastcluster-LICENSE.md",
+        "bytes": 1431,
+        "sha256": "67594dbe4a7477719c8160373e7767c2c319ef966a6042f76846a18af02cde0a"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/FluidAudio/vbx-LICENSE.md",
+        "bytes": 10541,
+        "sha256": "08e57fdb5187c816e937916f1e176aadb400ca76f4b3b493d69730ec8f10dd80"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/NOTICES.txt",
+        "bytes": 4912,
+        "sha256": "f537f9df915771143cae1084ffdfe375b7d839022ccd7ac23e14847a7c47b375"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/ONNXRuntime/LICENSE",
+        "bytes": 1073,
+        "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualPreparation/UV-LICENSE-MIT.txt",
+        "bytes": 1077,
+        "sha256": "860e3d7a86b84e6a7012c7a635fc64df475cebc6cce34dfeb73a5982ec58176c"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/PINNED.txt",
+        "bytes": 961,
+        "sha256": "fa811b1bad496d911bf315e69b5efe3ec38e418ba2f54b76a2a5fc4805a4acad"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/Pillow-LICENSE",
+        "bytes": 1453,
+        "sha256": "17f240ae101143707e5e7303a5d800450d9ccc7475b463cedb555cefdb3c6ece"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/eventsource/LICENSE.md",
+        "bytes": 1062,
+        "sha256": "2f9b695627d569a3ce452b2c03fdd34310df78c8ea94edfafd9ce38381e5b502"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/swift-asn1/LICENSE.txt",
+        "bytes": 11359,
+        "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/swift-collections/LICENSE.txt",
+        "bytes": 11751,
+        "sha256": "770af8291f708538d8ff885a0bbc4e045cd700531741c4f99528d435c14d7f55"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/swift-crypto/LICENSE.txt",
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/swift-huggingface/LICENSE",
+        "bytes": 11347,
+        "sha256": "4d6ad72952a8329063a71de28329b493de96cf57459e2ac217110d1a6a5f84ae"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/swift-jinja/LICENSE",
+        "bytes": 11347,
+        "sha256": "648b81e6c6f9975c3b6cf6d630229b6c8d6f1ddaef55f5770f576adda19f3495"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/swift-transformers/LICENSE",
+        "bytes": 11347,
+        "sha256": "648b81e6c6f9975c3b6cf6d630229b6c8d6f1ddaef55f5770f576adda19f3495"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/yyjson/LICENSE",
+        "bytes": 1084,
+        "sha256": "45e384d3d52c73cba3a64d6e6c25d47cd738cd8a55c30629e3201046eda62947"
+      },
+      {
+        "path": "Contents/Resources/models/siglip2-source.json",
+        "bytes": 1381,
+        "sha256": "b6e3ef1f37968fe7fbe517f0e2ffcd8acb78bfbde1547be58e23d65fd2cd3b6a"
+      },
+      {
+        "path": "Contents/Resources/scripts/convert-visual-model.py",
+        "bytes": 14825,
+        "sha256": "eb4ca0de71df7bf84789c1dd664171681fff36118258dc4f2e120dc69d90f250"
+      },
+      {
+        "path": "Contents/Resources/scripts/convert-visual-model.py.lock",
+        "bytes": 82078,
+        "sha256": "4b0eceedb78b2cb7a9c152be0ee400c59583d326f51d18d485c0072f415489d0"
+      },
+      {
+        "path": "Contents/Resources/swift-crypto_Crypto.bundle/PrivacyInfo.xcprivacy",
+        "bytes": 398,
+        "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0"
+      },
+      {
+        "path": "Contents/Resources/swift-transformers_Hub.bundle/gpt2_tokenizer_config.json",
+        "bytes": 234,
+        "sha256": "551e26ec611d8d0c8edc3ef72e518a38418cb71f40de1347dd486a595e1557d7"
+      },
+      {
+        "path": "Contents/Resources/swift-transformers_Hub.bundle/t5_tokenizer_config.json",
+        "bytes": 20746,
+        "sha256": "e0aff0b1de9071e30d9a60a199303b6abe916a64a19932bd1c46992279b41a1f"
+      }
+    ],
+    "developmentArchive": {
+      "path": "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-name-query-budget-v1/normal-package-v1/OSwind-recording-continuity-development.zip",
+      "bytes": 25583469,
+      "sha256": "c5e177dabc3863b762f5768185d4b950ef3b3860db77599c3fbf380e48f698c0",
+      "roundTripAllFileHashesAndStrictSignature": true
+    },
+    "durableDelivery": {
+      "directory": "/Users/vibhusapra/Documents/OSwind-builds/2026-12-01-recording-query-budget-c16ddee",
+      "archive": "/Users/vibhusapra/Documents/OSwind-builds/2026-12-01-recording-query-budget-c16ddee/OSwind-recording-continuity-development.zip",
+      "sha256": "c5e177dabc3863b762f5768185d4b950ef3b3860db77599c3fbf380e48f698c0"
+    }
+  },
+  "rawEvidence": {
+    "path": "benchmarks/recording-name-query-budget-raw-v1.zip",
+    "bytes": 31614307,
+    "sha256": "5455bf3ef3133e2b748fd0edc7257359acc4cc2056d50cb63b79d12413b6b998",
+    "entries": 158,
+    "currentSensitiveValueScanHits": 0,
+    "scope": "OSwind recording-name read-budget evidence, 1 December 2026.\nAll test/measurement fixtures are authored; no screen, microphone or conversation captures included.\nOriginal published-engine33>12 failure and intermediate17>12 failure are retained unchanged.\nCurrent c16 Debug/optimized focus and995-method TSan are separate runs; overlapping selections are not additive.\nActual executable bundles and full source snapshots remain local; this archive includes their hashed manifests.\nOnly authored measurement libraries are included. Native Keychain/identity/operational owned trees and private signing metadata are excluded.\nMatched optimized runs retain old expected assertion failures. Shared-host warm timings are not controlled power/UI/competitor measurements.\n"
+  },
+  "remaining": [
+    "The12-statement observation covers authored local non-enrolled/empty-proof fixtures, not every enrolled/proof-enabled path.",
+    "No current whole-suite c16 claim; prior3138-method run remains historical5e evidence.",
+    "Physical audio/ASR, signed-app Calendar, accessibility navigation, actual automatic24h capture, controlled energy, real two-Mac/provider, notarization and current competitor ranking remain open.",
+    "Private-window title heuristic remains incomplete pending source-owned proof and safe unknown behavior."
+  ],
+  "currentNativeComponentEvidence": {
+    "manifest": "recording-name-query-budget-render-v1.json",
+    "PNGCount": 42,
+    "currentPixelScaleVersusPrior": "Prior images have exactly twice the current pixel width/height, all42. Rawbyte hashes differ; no byte-equivalent rendering claim.",
+    "visuallyInspectedCurrentScene": "name-components/conflicts-compact-dark.png",
+    "scope": "One current1x native scene visually inspected. No keyboard/VoiceOver/live Calendar/audio qualification."
+  }
+}

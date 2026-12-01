@@ -1,0 +1,641 @@
+{
+  "runtime": "c16ddee35cde1ce0f18e12227a90b726278945cd",
+  "scope": "Actual c16 broadTSan native component PNGs compared to retained actual5e component hashes. No rendering/test replay. Hash equality is not physical keyboard/VoiceOver or live Calendar/audio acceptance.",
+  "priorManifestSHA256": "8aff5d3a259e140de7728ada65fd905ba3b69533a73607dbc61ffa13bb52c167",
+  "PNGCount": 42,
+  "byteIdenticalCount": 0,
+  "images": [
+    {
+      "path": "name-components/conflicts-compact-dark.png",
+      "sha256": "2e255d56f284db73ed203f0185768a67b32b29773b02fe2b8dfa2564dee43889",
+      "bytes": 97704,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        900,
+        660
+      ],
+      "priorPixelDimensions": [
+        1800,
+        1320
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "name-components/conflicts-compact-light.png",
+      "sha256": "b64fee2a0c910def6820b2c684618f436429f732b460f4d0d60e637ef71f5206",
+      "bytes": 94510,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        900,
+        660
+      ],
+      "priorPixelDimensions": [
+        1800,
+        1320
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "name-components/conflicts-regular-dark.png",
+      "sha256": "d11627f31d7c5731e1688d076b4769939a97b5c88f028ec5fab95a5e787952a0",
+      "bytes": 120351,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        1120,
+        800
+      ],
+      "priorPixelDimensions": [
+        2240,
+        1600
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "name-components/conflicts-regular-light.png",
+      "sha256": "72b6b6a018337902b3aa14e2cd19dd52ff7e489a57295466fafd8b6b557227f3",
+      "bytes": 116228,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        1120,
+        800
+      ],
+      "priorPixelDimensions": [
+        2240,
+        1600
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "name-components/editor-dark.png",
+      "sha256": "56ec487500708e8f8ec0b6220cfa31f932a885233c39754a22569594402a7db3",
+      "bytes": 25727,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        500,
+        430
+      ],
+      "priorPixelDimensions": [
+        1000,
+        860
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "name-components/editor-light.png",
+      "sha256": "5b829310e4b337d690fbd9150b7394216d8e94ec97d4ec0a2a16802e63ea9a2a",
+      "bytes": 24958,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        500,
+        430
+      ],
+      "priorPixelDimensions": [
+        1000,
+        860
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "name-components/named-compact-dark.png",
+      "sha256": "b23c6fb73b178fa9cb53600a4cd87d32920dcded47b68fcb3c50a14b19251b1e",
+      "bytes": 79771,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        900,
+        660
+      ],
+      "priorPixelDimensions": [
+        1800,
+        1320
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "name-components/named-compact-light.png",
+      "sha256": "3d10561f24c36894215ffe0210b1354e4bf8fba5436c66c57c4a8b9c92b0eb20",
+      "bytes": 77240,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        900,
+        660
+      ],
+      "priorPixelDimensions": [
+        1800,
+        1320
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "name-components/named-regular-dark.png",
+      "sha256": "b402c6688c7bd3ccf0d0734cb85adcf1a48017772f9fce4529bfae035da4e733",
+      "bytes": 87212,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        1120,
+        800
+      ],
+      "priorPixelDimensions": [
+        2240,
+        1600
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "name-components/named-regular-light.png",
+      "sha256": "3bac9cabc1aac47fed1cb55f1e374dd6cd02b6c9df7f3df25a2a14fcc7cea638",
+      "bytes": 84569,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        1120,
+        800
+      ],
+      "priorPixelDimensions": [
+        2240,
+        1600
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "name-components/saving-dark.png",
+      "sha256": "0ef085097333385edc4222bc482fccd6f3681f9a39948bee1bb151250b6eb847",
+      "bytes": 25494,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        500,
+        430
+      ],
+      "priorPixelDimensions": [
+        1000,
+        860
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "name-components/saving-light.png",
+      "sha256": "8ca60db8174949845e146f31bdb6ecd28817fe015a9c0bcd5e958dcefb4dff46",
+      "bytes": 25272,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        500,
+        430
+      ],
+      "priorPixelDimensions": [
+        1000,
+        860
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "name-components/stale-draft-dark.png",
+      "sha256": "dab5a26703e8405bb100694fda77d97576d2f15fc2530622d864a8f073c7e274",
+      "bytes": 38161,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        500,
+        540
+      ],
+      "priorPixelDimensions": [
+        1000,
+        1080
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "name-components/stale-draft-light.png",
+      "sha256": "f01546432eb00e5e3bf91a21a85f28863f58f48396a09cdc54aa4a66d3fa9c1b",
+      "bytes": 37004,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        500,
+        540
+      ],
+      "priorPixelDimensions": [
+        1000,
+        1080
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "scope-components/recording-actions-dark.png",
+      "sha256": "92a8287d71c12cf26a5b48852f66e9858c4084f7046e941714891dc1b905c064",
+      "bytes": 79254,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        770,
+        570
+      ],
+      "priorPixelDimensions": [
+        1540,
+        1140
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "scope-components/recording-actions-light.png",
+      "sha256": "159c24999f1b02d80537e1633bdb89b3e0f096341b859a448b3403a57596290f",
+      "bytes": 76551,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        770,
+        570
+      ],
+      "priorPixelDimensions": [
+        1540,
+        1140
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "scope-components/scoped-ask-dark.png",
+      "sha256": "e4170f739a275d66ecc5a1937ad23e1d62fd139a3dbda897cc567e2903ae4ab9",
+      "bytes": 73718,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        1000,
+        720
+      ],
+      "priorPixelDimensions": [
+        2000,
+        1440
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "scope-components/scoped-ask-light.png",
+      "sha256": "ec9bc303a9f46586412033d4adc08b1f185c16631ca1998b66c29dbf467d86ce",
+      "bytes": 71193,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        1000,
+        720
+      ],
+      "priorPixelDimensions": [
+        2000,
+        1440
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "recording-components/compact-dark.png",
+      "sha256": "c632447dfe7446eff95ff4735cffce53d4607b0350b96c6acfe582f0d3d485a9",
+      "bytes": 87290,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        770,
+        570
+      ],
+      "priorPixelDimensions": [
+        1540,
+        1140
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "recording-components/compact-light.png",
+      "sha256": "a52237947341475e42bec2e62aa1b9b81f62a7b59cc290da5b851c450b578990",
+      "bytes": 84319,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        770,
+        570
+      ],
+      "priorPixelDimensions": [
+        1540,
+        1140
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "recording-components/empty-dark.png",
+      "sha256": "b34b0815d6477eb12d8c69784c7c388781f0a60db96cbf88c55f66687e87d698",
+      "bytes": 64743,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        900,
+        650
+      ],
+      "priorPixelDimensions": [
+        1800,
+        1300
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "recording-components/empty-light.png",
+      "sha256": "511ed068ad0ec50f315fd2bacb5935a4756de69787ae9523c6e5e03f7ce3e9d5",
+      "bytes": 62985,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        900,
+        650
+      ],
+      "priorPixelDimensions": [
+        1800,
+        1300
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "recording-components/hidden-head-dark.png",
+      "sha256": "7a816beec2c3d69638fa12bc8cb9c990eb3d3f3414df6860f8e9d14ef8e4ce52",
+      "bytes": 58802,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        900,
+        650
+      ],
+      "priorPixelDimensions": [
+        1800,
+        1300
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "recording-components/hidden-head-light.png",
+      "sha256": "820697aa2caf50528c615bb59b5913c31e09aa70a01a084f7dca23e5039dfcb7",
+      "bytes": 57083,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        900,
+        650
+      ],
+      "priorPixelDimensions": [
+        1800,
+        1300
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "recording-components/recordings-dark.png",
+      "sha256": "ee4afc1dd5bdc39d80da0bbc2ec9f6a636374d3d6d4851fde6a5039bad4d22a1",
+      "bytes": 105364,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        1100,
+        720
+      ],
+      "priorPixelDimensions": [
+        2200,
+        1440
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "recording-components/recordings-light.png",
+      "sha256": "067cff1bed39e12f0e7005937dda8808d43353fe1460b1293add13ba7e1a5888",
+      "bytes": 102347,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        1100,
+        720
+      ],
+      "priorPixelDimensions": [
+        2200,
+        1440
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "recording-components/setup-failure-dark.png",
+      "sha256": "ee88385f1c1dddfa1de22d48a11e228bd4ac5786a1890ad45c97737c944c1c58",
+      "bytes": 66665,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        900,
+        650
+      ],
+      "priorPixelDimensions": [
+        1800,
+        1300
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "recording-components/setup-failure-light.png",
+      "sha256": "d2cf3d77a237824cfa6b5df17f24befeedb34b15510ebd1c92bd5c8f0f8c0462",
+      "bytes": 64910,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        900,
+        650
+      ],
+      "priorPixelDimensions": [
+        1800,
+        1300
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "recording-components/updating-dark.png",
+      "sha256": "9200b89cd311ec921e202592c950baf18a914eb3029fd296dfcdfb49f8965c7e",
+      "bytes": 72415,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        900,
+        650
+      ],
+      "priorPixelDimensions": [
+        1800,
+        1300
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "recording-components/updating-light.png",
+      "sha256": "24d8c60d4e2c3d16c1e3b689f879f33953c26b20aff67c8e8305d5fbe20fdbcf",
+      "bytes": 70264,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        900,
+        650
+      ],
+      "priorPixelDimensions": [
+        1800,
+        1300
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "calendar-components/changed-dark.png",
+      "sha256": "9f0137e3a5a3309edb57b323081759211c0082b649981a0bd7cad82e432539bd",
+      "bytes": 26420,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        520,
+        248
+      ],
+      "priorPixelDimensions": [
+        1040,
+        496
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "calendar-components/changed-light.png",
+      "sha256": "0f997adbd4cce87c9bbb1c6171ae864965267bc835830609f37e259b18b21d6c",
+      "bytes": 25948,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        520,
+        248
+      ],
+      "priorPixelDimensions": [
+        1040,
+        496
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "calendar-components/denied-dark.png",
+      "sha256": "cd3aa0234e6cad04f221ddabfe8e77d95504026c55d29a4f2fb05576aa0d65c7",
+      "bytes": 27451,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        520,
+        263
+      ],
+      "priorPixelDimensions": [
+        1040,
+        526
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "calendar-components/denied-light.png",
+      "sha256": "acfac9e80e2a34e8cf814902d5edf06e288929232eeec14e0815aaa2187b7373",
+      "bytes": 27017,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        520,
+        263
+      ],
+      "priorPixelDimensions": [
+        1040,
+        526
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "calendar-components/empty-dark.png",
+      "sha256": "2d14f61174a045c46862b15191374cb80f898fc35bab6e66265929ddc05014d3",
+      "bytes": 27991,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        520,
+        263
+      ],
+      "priorPixelDimensions": [
+        1040,
+        526
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "calendar-components/empty-light.png",
+      "sha256": "760960d33c032830fb24667a54e3582f6b706af5033ce6801d4b9114a08ef3d2",
+      "bytes": 27480,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        520,
+        263
+      ],
+      "priorPixelDimensions": [
+        1040,
+        526
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "calendar-components/populated-dark.png",
+      "sha256": "b067625ce47d95480a296db60a9c209af3dfd4879466ea035a06d83f7deac8c5",
+      "bytes": 45939,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        520,
+        513
+      ],
+      "priorPixelDimensions": [
+        1040,
+        1026
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "calendar-components/populated-light.png",
+      "sha256": "ba1488cd3075aa52e15bf2d01cd8d895a9a79e6565d98e7287416c1bd2a8f458",
+      "bytes": 45057,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        520,
+        513
+      ],
+      "priorPixelDimensions": [
+        1040,
+        1026
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "calendar-components/saving-dark.png",
+      "sha256": "8e4cbf62eb34be38cc8fe2b64ab4512bbc12fce30673d88ded8940b4b4005726",
+      "bytes": 21811,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        520,
+        219
+      ],
+      "priorPixelDimensions": [
+        1040,
+        438
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "calendar-components/saving-light.png",
+      "sha256": "5ab48aa4c2a3d7beff900f5dfe20bd72c997c296d0671e2e048999043dd618f3",
+      "bytes": 21348,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        520,
+        219
+      ],
+      "priorPixelDimensions": [
+        1040,
+        438
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "calendar-components/unnamed-dark.png",
+      "sha256": "e8e93e9e8248c200ea4a88aaf06eccff5556ee86b3e57171d535c06a32a3a756",
+      "bytes": 38936,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        520,
+        559
+      ],
+      "priorPixelDimensions": [
+        1040,
+        1118
+      ],
+      "priorIs2xCurrent": true
+    },
+    {
+      "path": "calendar-components/unnamed-light.png",
+      "sha256": "86eb1196eb3b4df9c20b9aabb0cec77891afde28c251bc7865bd26f148901c89",
+      "bytes": 37941,
+      "matchesPrior5eComponent": false,
+      "currentPixelDimensions": [
+        520,
+        559
+      ],
+      "priorPixelDimensions": [
+        1040,
+        1118
+      ],
+      "priorIs2xCurrent": true
+    }
+  ],
+  "allPriorImages2xCurrentDimensions": true,
+  "interpretation": "All42 differ in rawbytes; prior render files are2x pixel dimensions of current42 files. Byte-equivalence assertion is inapplicable. One current1x scene visually inspected; no physical/UI/live acceptance promoted."
+}

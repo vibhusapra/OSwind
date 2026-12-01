@@ -1,0 +1,2766 @@
+{
+  "format": "oswind-recording-session-transport",
+  "version": 1,
+  "createdUTC": "2026-12-01T11:14:11.284045+00:00",
+  "runtimeDefinitionCommit": "5eac92b6fa288f1c3925639ab4bffcd12dda2449",
+  "status": "Software qualification and ad-hoc development package; F042 and full v0 incomplete",
+  "implementation": [
+    "Native/public session aliases come only from checked source identity and public provenance; display labels and times do not authorize access or editing.",
+    "Incoming edits keep an admitted creator session identity, and portable encoding normalizes an encoder copy without rewriting original native audio or evidence. Late clips reuse only an unambiguous checked live session group.",
+    "Reviewed backup restore carries validated public grouping provenance, including exact admitted legacy bindings, into a fresh operational allowance. It never restores old pairing credentials, device enrollment or identity catalogs; explicit new group approval remains required.",
+    "Transaction-local canonical alias batches allow last-clip erasure to retire peer-authored labels while that peer is offline. Partial erasure retains the label; unrelated same-text foreign session IDs stay independent.",
+    "Two optional operational provenance tables, one covering index and six integrity/invalidation triggers retain native schema 33 and13 canonical sync tables. Default allowance128MiB, maximum512MiB; accounting limits allocate no large buffer. Exact prior 32 MiB-bounded state remains readable without silently changing its budget.",
+    "Bounded read-only group lookup supports at most512 requests and uses indexed first-token/different-token seeks. Ambiguous public groups refuse; no opaque-prefix or title/time reconstruction."
+  ],
+  "nativeSchemaVersion": 33,
+  "canonicalSyncTables": 13,
+  "wireFormatChanged": false,
+  "wholeOptimized": {
+    "sourceBase": "5eac92b6fa288f1c3925639ab4bffcd12dda2449",
+    "command": [
+      "swift",
+      "test",
+      "-c",
+      "release",
+      "--jobs",
+      "2"
+    ],
+    "exitCode": 0,
+    "commandWallSeconds": 1375.2587807499804,
+    "sourcePriorActualFilesAndCorporaUnchanged": true,
+    "defined": 3138,
+    "counts": {
+      "passed": 2946,
+      "skipped": 192,
+      "failed": 0
+    },
+    "logSHA256": "1391a3e24d8e340d70f766522477d8908f46ab28edfa648504bb5543e7022ff5",
+    "diagnostics": [
+      " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }"
+    ],
+    "scope": "Whole optimized suite on committed final5eac92b, with recording component rendering, actual older CLI and both actual pre-continuity and earlier public-proof archives supplied. All session/public-proof owned roots retained; other fixture teardown remains ordinary. This is not signed-GUI, physical/provider, power, uninterrupted24h or ranking acceptance.",
+    "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+    "actualEngineFrozen": true
+  },
+  "qualificationDates": {
+    "wholeOptimized": "2026-11-04",
+    "freshSanitizer": "2026-12-01"
+  },
+  "threadSanitizer": {
+    "qualificationPassed": true,
+    "createdUTC": "2026-12-01T11:08:55.598660+00:00",
+    "scope": "46-class sanitizer selection with one corrected fixture setup on the same actual engine. Broad attempt remains failed; ten failed methods all stop in setUp before application behavior and pass unchanged after creating the required owned directory. No production/test source change, no rebuild or replay of passed broad methods. Counts overlap and are kept separate.",
+    "broadResult": {
+      "sourceBase": "5eac92b6fa288f1c3925639ab4bffcd12dda2449",
+      "command": [
+        "swift",
+        "test",
+        "--sanitize",
+        "thread",
+        "--scratch-path",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-links-v1/calendar-integration-v1/tsan-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "OSwindAppTests.LibraryOpeningTests|OSwindAppTests.MeetingsModelTests|OSwindAppTests.OwnerAdditionAppSessionTests|OSwindAppTests.PeerMembershipAppSessionTests|OSwindAppTests.RecordedMeetingsModelTests|OSwindAppTests.RecordingCalendarModelTests|OSwindAppTests.RecordingCalendarRenderTests|OSwindAppTests.RecordingNameRenderTests|OSwindAppTests.RecordingNamesModelTests|OSwindAppTests.SourceWorkSessionTests|OSwindAppTests.VaultSessionTests|OSwindCoreTests.HistoricalErasureCrashTests|OSwindCoreTests.HistoricalErasureMigrationTests|OSwindCoreTests.HistoricalErasureScopeTests|OSwindCoreTests.HistoricalRecapTests|OSwindCoreTests.HistoryErasureTests|OSwindCoreTests.MeetingContextTests|OSwindCoreTests.MeetingRequestTests|OSwindCoreTests.NativeRecordedMeetingTests|OSwindCoreTests.RecordedMeetingIdentifierTests|OSwindCoreTests.RecordedMeetingPortabilityTests|OSwindCoreTests.RecordedMeetingRevisionTests|OSwindCoreTests.RecordedMeetingTests|OSwindCoreTests.RecordingCalendarLinkTests|OSwindCoreTests.RecordingDetailsTests|OSwindCoreTests.RecordingScopeTests|OSwindCoreTests.SyncHistoricalCitationTests|OSwindCoreTests.SyncIncomingSourceTests|OSwindCoreTests.SyncOriginalEvidenceTests|OSwindCoreTests.SyncOutgoingTests|OSwindCoreTests.SyncPortableRecordTests|OSwindCoreTests.SyncRecordingDetailsTests|OSwindCoreTests.SyncVersionStoreTests|OSwindCoreTests.SyncSignedFolderTests|OSwindCoreTests.RecordingSessionContinuityTests|OSwindCoreTests.SyncNativeReceivedRetirementTests|OSwindCoreTests.SyncNativeWriterAdmissionTests|OSwindCoreTests.LibraryBackupTests|OSwindCoreTests.LibraryRestoreTests|OSwindCoreTests.LibraryRecoveryTests|OSwindCoreTests.BackupFileTreeTests|OSwindCoreTests.BackupWorkspaceTests|OSwindCoreTests.BackupManifestTests|OSwindCoreTests.BackupCleanupTests|OSwindCoreTests.BackupMemberAccessTests|OSwindCoreTests.NativeVaultQueryRecoveryTests"
+      ],
+      "exitCode": 1,
+      "commandWallSeconds": 1235.8680184581317,
+      "sourcePriorActualFilesAndCorporaUnchanged": true,
+      "defined": 995,
+      "counts": {
+        "passed": 962,
+        "skipped": 23,
+        "failed": 10
+      },
+      "logSHA256": "4ab63d6af0e7741dd0f2b5d8bba5978d9ea9c04a19b80de014804041b06c714b",
+      "diagnostics": [
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testActualEarlierPublicArchiveRestoresItsTokensWithCurrentCapacity] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x1168994e0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testByteLongNativeSourceIDWithinProtocolBoundRetainsItsExactEvidence] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x1697d2c30 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testChangedProtectionAndChecksumAreRefusedWithoutRepair] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x10ea93bd0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testCompatibleSQLUpdatePreservesSessionButRegroupDeleteAndRecreationInvalidateIt] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x10eabb5c0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testDistinctValidPublicTokensForOneNativeGroupRefuseInsteadOfChoosingARepresentative] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x10eaf2250 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testFullContinuityQuotaRollsBackAndDoesNotPreventNativeErasure] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x1697d2ed0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testPublicContinuityReadDeniesCanonicalPayloadAndAllWritesWithoutActivatingSync] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x10ead3200 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testRawSessionGroupLookupIsBoundedAndReadOnlyAcross2001LiveMembers] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x1697d2f90 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testReopenRefusesIncorrectPublicByteAccounting] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x1697d2f00 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testReviewedRestorePreservesOnlyPublicContinuityAndNativeEvidence] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x1697d2c90 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\""
+      ],
+      "scope": "Fresh final5eac92b46-class Thread Sanitizer qualification after the incomplete v2 handle disappeared through the SwiftPM launcher, which supplies early runtime loading. Own native Keychain/APFS, recording component rendering, actual prior CLI and both actual legacy archives supplied. Actual engine frozen only after execution; all known prior evidence protected. No physical/provider/power/ranking acceptance.",
+      "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+      "sanitizerWarningReports": 0,
+      "qualificationPassed": false,
+      "actualEngineFrozen": true
+    },
+    "fixtureFollowup": {
+      "sourceBase": "5eac92b6fa288f1c3925639ab4bffcd12dda2449",
+      "command": [
+        "swift",
+        "test",
+        "--skip-build",
+        "--sanitize",
+        "thread",
+        "--scratch-path",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-links-v1/calendar-integration-v1/tsan-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "RecordingSessionContinuityTests"
+      ],
+      "exitCode": 0,
+      "commandWallSeconds": 26.844985499978065,
+      "sourcePriorActualFilesAndCorporaUnchanged": true,
+      "defined": 10,
+      "counts": {
+        "passed": 10,
+        "skipped": 0,
+        "failed": 0
+      },
+      "logSHA256": "20105ae986478d0f3ea0404f51b4eb73bcefeeecfe13f727afa7687443bd0afe",
+      "diagnostics": [],
+      "scope": "Corrected owned-directory setup for ten unchanged RecordingSessionContinuityTests on the same retained broad sanitizer engine. SwiftPM skip-build; both actual prior archives supplied. No production/test source change or broad passed-test replay. Original broad setup failure stays failed.",
+      "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+      "sameActualBroadEngineBeforeAndAfter": true,
+      "sanitizerWarningReports": 0,
+      "qualificationPassed": true,
+      "actualEngineFrozen": true
+    },
+    "resolvedMethodIDs": [
+      "OSwindCoreTests.RecordingSessionContinuityTests testActualEarlierPublicArchiveRestoresItsTokensWithCurrentCapacity",
+      "OSwindCoreTests.RecordingSessionContinuityTests testByteLongNativeSourceIDWithinProtocolBoundRetainsItsExactEvidence",
+      "OSwindCoreTests.RecordingSessionContinuityTests testChangedProtectionAndChecksumAreRefusedWithoutRepair",
+      "OSwindCoreTests.RecordingSessionContinuityTests testCompatibleSQLUpdatePreservesSessionButRegroupDeleteAndRecreationInvalidateIt",
+      "OSwindCoreTests.RecordingSessionContinuityTests testDistinctValidPublicTokensForOneNativeGroupRefuseInsteadOfChoosingARepresentative",
+      "OSwindCoreTests.RecordingSessionContinuityTests testFullContinuityQuotaRollsBackAndDoesNotPreventNativeErasure",
+      "OSwindCoreTests.RecordingSessionContinuityTests testPublicContinuityReadDeniesCanonicalPayloadAndAllWritesWithoutActivatingSync",
+      "OSwindCoreTests.RecordingSessionContinuityTests testRawSessionGroupLookupIsBoundedAndReadOnlyAcross2001LiveMembers",
+      "OSwindCoreTests.RecordingSessionContinuityTests testReopenRefusesIncorrectPublicByteAccounting",
+      "OSwindCoreTests.RecordingSessionContinuityTests testReviewedRestorePreservesOnlyPublicContinuityAndNativeEvidence"
+    ],
+    "allBroadFailuresAreExactMissingOwnedDirectorySetup": true,
+    "allFailedMethodsPassUnchangedOnSameActualEngine": true,
+    "originalBroadFailureRelabelled": false,
+    "notClaims": [
+      "Not whole final Debug/sanitizer suite or physical capture.",
+      "No signed GUI, provider/two-Mac, energy,24h, distribution or ranking qualification."
+    ]
+  },
+  "previousWholeDebug": {
+    "runtimeDefinitionCommit": "9e120e76d2bdde9dfa8a5e6c4f70b412c8964180",
+    "originalResult": {
+      "sourceBase": "9e120e76d2bdde9dfa8a5e6c4f70b412c8964180",
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "4"
+      ],
+      "exitCode": 0,
+      "commandWallSeconds": 1177.6568387921434,
+      "sourcePriorActualFilesAndCorporaUnchanged": true,
+      "defined": 3137,
+      "counts": {
+        "passed": 2939,
+        "skipped": 198,
+        "failed": 0
+      },
+      "logSHA256": "52706a0b0035e6973518afa728dd10e575c3fb183e88f98a3bc9448d8e7585e6",
+      "diagnostics": [],
+      "scope": "Whole default Debug suite on committed runtime9e120e7 including byte-exact NUL/Unicode group lookups, original post-restore red probes and true proofless restore refusal. All session/public-proof roots retained; ordinary other fixture cleanup unchanged. No optional native/provider/power or competitor ranking acceptance.",
+      "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+      "actualEngineFrozen": true
+    },
+    "scope": "Earlier runtime; not relabelled as the whole final 5e Debug suite."
+  },
+  "selectionsOverlap": true,
+  "historicalRunsAndOriginalFailures": [
+    {
+      "phase": "concurrent-restored-v1",
+      "originalResult": {
+        "sourceBase": "c19fde8c9a53e682203aed1a47717cace302903e",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4",
+          "--filter",
+          "SyncNativeReceivedRetirementTests.testRecordingSessionServiceConcurrentNames|SyncNativeReceivedRetirementTests.testRecordingSessionServiceRestoredPeer"
+        ],
+        "exitCode": 1,
+        "commandWallSeconds": 13.965590750100091,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 2,
+        "counts": {
+          "passed": 0,
+          "skipped": 0,
+          "failed": 2
+        },
+        "logSHA256": "ac6667030e1c1b95d9ca673719d88cbd707d6e40c821674f64daa4a47b0d6d6f",
+        "diagnostics": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:77: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionServiceConcurrentNamesRemainConflictedUntilReviewedRemoval] : XCTAssertEqual failed: (\"[\"Producer review\"]\") is not equal to (\"[\"Producer review\", \"Receiver review\"]\")",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:77: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionServiceConcurrentNamesRemainConflictedUntilReviewedRemoval] : XCTAssertEqual failed: (\"1\") is not equal to (\"2\")",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:79: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionServiceConcurrentNamesRemainConflictedUntilReviewedRemoval] : XCTAssertEqual failed: (\"1\") is not equal to (\"2\")",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:85: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionServiceConcurrentNamesRemainConflictedUntilReviewedRemoval] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"Receiver review\"]\")",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:115: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionServiceRestoredPeerCanExplicitlyReenrollWithoutLosingScope] : failed - Reviewed restored recording sessions must support explicit new-group transport: unavailable(\"Original sync session binding is unavailable; do not rehash a peer projection\")"
+        ],
+        "scope": "Two new actual service/encrypted-folder authoredPCM controls: independent offline names/conflict/reviewed removal; quiet peer backup restore and desired explicit new-group reenrollment preserving session scopes. Fake credential/machine adapter. ProductionSources unchanged frompublished58ed/c19; actualownedcases retained. No physicalMac/provider/ASR or wholematrix acceptance.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "continuity-capacity-qualified-v1",
+      "originalResult": {
+        "sourceBase": "9e120e76d2bdde9dfa8a5e6c4f70b412c8964180",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4",
+          "--filter",
+          "SyncNativeReceivedRetirementTests.testRecordingSession|RecordingSessionContinuityTests|SyncIncomingSourceTests.testRecordingScopedRunPreservesRecoveredProofAndRefusesTrulyMissingSessionProvenance|SyncVersionStoreTests|SyncPortableRecordTests|SyncRecordingDetailsTests"
+        ],
+        "exitCode": 0,
+        "commandWallSeconds": 70.12579345796257,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 93,
+        "counts": {
+          "passed": 93,
+          "skipped": 0,
+          "failed": 0
+        },
+        "logSHA256": "b6978a9bf4569f431a269a8743ae7b2241005887fc47c2de53ea420fd17e9a03",
+        "diagnostics": [],
+        "scope": "Capacity-only follow-up to9e:128MiB new-store default/512MiB ceiling, exact earlier32MiB state format remains accepted without rewriting its budget; actual earlier9e public-proof archive reviewed restore into fresh allowance. Includes unchanged92 lifecycle/privacy/wire controls. No immediate storage preallocation, physical/provider/power or ranking claim.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "late-service-v1",
+      "originalResult": {
+        "sourceBase": "c19fde8c9a53e682203aed1a47717cace302903e",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4",
+          "--filter",
+          "SyncNativeReceivedRetirementTests.testRecordingSessionServiceLateClipCalendarAndForeignRawIDStayBoundToExactOrigin"
+        ],
+        "exitCode": 1,
+        "commandWallSeconds": 12.063225500052795,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 1,
+        "counts": {
+          "passed": 0,
+          "skipped": 0,
+          "failed": 1
+        },
+        "logSHA256": "0804978f07078513bf49bb81f6fc7bc9d21ce13f0c0cddffdc11157c103bbe70",
+        "diagnostics": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:25: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionServiceLateClipCalendarAndForeignRawIDStayBoundToExactOrigin] : failed: caught error: \"unavailable(\"Authored recording source was not delivered\")\""
+        ],
+        "scope": "New actual two-library service/encrypted-folder authoredPCM late-session/calendar/origin control, with fake credential/machine adapter. ProductionSources unchanged frompublished58ed/c19; actualownedcases retained. No physicalMac/provider/ASR or wholematrix acceptance.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "late-service-v2",
+      "originalResult": {
+        "sourceBase": "c19fde8c9a53e682203aed1a47717cace302903e",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4",
+          "--filter",
+          "SyncNativeReceivedRetirementTests.testRecordingSessionServiceLateClipCalendarAndForeignRawIDStayBoundToExactOrigin"
+        ],
+        "exitCode": 0,
+        "commandWallSeconds": 9.637693209107965,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 1,
+        "counts": {
+          "passed": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        "logSHA256": "1d8f8b366b419da6c4ec2c03f0ceeefa129ebe688b023e16445e8e80ab7ce041",
+        "diagnostics": [],
+        "scope": "New actual two-library service/encrypted-folder authoredPCM late-session/calendar/origin control, with fake credential/machine adapter. ProductionSources unchanged frompublished58ed/c19; actualownedcases retained. No physicalMac/provider/ASR or wholematrix acceptance.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "name-alias-core-v1",
+      "originalResult": {
+        "sourceBase": "c19fde8c9a53e682203aed1a47717cace302903e",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4",
+          "--filter",
+          "SyncNativeReceivedRetirementTests.testRecordingSessionServiceConcurrentNames|SyncNativeReceivedRetirementTests.testRecordingSessionServiceLateClip|RecordingDetailsTests|RecordingCalendarLinkTests|RecordingScopeTests|SyncRecordingDetailsTests"
+        ],
+        "exitCode": 0,
+        "commandWallSeconds": 46.95732866716571,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 70,
+        "counts": {
+          "passed": 67,
+          "skipped": 3,
+          "failed": 0
+        },
+        "logSHA256": "cd846858867211f40e156098d10fe8470889759cd58ca56a7ed34e8f99ca7614",
+        "diagnostics": [
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }"
+        ],
+        "scope": "Current uncommitted source-origin alias fix: real service concurrent names/sidebar conflict/reviewed deletion and lateclip/calendar/foreign-origin control plus Core metadata/calendar/scope/wire regressions. Desired restored-peer reenrollment remains separately failed and is not part of this selection. Fake credential/machine adapter. Production Sources differ frompublished58ed/c19 in bounded native-name alias lookup only; actualownedcases retained. No physicalMac/provider/ASR or wholematrix acceptance.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "name-alias-dormant-v1",
+      "originalResult": {
+        "sourceBase": "c19fde8c9a53e682203aed1a47717cace302903e",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4",
+          "--filter",
+          "SyncNativeReceivedRetirementTests.testRecordingSessionAliasReadDoesNotActivateAnUnconfiguredLibrary"
+        ],
+        "exitCode": 0,
+        "commandWallSeconds": 9.890434124972671,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 1,
+        "counts": {
+          "passed": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        "logSHA256": "a37366803cfef7ad73265a5d97445f28981de495e7886df9bff916cb85c5e5b8",
+        "diagnostics": [],
+        "scope": "Distinct corrected native-only dormant capture/schema baseline and all-DML-denied read control. Previous512readonly/framecorruption test already passed and is not replayed here. Production alias sources unchanged. Desired restored-peer reenrollment remains separately failed and is not part of this selection. Fake credential/machine adapter. Production Sources differ frompublished58ed/c19 in bounded native-name alias lookup only; actualownedcases retained. No physicalMac/provider/ASR or wholematrix acceptance.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "name-alias-guards-v1",
+      "originalResult": {
+        "sourceBase": "c19fde8c9a53e682203aed1a47717cace302903e",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4",
+          "--filter",
+          "SyncNativeReceivedRetirementTests.testRecordingSessionAlias"
+        ],
+        "exitCode": 1,
+        "commandWallSeconds": 25.366869874997064,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 2,
+        "counts": {
+          "passed": 1,
+          "skipped": 0,
+          "failed": 1
+        },
+        "logSHA256": "6166dacd23c475c37d43cd53174ca693f8b9835eb86f056a85805408ab57346e",
+        "diagnostics": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:136: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionAliasReadDoesNotActivateAnUnconfiguredLibrary] : XCTAssertEqual failed: (\"3\") is not equal to (\"0\")"
+        ],
+        "scope": "Current unchanged source-origin alias fix:2new guards, native-only library no sync activation and actual512-namespaces no-DML/no-canonical-payload read, changed native-frame refusal/retry. Desired restored-peer reenrollment remains separately failed and is not part of this selection. Fake credential/machine adapter. Production Sources differ frompublished58ed/c19 in bounded native-name alias lookup only; actualownedcases retained. No physicalMac/provider/ASR or wholematrix acceptance.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "offline-name-erasure-v1",
+      "originalResult": {
+        "sourceBase": "c19fde8c9a53e682203aed1a47717cace302903e",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4",
+          "--filter",
+          "SyncNativeReceivedRetirementTests.testRecordingSessionPeerNameIsErasedLocallyWithLastClipWhilePeerIsOffline"
+        ],
+        "exitCode": 1,
+        "commandWallSeconds": 12.720808957936242,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 1,
+        "counts": {
+          "passed": 0,
+          "skipped": 0,
+          "failed": 1
+        },
+        "logSHA256": "09a4035fb8fcfff394efbd335725a1aab0289558a2ceeb67446330505c68d94d",
+        "diagnostics": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:203: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionPeerNameIsErasedLocallyWithLastClipWhilePeerIsOffline] : XCTAssertEqual failed: (\"1\") is not equal to (\"2\") - The reviewed local erasure must include the peer-authored name of its last recording clip",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:205: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionPeerNameIsErasedLocallyWithLastClipWhilePeerIsOffline] : XCTAssertNil failed: \"Memory(id: \"peer-5e1acece46f9ba74c213672ccaa8523f64e77276eff61ead0b5bd8644fad30d0\", timestamp: 2026-11-04 18:23:35 +0000, endTimestamp: nil, textObservation: nil, kind: OSwindCore.MemoryKind.recordingMetadata, app: \"OSwind\", bundleID: \"com.oswind.desktop\", title: \"Peer-authored recording label\", url: nil, text: \"User-authored recording name; this label does not establish calendar attendance or transcript contents.\", imagePath: nil, audioPath: nil, videoPath: nil, visualRecording: nil, transcript: nil, audioSessionID: nil, recordingDetails: Optional(OSwindCore.RecordingDetails(version: 1, scope: OSwindCore.RecordingScope(selector: OSwindCore.RecordingScope.Selector.session, id: Optional(\"sync-d80517c6-a094-47a5-83cc-90d41839e147-56619171cffea4c56338e3cb21d9b26c8e12b3007d58e974b9a79ba8438b1920\"), revision: nil, session: Optional(OSwindCore.SyncSessionToken(origin: \"d80517c6-a094-47a5-83cc-90d41839e147\", digest: \"56619171cffea4c56338e3cb21d9b26c8e12b3007d58e974b9a79ba8438b1920\"))), calendar: nil)), display: nil, regions: [], favorite: false, tags: [], embedding: nil, embeddingModel: nil, searchPreview: nil, originalEvidence: nil, recap: nil)\" - Local erasure cannot depend on an offline peer to retire this associated metadata"
+        ],
+        "scope": "New actual local erasure of final recording clip while peer is stopped: associated peer-authored name must be reviewed/deleted locally, unrelated same-raw-ID foreignorigin name/audio must survive; actual before-state backup preserved. Production alias sources unchanged. Desired restored-peer reenrollment remains separately failed and is not part of this selection. Fake credential/machine adapter. Production Sources differ frompublished58ed/c19 in bounded native-name alias lookup only; actualownedcases retained. No physicalMac/provider/ASR or wholematrix acceptance.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "peer-audio-erasure-fix-v1",
+      "originalResult": {
+        "sourceBase": "c19fde8c9a53e682203aed1a47717cace302903e",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4",
+          "--filter",
+          "SyncNativeReceivedRetirementTests.testRecordingSession(PeerEditKeepsCreatorsNativeSessionAndFullScope|PeerNameIsErasedLocallyWithLastClipWhilePeerIsOffline)|RecordingDetailsTests|RecordingScopeTests|SyncRecordingDetailsTests"
+        ],
+        "exitCode": 1,
+        "commandWallSeconds": 45.125141584081575,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 63,
+        "counts": {
+          "passed": 59,
+          "skipped": 3,
+          "failed": 1
+        },
+        "logSHA256": "9d794f6ed2c14b4d81a597491b27754aef38f7189f42270dd491216281728afc",
+        "diagnostics": [
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Sources/OSwindCore/SyncDeliveryAnchor.swift:412: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionPeerEditKeepsCreatorsNativeSessionAndFullScope] : failed: caught error: \"invalid(\"Sync audio session projection/binding differs\")\""
+        ],
+        "scope": "Current uncommitted incoming-session preservation and transaction-local erasure aliases against actual prior failing controls and canonical metadata/scope/wire regression classes. Actual owned service roots retained; ordinary class teardown may remove other transient fixtures. Restore reenrollment remains a separate failing gate. No physical or provider acceptance.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "peer-audio-erasure-fix-v2",
+      "originalResult": {
+        "sourceBase": "c19fde8c9a53e682203aed1a47717cace302903e",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4",
+          "--filter",
+          "SyncNativeReceivedRetirementTests.testRecordingSession(PeerEditKeepsCreatorsNativeSessionAndFullScope|PeerNameIsErasedLocallyWithLastClipWhilePeerIsOffline)|RecordingDetailsTests|RecordingScopeTests|SyncRecordingDetailsTests|SyncPortableRecordTests"
+        ],
+        "exitCode": 0,
+        "commandWallSeconds": 24.48801916697994,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 89,
+        "counts": {
+          "passed": 86,
+          "skipped": 3,
+          "failed": 0
+        },
+        "logSHA256": "e6b37b63b94c04a5c8bed52c5175c6e83118f0908231c2f3e2fe29e68335c414",
+        "diagnostics": [],
+        "scope": "Current uncommitted incoming-session preservation and transaction-local erasure aliases against actual prior failing controls and canonical metadata/scope/wire regression classes. Actual owned service roots retained; ordinary class teardown may remove other transient fixtures. Restore reenrollment remains a separate failing gate. No physical or provider acceptance.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "peer-audio-return-v1",
+      "originalResult": {
+        "sourceBase": "c19fde8c9a53e682203aed1a47717cace302903e",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4",
+          "--filter",
+          "SyncNativeReceivedRetirementTests.testRecordingSessionPeerEditKeepsCreatorsNativeSessionAndFullScope"
+        ],
+        "exitCode": 1,
+        "commandWallSeconds": 11.386834959033877,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 1,
+        "counts": {
+          "passed": 0,
+          "skipped": 0,
+          "failed": 1
+        },
+        "logSHA256": "72dea0f7bde2a5619f61067ad32caac06e845c87891916a8223d420ee5a39e8c",
+        "diagnostics": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:218: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionPeerEditKeepsCreatorsNativeSessionAndFullScope] : XCTAssertEqual failed: (\"2\") is not equal to (\"1\") - An audio update returning to its creator cannot split one recording into raw and wire-projected groups",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:219: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionPeerEditKeepsCreatorsNativeSessionAndFullScope] : XCTAssertEqual failed: (\"Optional(1)\") is not equal to (\"Optional(2)\")",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:222: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionPeerEditKeepsCreatorsNativeSessionAndFullScope] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"Roundtrip recording\"]\")",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:224: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionPeerEditKeepsCreatorsNativeSessionAndFullScope] : XCTAssertEqual failed: (\"1\") is not equal to (\"2\")",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:226: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionPeerEditKeepsCreatorsNativeSessionAndFullScope] : XCTAssertEqual failed: (\"Optional(\"sync-d9851ca0-8b3b-4301-af0b-a7d9e844b1f9-db36d22e9c31a81ee8703f7b3609fd4235302ddcac8b0bfea642039be961b702\")\") is not equal to (\"Optional(\"authored-session-alpha\")\") - Creator-native identity is preserved only when it encodes the admitted exact wire session"
+        ],
+        "scope": "New actual audio edit returning frompeer tocreator: native recording grouping/name andfullsession Ask remainintact andcreator rawsession staysbyte-exact whenit encodesauthenticatedwiretoken. Production alias sources unchanged. Desired restored-peer reenrollment remains separately failed and is not part of this selection. Fake credential/machine adapter. Production Sources differ frompublished58ed/c19 in bounded native-name alias lookup only; actualownedcases retained. No physicalMac/provider/ASR or wholematrix acceptance.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "restored-session-lifecycle-fix-v1",
+      "originalResult": {
+        "sourceBase": "c19fde8c9a53e682203aed1a47717cace302903e",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4",
+          "--filter",
+          "SyncNativeReceivedRetirementTests.testRecordingSession|RecordingSessionContinuityTests|SyncIncomingSourceTests.testRecordingScopedRunPreservesRecoveredProofAndRefusesTrulyMissingSessionProvenance|SyncVersionStoreTests|SyncPortableRecordTests|SyncRecordingDetailsTests"
+        ],
+        "exitCode": 0,
+        "commandWallSeconds": 56.18084283312783,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 92,
+        "counts": {
+          "passed": 92,
+          "skipped": 0,
+          "failed": 0
+        },
+        "logSHA256": "ed38355a5538f6e26ff5d12f03fc89a1c543395301c3677bb02787cc82717043",
+        "diagnostics": [],
+        "scope": "Current restored creator returning-edit and late-member fixes, indexed unambiguous raw-session continuity, public accounting startup check, explicit real proofless restored-run refusal, actual pre-continuity archive, source origin/privacy/wire regression. Owned service and public-proof corpora retained. No provider/physical or competitor claim.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "restored-session-lifecycle-negative-v1",
+      "originalResult": {
+        "sourceBase": "c19fde8c9a53e682203aed1a47717cace302903e",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4",
+          "--filter",
+          "SyncNativeReceivedRetirementTests.testRecordingSessionRestoredCreator"
+        ],
+        "exitCode": 1,
+        "commandWallSeconds": 14.492573291994631,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 2,
+        "counts": {
+          "passed": 0,
+          "skipped": 0,
+          "failed": 2
+        },
+        "logSHA256": "0e478083ee04e45c94545d116df208ced762acd60ed25cad494d92ad698a24a7",
+        "diagnostics": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:161: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionRestoredCreatorNewClipKeepsPublicSession] : XCTAssertEqual failed: (\"2\") is not equal to (\"1\")",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:161: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionRestoredCreatorNewClipKeepsPublicSession] : XCTAssertEqual failed: (\"Optional(1)\") is not equal to (\"Optional(3)\")",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:162: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionRestoredCreatorNewClipKeepsPublicSession] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"Restored session review\"]\")",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:163: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionRestoredCreatorNewClipKeepsPublicSession] : XCTAssertEqual failed: (\"2\") is not equal to (\"3\")",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:153: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionRestoredCreatorReturnedEditStaysOneNativeSession] : XCTAssertEqual failed: (\"Optional(106 bytes)\") is not equal to (\"Optional(22 bytes)\")",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:154: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionRestoredCreatorReturnedEditStaysOneNativeSession] : XCTAssertEqual failed: (\"2\") is not equal to (\"1\")",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:154: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionRestoredCreatorReturnedEditStaysOneNativeSession] : XCTAssertEqual failed: (\"Optional(1)\") is not equal to (\"Optional(2)\")",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:155: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionRestoredCreatorReturnedEditStaysOneNativeSession] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"Restored session review\"]\")",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:156: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionRestoredCreatorReturnedEditStaysOneNativeSession] : XCTAssertEqual failed: (\"1\") is not equal to (\"2\")"
+        ],
+        "scope": "Desired post-restore creator lifecycle probes: returning peer edit keeps exact raw native group and a new late clip retains the original public session after new enrollment. Production identical to whole Debug snapshot. Actual owned cases preserved; no provider/physical acceptance.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "reviewed-session-continuity-v1",
+      "originalResult": {
+        "sourceBase": "c19fde8c9a53e682203aed1a47717cace302903e",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4",
+          "--filter",
+          "SyncNativeReceivedRetirementTests.testRecordingSession|SyncPortableRecordTests|SyncRecordingDetailsTests|SyncVersionStoreTests"
+        ],
+        "exitCode": 1,
+        "commandWallSeconds": 48.35769912507385,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 75,
+        "counts": {
+          "passed": 69,
+          "skipped": 0,
+          "failed": 6
+        },
+        "logSHA256": "0322dcd821a3603fac4a72459e67a340c52e02ac36948be61b32f744bf09023d",
+        "diagnostics": [
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Sources/OSwindCore/MediaAdmissionLease.swift:61: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionAliasesStayReadOnlyAt512AndRejectChangedNativeFrames] : failed: caught error: \"unavailable(\"Native writer admission is missing or changed; use recovery\")\"",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Sources/OSwindCore/MediaAdmissionLease.swift:61: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionPeerEditKeepsCreatorsNativeSessionAndFullScope] : failed: caught error: \"unavailable(\"Native writer admission is missing or changed; use recovery\")\"",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Sources/OSwindCore/MediaAdmissionLease.swift:61: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionPeerNameIsErasedLocallyWithLastClipWhilePeerIsOffline] : failed: caught error: \"unavailable(\"Native writer admission is missing or changed; use recovery\")\"",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Sources/OSwindCore/MediaAdmissionLease.swift:61: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionServiceConcurrentNamesRemainConflictedUntilReviewedRemoval] : failed: caught error: \"unavailable(\"Native writer admission is missing or changed; use recovery\")\"",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Sources/OSwindCore/MediaAdmissionLease.swift:61: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionServiceLateClipCalendarAndForeignRawIDStayBoundToExactOrigin] : failed: caught error: \"unavailable(\"Native writer admission is missing or changed; use recovery\")\"",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Sources/OSwindCore/MediaAdmissionLease.swift:61: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionServiceRestoredPeerCanExplicitlyReenrollWithoutLosingScope] : failed: caught error: \"unavailable(\"Native writer admission is missing or changed; use recovery\")\""
+        ],
+        "scope": "First qualification of optional public session continuity, reviewed peer backup restore and explicit new-group transport, exact source bindings, origin and offline erasure. New proof is public grouping data, not credentials or enrollment. Actual owned service roots retained; other class fixtures can be removed by ordinary teardown. No physical or provider acceptance.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "reviewed-session-continuity-v2",
+      "originalResult": {
+        "sourceBase": "c19fde8c9a53e682203aed1a47717cace302903e",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4",
+          "--filter",
+          "SyncNativeReceivedRetirementTests.testRecordingSession|SyncPortableRecordTests|SyncRecordingDetailsTests|SyncVersionStoreTests|RecordingSessionContinuityTests"
+        ],
+        "exitCode": 1,
+        "commandWallSeconds": 104.44122087513097,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 82,
+        "counts": {
+          "passed": 80,
+          "skipped": 0,
+          "failed": 2
+        },
+        "logSHA256": "62227ad8fc488ff42f7de3ef208438b8be08f7fa77692905659250f3d10b9a76",
+        "diagnostics": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Sources/OSwindCore/MemoryStore.swift:387: error: -[OSwindCoreTests.RecordingSessionContinuityTests testCompatibleSQLUpdatePreservesSessionButRegroupDeleteAndRecreationInvalidateIt] : failed: caught error: \"database(\"UNIQUE constraint failed: memory_fts_keys.memory_id\")\"",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionTransportTests.swift:24: error: -[OSwindCoreTests.SyncNativeReceivedRetirementTests testRecordingSessionPeerLabelSurvivesPartialErasureAndRetiresWithLastClipOffline] : failed: caught error: \"unavailable(\"Authored session service did not transfer: waitingForPolicy(2)\")\""
+        ],
+        "scope": "First qualification of optional public session continuity, reviewed peer backup restore and explicit new-group transport, exact source bindings, origin and offline erasure. New proof is public grouping data, not credentials or enrollment. Actual owned service roots retained; other class fixtures can be removed by ordinary teardown. No physical or provider acceptance.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "reviewed-session-continuity-v3",
+      "originalResult": {
+        "sourceBase": "c19fde8c9a53e682203aed1a47717cace302903e",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4",
+          "--filter",
+          "SyncNativeReceivedRetirementTests.testRecordingSession|SyncPortableRecordTests|SyncRecordingDetailsTests|SyncVersionStoreTests|RecordingSessionContinuityTests"
+        ],
+        "exitCode": 0,
+        "commandWallSeconds": 45.10619291709736,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 85,
+        "counts": {
+          "passed": 85,
+          "skipped": 0,
+          "failed": 0
+        },
+        "logSHA256": "21707d22eb34b99371d325f5ed4131e26fc294f05268cc400c9ae0b3c31c43a3",
+        "diagnostics": [],
+        "scope": "First qualification of optional public session continuity, reviewed peer backup restore and explicit new-group transport, exact source bindings, origin and offline erasure. New proof is public grouping data, not credentials or enrollment. Actual owned service roots retained; other class fixtures can be removed by ordinary teardown. No physical or provider acceptance.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "session-continuity-full-debug-v1",
+      "originalResult": {
+        "sourceBase": "c19fde8c9a53e682203aed1a47717cace302903e",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4"
+        ],
+        "exitCode": 1,
+        "commandWallSeconds": 1066.1347002498806,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 3132,
+        "counts": {
+          "passed": 2932,
+          "skipped": 199,
+          "failed": 1
+        },
+        "logSHA256": "952f95449432103211c1c429453c77cfc57bd1cace71e8981bfaead5b15a100a",
+        "diagnostics": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingScopePortabilityTests.swift:75: error: -[OSwindCoreTests.SyncIncomingSourceTests testRecordingScopedRunPreservesQuietRestoreAndRefusesLostSessionProvenance] : XCTAssertThrowsError failed: did not throw an error"
+        ],
+        "scope": "Whole discovered default Debug suite on current uncommitted public session continuity and transport/privacy fixes. Actual session service/public-continuity owned roots retained; other class transient fixtures follow ordinary teardown. Explicit optional gates may skip. No physical Mac/provider/ASR/power or ranking claim.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "session-continuity-full-debug-v2",
+      "originalResult": {
+        "sourceBase": "9e120e76d2bdde9dfa8a5e6c4f70b412c8964180",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4"
+        ],
+        "exitCode": 0,
+        "commandWallSeconds": 1177.6568387921434,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 3137,
+        "counts": {
+          "passed": 2939,
+          "skipped": 198,
+          "failed": 0
+        },
+        "logSHA256": "52706a0b0035e6973518afa728dd10e575c3fb183e88f98a3bc9448d8e7585e6",
+        "diagnostics": [],
+        "scope": "Whole default Debug suite on committed runtime9e120e7 including byte-exact NUL/Unicode group lookups, original post-restore red probes and true proofless restore refusal. All session/public-proof roots retained; ordinary other fixture cleanup unchanged. No optional native/provider/power or competitor ranking acceptance.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "session-continuity-full-optimized-v1",
+      "originalResult": {
+        "sourceBase": "5eac92b6fa288f1c3925639ab4bffcd12dda2449",
+        "command": [
+          "swift",
+          "test",
+          "-c",
+          "release",
+          "--jobs",
+          "2"
+        ],
+        "exitCode": 0,
+        "commandWallSeconds": 1375.2587807499804,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 3138,
+        "counts": {
+          "passed": 2946,
+          "skipped": 192,
+          "failed": 0
+        },
+        "logSHA256": "1391a3e24d8e340d70f766522477d8908f46ab28edfa648504bb5543e7022ff5",
+        "diagnostics": [
+          " 59 |         do { _ = try await guarded.value; XCTFail(\"Expected backend cancellation\") } catch is CancellationError {} catch { XCTFail(\"Unexpected error: \\(error)\") }"
+        ],
+        "scope": "Whole optimized suite on committed final5eac92b, with recording component rendering, actual older CLI and both actual pre-continuity and earlier public-proof archives supplied. All session/public-proof owned roots retained; other fixture teardown remains ordinary. This is not signed-GUI, physical/provider, power, uninterrupted24h or ranking acceptance.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "session-continuity-tsan-fixture-followup-v1",
+      "originalResult": {
+        "sourceBase": "5eac92b6fa288f1c3925639ab4bffcd12dda2449",
+        "command": [
+          "swift",
+          "test",
+          "--skip-build",
+          "--sanitize",
+          "thread",
+          "--scratch-path",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-links-v1/calendar-integration-v1/tsan-build",
+          "--jobs",
+          "2",
+          "--filter",
+          "RecordingSessionContinuityTests"
+        ],
+        "exitCode": 0,
+        "commandWallSeconds": 26.844985499978065,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 10,
+        "counts": {
+          "passed": 10,
+          "skipped": 0,
+          "failed": 0
+        },
+        "logSHA256": "20105ae986478d0f3ea0404f51b4eb73bcefeeecfe13f727afa7687443bd0afe",
+        "diagnostics": [],
+        "scope": "Corrected owned-directory setup for ten unchanged RecordingSessionContinuityTests on the same retained broad sanitizer engine. SwiftPM skip-build; both actual prior archives supplied. No production/test source change or broad passed-test replay. Original broad setup failure stays failed.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "sameActualBroadEngineBeforeAndAfter": true,
+        "sanitizerWarningReports": 0,
+        "qualificationPassed": true,
+        "actualEngineFrozen": true
+      }
+    },
+    {
+      "phase": "session-continuity-tsan-qualified-v1",
+      "originalResult": {
+        "runtimeDefinitionCommit": "9e120e76d2bdde9dfa8a5e6c4f70b412c8964180",
+        "command": [
+          "xcrun",
+          "xctest",
+          "-XCTest",
+          "OSwindAppTests.LibraryOpeningTests,OSwindAppTests.MeetingsModelTests,OSwindAppTests.OwnerAdditionAppSessionTests,OSwindAppTests.PeerMembershipAppSessionTests,OSwindAppTests.RecordedMeetingsModelTests,OSwindAppTests.RecordingCalendarModelTests,OSwindAppTests.RecordingCalendarRenderTests,OSwindAppTests.RecordingNameRenderTests,OSwindAppTests.RecordingNamesModelTests,OSwindAppTests.SourceWorkSessionTests,OSwindAppTests.VaultSessionTests,OSwindCoreTests.HistoricalErasureCrashTests,OSwindCoreTests.HistoricalErasureMigrationTests,OSwindCoreTests.HistoricalErasureScopeTests,OSwindCoreTests.HistoricalRecapTests,OSwindCoreTests.HistoryErasureTests,OSwindCoreTests.MeetingContextTests,OSwindCoreTests.MeetingRequestTests,OSwindCoreTests.NativeRecordedMeetingTests,OSwindCoreTests.RecordedMeetingIdentifierTests,OSwindCoreTests.RecordedMeetingPortabilityTests,OSwindCoreTests.RecordedMeetingRevisionTests,OSwindCoreTests.RecordedMeetingTests,OSwindCoreTests.RecordingCalendarLinkTests,OSwindCoreTests.RecordingDetailsTests,OSwindCoreTests.RecordingScopeTests,OSwindCoreTests.SyncHistoricalCitationTests,OSwindCoreTests.SyncIncomingSourceTests,OSwindCoreTests.SyncOriginalEvidenceTests,OSwindCoreTests.SyncOutgoingTests,OSwindCoreTests.SyncPortableRecordTests,OSwindCoreTests.SyncRecordingDetailsTests,OSwindCoreTests.SyncVersionStoreTests,OSwindCoreTests.SyncSignedFolderTests,OSwindCoreTests.RecordingSessionContinuityTests,OSwindCoreTests.SyncNativeReceivedRetirementTests,OSwindCoreTests.SyncNativeWriterAdmissionTests,OSwindCoreTests.LibraryBackupTests,OSwindCoreTests.LibraryRestoreTests,OSwindCoreTests.LibraryRecoveryTests,OSwindCoreTests.BackupFileTreeTests,OSwindCoreTests.BackupWorkspaceTests,OSwindCoreTests.BackupManifestTests,OSwindCoreTests.BackupCleanupTests,OSwindCoreTests.BackupMemberAccessTests,OSwindCoreTests.NativeVaultQueryRecoveryTests",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-build-v1/actual-engine/OSwindPackageTests.xctest"
+        ],
+        "exitCode": -6,
+        "commandUptimeSeconds": 1.7293451249133795,
+        "commandWallSeconds": 1.7293620109558105,
+        "testExecution": true,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 0,
+        "counts": {
+          "passed": 0,
+          "skipped": 0,
+          "failed": 0
+        },
+        "sanitizerWarningReports": 0,
+        "qualificationPassed": false,
+        "classes": [
+          "OSwindAppTests.LibraryOpeningTests",
+          "OSwindAppTests.MeetingsModelTests",
+          "OSwindAppTests.OwnerAdditionAppSessionTests",
+          "OSwindAppTests.PeerMembershipAppSessionTests",
+          "OSwindAppTests.RecordedMeetingsModelTests",
+          "OSwindAppTests.RecordingCalendarModelTests",
+          "OSwindAppTests.RecordingCalendarRenderTests",
+          "OSwindAppTests.RecordingNameRenderTests",
+          "OSwindAppTests.RecordingNamesModelTests",
+          "OSwindAppTests.SourceWorkSessionTests",
+          "OSwindAppTests.VaultSessionTests",
+          "OSwindCoreTests.HistoricalErasureCrashTests",
+          "OSwindCoreTests.HistoricalErasureMigrationTests",
+          "OSwindCoreTests.HistoricalErasureScopeTests",
+          "OSwindCoreTests.HistoricalRecapTests",
+          "OSwindCoreTests.HistoryErasureTests",
+          "OSwindCoreTests.MeetingContextTests",
+          "OSwindCoreTests.MeetingRequestTests",
+          "OSwindCoreTests.NativeRecordedMeetingTests",
+          "OSwindCoreTests.RecordedMeetingIdentifierTests",
+          "OSwindCoreTests.RecordedMeetingPortabilityTests",
+          "OSwindCoreTests.RecordedMeetingRevisionTests",
+          "OSwindCoreTests.RecordedMeetingTests",
+          "OSwindCoreTests.RecordingCalendarLinkTests",
+          "OSwindCoreTests.RecordingDetailsTests",
+          "OSwindCoreTests.RecordingScopeTests",
+          "OSwindCoreTests.SyncHistoricalCitationTests",
+          "OSwindCoreTests.SyncIncomingSourceTests",
+          "OSwindCoreTests.SyncOriginalEvidenceTests",
+          "OSwindCoreTests.SyncOutgoingTests",
+          "OSwindCoreTests.SyncPortableRecordTests",
+          "OSwindCoreTests.SyncRecordingDetailsTests",
+          "OSwindCoreTests.SyncVersionStoreTests",
+          "OSwindCoreTests.SyncSignedFolderTests",
+          "OSwindCoreTests.RecordingSessionContinuityTests",
+          "OSwindCoreTests.SyncNativeReceivedRetirementTests",
+          "OSwindCoreTests.SyncNativeWriterAdmissionTests",
+          "OSwindCoreTests.LibraryBackupTests",
+          "OSwindCoreTests.LibraryRestoreTests",
+          "OSwindCoreTests.LibraryRecoveryTests",
+          "OSwindCoreTests.BackupFileTreeTests",
+          "OSwindCoreTests.BackupWorkspaceTests",
+          "OSwindCoreTests.BackupManifestTests",
+          "OSwindCoreTests.BackupCleanupTests",
+          "OSwindCoreTests.BackupMemberAccessTests",
+          "OSwindCoreTests.NativeVaultQueryRecoveryTests"
+        ],
+        "logSHA256": "0f39c07b54896fdf7cb8c6affd62a1182ea6b383b9a837833339d610829d73fe",
+        "renderedPNGCount": 0,
+        "actualBuiltEngineUsed": "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-build-v1/actual-engine/OSwindPackageTests.xctest",
+        "childEnvironment": "Minimal system/build allowlist plus explicit owned test flags; no inherited provider credentials",
+        "scope": "Current runtime9e affected46-class Thread Sanitizer selection from actual retained build. Own encrypted-APFS/keychain controls opt in, actual prior CLI and actual legacy peer archive supplied. Component rendering is not signed-GUI/physical/provider/24h/power or ranking acceptance. Other ordinary class fixtures may be cleaned by their existing teardown."
+      }
+    },
+    {
+      "phase": "session-continuity-tsan-qualified-v3",
+      "originalResult": {
+        "sourceBase": "5eac92b6fa288f1c3925639ab4bffcd12dda2449",
+        "command": [
+          "swift",
+          "test",
+          "--sanitize",
+          "thread",
+          "--scratch-path",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-links-v1/calendar-integration-v1/tsan-build",
+          "--jobs",
+          "2",
+          "--filter",
+          "OSwindAppTests.LibraryOpeningTests|OSwindAppTests.MeetingsModelTests|OSwindAppTests.OwnerAdditionAppSessionTests|OSwindAppTests.PeerMembershipAppSessionTests|OSwindAppTests.RecordedMeetingsModelTests|OSwindAppTests.RecordingCalendarModelTests|OSwindAppTests.RecordingCalendarRenderTests|OSwindAppTests.RecordingNameRenderTests|OSwindAppTests.RecordingNamesModelTests|OSwindAppTests.SourceWorkSessionTests|OSwindAppTests.VaultSessionTests|OSwindCoreTests.HistoricalErasureCrashTests|OSwindCoreTests.HistoricalErasureMigrationTests|OSwindCoreTests.HistoricalErasureScopeTests|OSwindCoreTests.HistoricalRecapTests|OSwindCoreTests.HistoryErasureTests|OSwindCoreTests.MeetingContextTests|OSwindCoreTests.MeetingRequestTests|OSwindCoreTests.NativeRecordedMeetingTests|OSwindCoreTests.RecordedMeetingIdentifierTests|OSwindCoreTests.RecordedMeetingPortabilityTests|OSwindCoreTests.RecordedMeetingRevisionTests|OSwindCoreTests.RecordedMeetingTests|OSwindCoreTests.RecordingCalendarLinkTests|OSwindCoreTests.RecordingDetailsTests|OSwindCoreTests.RecordingScopeTests|OSwindCoreTests.SyncHistoricalCitationTests|OSwindCoreTests.SyncIncomingSourceTests|OSwindCoreTests.SyncOriginalEvidenceTests|OSwindCoreTests.SyncOutgoingTests|OSwindCoreTests.SyncPortableRecordTests|OSwindCoreTests.SyncRecordingDetailsTests|OSwindCoreTests.SyncVersionStoreTests|OSwindCoreTests.SyncSignedFolderTests|OSwindCoreTests.RecordingSessionContinuityTests|OSwindCoreTests.SyncNativeReceivedRetirementTests|OSwindCoreTests.SyncNativeWriterAdmissionTests|OSwindCoreTests.LibraryBackupTests|OSwindCoreTests.LibraryRestoreTests|OSwindCoreTests.LibraryRecoveryTests|OSwindCoreTests.BackupFileTreeTests|OSwindCoreTests.BackupWorkspaceTests|OSwindCoreTests.BackupManifestTests|OSwindCoreTests.BackupCleanupTests|OSwindCoreTests.BackupMemberAccessTests|OSwindCoreTests.NativeVaultQueryRecoveryTests"
+        ],
+        "exitCode": 1,
+        "commandWallSeconds": 1235.8680184581317,
+        "sourcePriorActualFilesAndCorporaUnchanged": true,
+        "defined": 995,
+        "counts": {
+          "passed": 962,
+          "skipped": 23,
+          "failed": 10
+        },
+        "logSHA256": "4ab63d6af0e7741dd0f2b5d8bba5978d9ea9c04a19b80de014804041b06c714b",
+        "diagnostics": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testActualEarlierPublicArchiveRestoresItsTokensWithCurrentCapacity] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x1168994e0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testByteLongNativeSourceIDWithinProtocolBoundRetainsItsExactEvidence] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x1697d2c30 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testChangedProtectionAndChecksumAreRefusedWithoutRepair] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x10ea93bd0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testCompatibleSQLUpdatePreservesSessionButRegroupDeleteAndRecreationInvalidateIt] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x10eabb5c0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testDistinctValidPublicTokensForOneNativeGroupRefuseInsteadOfChoosingARepresentative] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x10eaf2250 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testFullContinuityQuotaRollsBackAndDoesNotPreventNativeErasure] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x1697d2ed0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testPublicContinuityReadDeniesCanonicalPayloadAndAllWritesWithoutActivatingSync] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x10ead3200 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testRawSessionGroupLookupIsBoundedAndReadOnlyAcross2001LiveMembers] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x1697d2f90 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testReopenRefusesIncorrectPublicByteAccounting] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x1697d2f00 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindCoreTests/RecordingSessionContinuityTests.swift:0: error: -[OSwindCoreTests.RecordingSessionContinuityTests testReviewedRestorePreservesOnlyPublicContinuityAndNativeEvidence] : failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cowned-cases\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSURL=file:///Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/session-continuity-tsan-qualified-v3/owned-cases, NSUnderlyingError=0x1697d2c90 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\""
+        ],
+        "scope": "Fresh final5eac92b46-class Thread Sanitizer qualification after the incomplete v2 handle disappeared through the SwiftPM launcher, which supplies early runtime loading. Own native Keychain/APFS, recording component rendering, actual prior CLI and both actual legacy archives supplied. Actual engine frozen only after execution; all known prior evidence protected. No physical/provider/power/ranking acceptance.",
+        "childEnvironment": "Explicit minimal system/build allowlist; no inherited provider credentials",
+        "sanitizerWarningReports": 0,
+        "qualificationPassed": false,
+        "actualEngineFrozen": true
+      }
+    }
+  ],
+  "interruptedSanitizerV2": {
+    "observedUTC": "2026-12-01T10:44:52.959778+00:00",
+    "oldToolHandle": 56393,
+    "handleState": "Unknown process id; no running OSwind/swift/xctest process observed.",
+    "terminalTestExitCode": null,
+    "fullQualification": false,
+    "classification": "Incomplete interrupted attempt; never relabel as success. Original log and owned corpora retained.",
+    "observedMethodTerminals": 229,
+    "observedCounts": {
+      "passed": 227,
+      "skipped": 2,
+      "failed": 0
+    },
+    "observedRaceWarningReports": 0,
+    "logSHA256": "7dca76b6534034e36597e5c0bbe7434c6d1c0e6b31c2319eb30270a32c4fab66"
+  },
+  "renderComponents": {
+    "runtime": "5eac92b6fa288f1c3925639ab4bffcd12dda2449",
+    "actualOptimizedPNGCount": 42,
+    "equalActualPriorTSan2xCount": 42,
+    "images": [
+      {
+        "path": "name-components/conflicts-compact-dark.png",
+        "sha256": "375d2bd6af18d076fb9cb967cec1bedc8746cb146e364c82f6e347b79454001b",
+        "dimensions": [
+          1800,
+          1320
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "name-components/conflicts-compact-light.png",
+        "sha256": "416237fa967d866a2ee33fc890549da762e65c8ee2b9d3d87074926a2f3c0b3c",
+        "dimensions": [
+          1800,
+          1320
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "name-components/conflicts-regular-dark.png",
+        "sha256": "de14787bf0393e1f08b8cdf65667c1f3667790fcf5d1373cb094318e8e9b056b",
+        "dimensions": [
+          2240,
+          1600
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "name-components/conflicts-regular-light.png",
+        "sha256": "3150af6a4b16fca82a78f2e53b1abd1107a92127d2fae856f469da8946b2c715",
+        "dimensions": [
+          2240,
+          1600
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "name-components/editor-dark.png",
+        "sha256": "23f1a9cb3ec30748553e8d59f55b8ce807590ab4cddb3de18f3a56ea8d073e8c",
+        "dimensions": [
+          1000,
+          860
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "name-components/editor-light.png",
+        "sha256": "30d99670ca6ce55fcba71c431b6e9455bc64d69a5275519b4a5d052006fef737",
+        "dimensions": [
+          1000,
+          860
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "name-components/named-compact-dark.png",
+        "sha256": "c10b90cb2e563f6d366d71c1985d0be37de3f04d972204f8b7ecbcf30b84bee6",
+        "dimensions": [
+          1800,
+          1320
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "name-components/named-compact-light.png",
+        "sha256": "4904cef60403337c3455da523a585a24ecadacc3804040d6a046a82b5820318d",
+        "dimensions": [
+          1800,
+          1320
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "name-components/named-regular-dark.png",
+        "sha256": "dc2db95b5d31c0e520747f66dbfd57b4cec41b7078ee6ec486c1788ec7cb612e",
+        "dimensions": [
+          2240,
+          1600
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "name-components/named-regular-light.png",
+        "sha256": "704bd0ced10feaf78da8bab5b8a7319b3b4f9318419b345921e7b6a82b3ef556",
+        "dimensions": [
+          2240,
+          1600
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "name-components/saving-dark.png",
+        "sha256": "5e4e5e74491446e6e045360829221e78c249c57518527957fe11be1a2d915de4",
+        "dimensions": [
+          1000,
+          860
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "name-components/saving-light.png",
+        "sha256": "4dffb11fe2286a28ab5a71f01dd726423ddc41ad881b1102b404aa2895a90a24",
+        "dimensions": [
+          1000,
+          860
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "name-components/stale-draft-dark.png",
+        "sha256": "070af0d5a78a934c335442e648ff329f1185d330adb420e8a7c11d3586050160",
+        "dimensions": [
+          1000,
+          1080
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "name-components/stale-draft-light.png",
+        "sha256": "4f7cdaea833b0e2508f8562099acb9301952adf15a6ff0613830136cedcb4abe",
+        "dimensions": [
+          1000,
+          1080
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "calendar-components/changed-dark.png",
+        "sha256": "731c641174db21b963f61f78d8236aa86ace973cddf423453af77b2f36fcddc3",
+        "dimensions": [
+          1040,
+          496
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "calendar-components/changed-light.png",
+        "sha256": "513c7ae44c1aeeeb9cbac950a12d4536dfe0774c7a79701c7d63d4d36137bc01",
+        "dimensions": [
+          1040,
+          496
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "calendar-components/denied-dark.png",
+        "sha256": "c9ffc898d32c42b785a8f088cbb9c9c98c9b5cda49be9af7c9ae767362c223e7",
+        "dimensions": [
+          1040,
+          526
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "calendar-components/denied-light.png",
+        "sha256": "241ded46c17d3795561a750d45813981ed7e1d73f67e1142ac42f0c938d4781a",
+        "dimensions": [
+          1040,
+          526
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "calendar-components/empty-dark.png",
+        "sha256": "89f8d371dddeb241cceb25bc47a965590bec529d70ac5fbd46bef10d774bc43d",
+        "dimensions": [
+          1040,
+          526
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "calendar-components/empty-light.png",
+        "sha256": "73a7c62f240c7a7b002cf74ad81ee1801df94509083cfc72621264e40f200da9",
+        "dimensions": [
+          1040,
+          526
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "calendar-components/populated-dark.png",
+        "sha256": "ef37c8fbe5ddac78afcad6f942f995fed9405a84cf822fc2652a4d812251617c",
+        "dimensions": [
+          1040,
+          1026
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "calendar-components/populated-light.png",
+        "sha256": "c98dff14c9bcb9a02d20d2b32a431991fb75e225bbd1dd9abe72741d95563cfd",
+        "dimensions": [
+          1040,
+          1026
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "calendar-components/saving-dark.png",
+        "sha256": "897e31a622790dba2c6e6e88f70653d05ced54bb1855da742c5ed48c9c82cd46",
+        "dimensions": [
+          1040,
+          438
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "calendar-components/saving-light.png",
+        "sha256": "78921b04c0d54d4a90d30099318b9fb3f5ea9ad333b20071c2f768d2e1c74666",
+        "dimensions": [
+          1040,
+          438
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "calendar-components/unnamed-dark.png",
+        "sha256": "ee65a93e733f39721ac0f99c65730dd78d19569d8cff8c5f3de633366f164697",
+        "dimensions": [
+          1040,
+          1118
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "calendar-components/unnamed-light.png",
+        "sha256": "622db47d32ced4d90355137a105877e94130e9e2c5eee49e413e5611d3b07e63",
+        "dimensions": [
+          1040,
+          1118
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "recording-components/compact-dark.png",
+        "sha256": "52a43d8d303760092d3c6409f10a96cf18cb7f3a91e93d329596b4abc279e261",
+        "dimensions": [
+          1540,
+          1140
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "recording-components/compact-light.png",
+        "sha256": "e527989c187f1663d3da3811511c9f32249a5b3a17cccc2df5b40923cfc97b8d",
+        "dimensions": [
+          1540,
+          1140
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "recording-components/empty-dark.png",
+        "sha256": "bfd7cc2070c02c681c002d2fd63783b472d8e1f58c1b1f018485d7ef2f58975a",
+        "dimensions": [
+          1800,
+          1300
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "recording-components/empty-light.png",
+        "sha256": "a0a71d95fe496aa4d907452acd9cbc15e79a6eb1351d5fe56c8b96d1806ba50d",
+        "dimensions": [
+          1800,
+          1300
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "recording-components/hidden-head-dark.png",
+        "sha256": "a8ed37c550095bc53cffe859ffc2f91b5be858f1632cb6c0373b3bb2705a584b",
+        "dimensions": [
+          1800,
+          1300
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "recording-components/hidden-head-light.png",
+        "sha256": "cf373b487a0676cd1f5d1f26a6b670801bf8e53d4199154158f6423d5be2630c",
+        "dimensions": [
+          1800,
+          1300
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "recording-components/recordings-dark.png",
+        "sha256": "072ad8309e8a4e20ca98e41a4f298e5d63a89022fcf6585b9bcb9ff8a260ad1b",
+        "dimensions": [
+          2200,
+          1440
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "recording-components/recordings-light.png",
+        "sha256": "e147fba420643db15f6ccffaf5716e6f6bff2c95409dc923da548917524e5225",
+        "dimensions": [
+          2200,
+          1440
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "recording-components/setup-failure-dark.png",
+        "sha256": "a95d8e38f5f164b1c5235b605f74e70c26ccf2a9a104cee0b35ebb632f4f8661",
+        "dimensions": [
+          1800,
+          1300
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "recording-components/setup-failure-light.png",
+        "sha256": "dbdbf80aef004d2797846fa2f94691fc3140e497390c3a82be9595a7895a3c48",
+        "dimensions": [
+          1800,
+          1300
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "recording-components/updating-dark.png",
+        "sha256": "002cf170c88ab037367727401058a46f92dc3d156c77e4bf3d0426cff52b8d79",
+        "dimensions": [
+          1800,
+          1300
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "recording-components/updating-light.png",
+        "sha256": "c152fde6343ccc9194dda87d388250c92f72219a4cf209028a477d526fadcba5",
+        "dimensions": [
+          1800,
+          1300
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "scope-components/recording-actions-dark.png",
+        "sha256": "388d262b1a5f072acda06b327725af01ff71e358f999c0123aa1ea5e6283663e",
+        "dimensions": [
+          1540,
+          1140
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "scope-components/recording-actions-light.png",
+        "sha256": "e48537e9053bd49c338518f7b4b7815b0bb8d465448b72fcf140ff3278b195e8",
+        "dimensions": [
+          1540,
+          1140
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "scope-components/scoped-ask-dark.png",
+        "sha256": "2cb619c37bc766201b62353cbebd5ea827b77ad3666bee9353140cd917ffc488",
+        "dimensions": [
+          2000,
+          1440
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      },
+      {
+        "path": "scope-components/scoped-ask-light.png",
+        "sha256": "1279bea8b8baca6ab74aeee56caa4aecb9d68d20dbf48adced98dd54000d631b",
+        "dimensions": [
+          2000,
+          1440
+        ],
+        "prior2xExists": true,
+        "matchesActualPrior2xBytes": true
+      }
+    ],
+    "manualInspection": [
+      {
+        "path": "recording-components/compact-dark.png",
+        "observation": "Inspected actual native component raster: recording list, selected clips, Ask/Recap and name/calendar actions fit without overlap."
+      },
+      {
+        "path": "calendar-components/unnamed-light.png",
+        "observation": "Inspected actual native component raster: editable name, explicit event-title copy/date/selection and footer buttons fit."
+      }
+    ],
+    "scope": "Actual component rasters only. Current optimized output is2x; old optimized hash mismatch is density-related and not claimed equal. Two images manually viewed; no full GUI/keyboard/VoiceOver or all-image manual inspection claim."
+  },
+  "freshSanitizerRenderComponents": {
+    "scope": "Actual fresh December1 TSan component output compared with retained November4 optimized output on same5e source. No new render or test replay for this comparison.",
+    "images": [
+      {
+        "path": "name-components/conflicts-compact-dark.png",
+        "sha256": "375d2bd6af18d076fb9cb967cec1bedc8746cb146e364c82f6e347b79454001b",
+        "dimensions": [
+          1800,
+          1320
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "name-components/conflicts-compact-light.png",
+        "sha256": "416237fa967d866a2ee33fc890549da762e65c8ee2b9d3d87074926a2f3c0b3c",
+        "dimensions": [
+          1800,
+          1320
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "name-components/conflicts-regular-dark.png",
+        "sha256": "de14787bf0393e1f08b8cdf65667c1f3667790fcf5d1373cb094318e8e9b056b",
+        "dimensions": [
+          2240,
+          1600
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "name-components/conflicts-regular-light.png",
+        "sha256": "3150af6a4b16fca82a78f2e53b1abd1107a92127d2fae856f469da8946b2c715",
+        "dimensions": [
+          2240,
+          1600
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "name-components/editor-dark.png",
+        "sha256": "23f1a9cb3ec30748553e8d59f55b8ce807590ab4cddb3de18f3a56ea8d073e8c",
+        "dimensions": [
+          1000,
+          860
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "name-components/editor-light.png",
+        "sha256": "30d99670ca6ce55fcba71c431b6e9455bc64d69a5275519b4a5d052006fef737",
+        "dimensions": [
+          1000,
+          860
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "name-components/named-compact-dark.png",
+        "sha256": "c10b90cb2e563f6d366d71c1985d0be37de3f04d972204f8b7ecbcf30b84bee6",
+        "dimensions": [
+          1800,
+          1320
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "name-components/named-compact-light.png",
+        "sha256": "4904cef60403337c3455da523a585a24ecadacc3804040d6a046a82b5820318d",
+        "dimensions": [
+          1800,
+          1320
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "name-components/named-regular-dark.png",
+        "sha256": "dc2db95b5d31c0e520747f66dbfd57b4cec41b7078ee6ec486c1788ec7cb612e",
+        "dimensions": [
+          2240,
+          1600
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "name-components/named-regular-light.png",
+        "sha256": "704bd0ced10feaf78da8bab5b8a7319b3b4f9318419b345921e7b6a82b3ef556",
+        "dimensions": [
+          2240,
+          1600
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "name-components/saving-dark.png",
+        "sha256": "5e4e5e74491446e6e045360829221e78c249c57518527957fe11be1a2d915de4",
+        "dimensions": [
+          1000,
+          860
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "name-components/saving-light.png",
+        "sha256": "4dffb11fe2286a28ab5a71f01dd726423ddc41ad881b1102b404aa2895a90a24",
+        "dimensions": [
+          1000,
+          860
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "name-components/stale-draft-dark.png",
+        "sha256": "070af0d5a78a934c335442e648ff329f1185d330adb420e8a7c11d3586050160",
+        "dimensions": [
+          1000,
+          1080
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "name-components/stale-draft-light.png",
+        "sha256": "4f7cdaea833b0e2508f8562099acb9301952adf15a6ff0613830136cedcb4abe",
+        "dimensions": [
+          1000,
+          1080
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "scope-components/recording-actions-dark.png",
+        "sha256": "388d262b1a5f072acda06b327725af01ff71e358f999c0123aa1ea5e6283663e",
+        "dimensions": [
+          1540,
+          1140
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "scope-components/recording-actions-light.png",
+        "sha256": "e48537e9053bd49c338518f7b4b7815b0bb8d465448b72fcf140ff3278b195e8",
+        "dimensions": [
+          1540,
+          1140
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "scope-components/scoped-ask-dark.png",
+        "sha256": "2cb619c37bc766201b62353cbebd5ea827b77ad3666bee9353140cd917ffc488",
+        "dimensions": [
+          2000,
+          1440
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "scope-components/scoped-ask-light.png",
+        "sha256": "1279bea8b8baca6ab74aeee56caa4aecb9d68d20dbf48adced98dd54000d631b",
+        "dimensions": [
+          2000,
+          1440
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "recording-components/compact-dark.png",
+        "sha256": "52a43d8d303760092d3c6409f10a96cf18cb7f3a91e93d329596b4abc279e261",
+        "dimensions": [
+          1540,
+          1140
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "recording-components/compact-light.png",
+        "sha256": "e527989c187f1663d3da3811511c9f32249a5b3a17cccc2df5b40923cfc97b8d",
+        "dimensions": [
+          1540,
+          1140
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "recording-components/empty-dark.png",
+        "sha256": "bfd7cc2070c02c681c002d2fd63783b472d8e1f58c1b1f018485d7ef2f58975a",
+        "dimensions": [
+          1800,
+          1300
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "recording-components/empty-light.png",
+        "sha256": "a0a71d95fe496aa4d907452acd9cbc15e79a6eb1351d5fe56c8b96d1806ba50d",
+        "dimensions": [
+          1800,
+          1300
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "recording-components/hidden-head-dark.png",
+        "sha256": "a8ed37c550095bc53cffe859ffc2f91b5be858f1632cb6c0373b3bb2705a584b",
+        "dimensions": [
+          1800,
+          1300
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "recording-components/hidden-head-light.png",
+        "sha256": "cf373b487a0676cd1f5d1f26a6b670801bf8e53d4199154158f6423d5be2630c",
+        "dimensions": [
+          1800,
+          1300
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "recording-components/recordings-dark.png",
+        "sha256": "072ad8309e8a4e20ca98e41a4f298e5d63a89022fcf6585b9bcb9ff8a260ad1b",
+        "dimensions": [
+          2200,
+          1440
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "recording-components/recordings-light.png",
+        "sha256": "e147fba420643db15f6ccffaf5716e6f6bff2c95409dc923da548917524e5225",
+        "dimensions": [
+          2200,
+          1440
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "recording-components/setup-failure-dark.png",
+        "sha256": "a95d8e38f5f164b1c5235b605f74e70c26ccf2a9a104cee0b35ebb632f4f8661",
+        "dimensions": [
+          1800,
+          1300
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "recording-components/setup-failure-light.png",
+        "sha256": "dbdbf80aef004d2797846fa2f94691fc3140e497390c3a82be9595a7895a3c48",
+        "dimensions": [
+          1800,
+          1300
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "recording-components/updating-dark.png",
+        "sha256": "002cf170c88ab037367727401058a46f92dc3d156c77e4bf3d0426cff52b8d79",
+        "dimensions": [
+          1800,
+          1300
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "recording-components/updating-light.png",
+        "sha256": "c152fde6343ccc9194dda87d388250c92f72219a4cf209028a477d526fadcba5",
+        "dimensions": [
+          1800,
+          1300
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "calendar-components/changed-dark.png",
+        "sha256": "731c641174db21b963f61f78d8236aa86ace973cddf423453af77b2f36fcddc3",
+        "dimensions": [
+          1040,
+          496
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "calendar-components/changed-light.png",
+        "sha256": "513c7ae44c1aeeeb9cbac950a12d4536dfe0774c7a79701c7d63d4d36137bc01",
+        "dimensions": [
+          1040,
+          496
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "calendar-components/denied-dark.png",
+        "sha256": "c9ffc898d32c42b785a8f088cbb9c9c98c9b5cda49be9af7c9ae767362c223e7",
+        "dimensions": [
+          1040,
+          526
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "calendar-components/denied-light.png",
+        "sha256": "241ded46c17d3795561a750d45813981ed7e1d73f67e1142ac42f0c938d4781a",
+        "dimensions": [
+          1040,
+          526
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "calendar-components/empty-dark.png",
+        "sha256": "89f8d371dddeb241cceb25bc47a965590bec529d70ac5fbd46bef10d774bc43d",
+        "dimensions": [
+          1040,
+          526
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "calendar-components/empty-light.png",
+        "sha256": "73a7c62f240c7a7b002cf74ad81ee1801df94509083cfc72621264e40f200da9",
+        "dimensions": [
+          1040,
+          526
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "calendar-components/populated-dark.png",
+        "sha256": "ef37c8fbe5ddac78afcad6f942f995fed9405a84cf822fc2652a4d812251617c",
+        "dimensions": [
+          1040,
+          1026
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "calendar-components/populated-light.png",
+        "sha256": "c98dff14c9bcb9a02d20d2b32a431991fb75e225bbd1dd9abe72741d95563cfd",
+        "dimensions": [
+          1040,
+          1026
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "calendar-components/saving-dark.png",
+        "sha256": "897e31a622790dba2c6e6e88f70653d05ced54bb1855da742c5ed48c9c82cd46",
+        "dimensions": [
+          1040,
+          438
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "calendar-components/saving-light.png",
+        "sha256": "78921b04c0d54d4a90d30099318b9fb3f5ea9ad333b20071c2f768d2e1c74666",
+        "dimensions": [
+          1040,
+          438
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "calendar-components/unnamed-dark.png",
+        "sha256": "ee65a93e733f39721ac0f99c65730dd78d19569d8cff8c5f3de633366f164697",
+        "dimensions": [
+          1040,
+          1118
+        ],
+        "matchesRetainedOptimized": true
+      },
+      {
+        "path": "calendar-components/unnamed-light.png",
+        "sha256": "622db47d32ced4d90355137a105877e94130e9e2c5eee49e413e5611d3b07e63",
+        "dimensions": [
+          1040,
+          1118
+        ],
+        "matchesRetainedOptimized": true
+      }
+    ],
+    "PNGCount": 42,
+    "byteIdenticalToRetainedOptimizedCount": 42
+  },
+  "normalDevelopmentPackage": {
+    "source": "5eac92b6fa288f1c3925639ab4bffcd12dda2449",
+    "testInputBaseSource": "5eac92b6fa288f1c3925639ab4bffcd12dda2449",
+    "testInputManifestSHA256": "800fbddc3f1602fcf8c4fc8c59e953dce93854e5cf46031994b83025720bd104",
+    "broaderProductionQualificationManifestSHA256": "03e6767c7822d50b7d6162e479443163a41a2a864f3509c407272cac4029ba6b",
+    "scope": "Fresh normal release app packaging with strict ad-hoc signing; not notarized distribution or physical/interactive acceptance. This normal build has a packaging purpose, not a provenance rebuild of earlier tests.",
+    "command": [
+      "bash",
+      "scripts/build-app.sh",
+      "release"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 180.81876337504946,
+    "inputsAndAllPriorActualEnginesUnchanged": true,
+    "buildLogSHA256": "6f8626b52a30ed6ea527c7c035fb80e435a5d703abc39b551088aadda9b80515",
+    "app": "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/normal-recording-continuity-package-v1/OSwind.app",
+    "executables": {
+      "OSwind": {
+        "packagedSHA256": "d752fb0bd3344b60fc4cda4e51e3b2453d7c68a5d85afec47fe90e6564adaddd",
+        "unsignedActualCanonicalBuildProductSHA256": "9031fef28adf48437cdd6b68e9e329d9fbde154cc69869622e90f11a238297c5",
+        "textSection": {
+          "bytes": 18860224,
+          "sha256": "3486c75fc6ede0c42d9c56148c1acbe17a91d046a99900b0e61f40a797a4d9d5"
+        },
+        "packagedBytes": 48453248,
+        "matchesOwnActualCanonicalBuild": true
+      },
+      "oswindctl": {
+        "packagedSHA256": "0e916990324a2f19d79f053d7dbd0becc68e70aa8150d63ef4446dc06ce23f62",
+        "unsignedActualCanonicalBuildProductSHA256": "f6ca49bf0599c33766231b8a21b12129a740489a9b50db4c0a3af2bd92b20a1e",
+        "textSection": {
+          "bytes": 16029176,
+          "sha256": "9694241f7beff3999408f2a601b25c5e0c43619825979125e3d74fd090e421ca"
+        },
+        "packagedBytes": 36242000,
+        "matchesOwnActualCanonicalBuild": true
+      },
+      "oswind-preparation-guardian": {
+        "packagedSHA256": "c158c5f79fc2fb60eefec889a07d0451e89646c3fc54427bf7035fc34b6cdebb",
+        "unsignedActualCanonicalBuildProductSHA256": "f97fd2774e0dd1f7bd0432c6a85d1ec16ca3a894e6a3e9d7002e6cf69ccbe4da",
+        "textSection": {
+          "bytes": 1196,
+          "sha256": "2d8bf06c64bf813e8e9dc736f22e0bc2dccca94af17e99b622b2f3f328844502"
+        },
+        "packagedBytes": 53376,
+        "matchesOwnActualCanonicalBuild": true
+      }
+    },
+    "smoke": {
+      "emptyStats": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.5997941659297794,
+        "stdoutSHA256": "9a3f03131cae0f931c2555df9e1d086b542466f63d520b03c23bf6ae03b8666b",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "authoredNote": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.08031683298759162,
+        "stdoutSHA256": "9f6b301111aff0fbd8d8457245a811dddc024e2349edadf212007890e134d98c",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "literalKeyword": {
+        "exitCode": 0,
+        "elapsedSeconds": 0.02625316707417369,
+        "stdoutSHA256": "22bc6054ac8cf826482d2aa854e9238916510ab7b3e59e72c458d5bd83528b1e",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sourceCount": 1,
+      "exactAuthoredIDMatchesKeywordResult": true
+    },
+    "resources": [
+      {
+        "path": "Contents/Resources/OSwind.icns",
+        "bytes": 447716,
+        "sha256": "98ce5909def3822e43ab45307b1f352cbdffd0e6429d830d1fe438b92cb49a48"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/Apache-2.0.txt",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/FluidAudio/JapaneseG2P-LICENSE.md",
+        "bytes": 16008,
+        "sha256": "cb82031f608b056ffb378073d15fd840e070a1dd3063f8975556f9536d447103"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/FluidAudio/KokoroANE-v3/NOTICE",
+        "bytes": 1267,
+        "sha256": "bd1d8a43ff19e060124063c53f9dcd315e4766a745157d87a51e67d9a0efd8e4"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/FluidAudio/KokoroANE-v3/conversion-LICENSE",
+        "bytes": 11339,
+        "sha256": "f29080b0389b53eb15c81fd882c3c71dcbf92b99c5d94ea51df9d7d877fd9fe4"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/FluidAudio/KokoroANE-v3/mattmireles-LICENSE",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/FluidAudio/KokoroAneSpanishFrenchG2P-LICENSE.md",
+        "bytes": 2932,
+        "sha256": "82b80894661fb61209fc39f91bb50b2ed5d0c8628f9d1460ccc853b8bcf12043"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/FluidAudio/NemoTextProcessing-LICENSE.md",
+        "bytes": 1770,
+        "sha256": "300a31d86c7c5d809f0adc00ef7d35259226acc7e412b9767cd3029a3395c50e"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/FluidAudio/fastcluster-LICENSE.md",
+        "bytes": 1431,
+        "sha256": "67594dbe4a7477719c8160373e7767c2c319ef966a6042f76846a18af02cde0a"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/FluidAudio/vbx-LICENSE.md",
+        "bytes": 10541,
+        "sha256": "08e57fdb5187c816e937916f1e176aadb400ca76f4b3b493d69730ec8f10dd80"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/NOTICES.txt",
+        "bytes": 4912,
+        "sha256": "f537f9df915771143cae1084ffdfe375b7d839022ccd7ac23e14847a7c47b375"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/ONNXRuntime/LICENSE",
+        "bytes": 1073,
+        "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualPreparation/UV-LICENSE-MIT.txt",
+        "bytes": 1077,
+        "sha256": "860e3d7a86b84e6a7012c7a635fc64df475cebc6cce34dfeb73a5982ec58176c"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/PINNED.txt",
+        "bytes": 961,
+        "sha256": "fa811b1bad496d911bf315e69b5efe3ec38e418ba2f54b76a2a5fc4805a4acad"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/Pillow-LICENSE",
+        "bytes": 1453,
+        "sha256": "17f240ae101143707e5e7303a5d800450d9ccc7475b463cedb555cefdb3c6ece"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/eventsource/LICENSE.md",
+        "bytes": 1062,
+        "sha256": "2f9b695627d569a3ce452b2c03fdd34310df78c8ea94edfafd9ce38381e5b502"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/swift-asn1/LICENSE.txt",
+        "bytes": 11359,
+        "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/swift-collections/LICENSE.txt",
+        "bytes": 11751,
+        "sha256": "770af8291f708538d8ff885a0bbc4e045cd700531741c4f99528d435c14d7f55"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/swift-crypto/LICENSE.txt",
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/swift-huggingface/LICENSE",
+        "bytes": 11347,
+        "sha256": "4d6ad72952a8329063a71de28329b493de96cf57459e2ac217110d1a6a5f84ae"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/swift-jinja/LICENSE",
+        "bytes": 11347,
+        "sha256": "648b81e6c6f9975c3b6cf6d630229b6c8d6f1ddaef55f5770f576adda19f3495"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/swift-transformers/LICENSE",
+        "bytes": 11347,
+        "sha256": "648b81e6c6f9975c3b6cf6d630229b6c8d6f1ddaef55f5770f576adda19f3495"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/VisualRuntime/yyjson/LICENSE",
+        "bytes": 1084,
+        "sha256": "45e384d3d52c73cba3a64d6e6c25d47cd738cd8a55c30629e3201046eda62947"
+      },
+      {
+        "path": "Contents/Resources/models/siglip2-source.json",
+        "bytes": 1381,
+        "sha256": "b6e3ef1f37968fe7fbe517f0e2ffcd8acb78bfbde1547be58e23d65fd2cd3b6a"
+      },
+      {
+        "path": "Contents/Resources/scripts/convert-visual-model.py",
+        "bytes": 14825,
+        "sha256": "eb4ca0de71df7bf84789c1dd664171681fff36118258dc4f2e120dc69d90f250"
+      },
+      {
+        "path": "Contents/Resources/scripts/convert-visual-model.py.lock",
+        "bytes": 82078,
+        "sha256": "4b0eceedb78b2cb7a9c152be0ee400c59583d326f51d18d485c0072f415489d0"
+      },
+      {
+        "path": "Contents/Resources/swift-crypto_Crypto.bundle/PrivacyInfo.xcprivacy",
+        "bytes": 398,
+        "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0"
+      },
+      {
+        "path": "Contents/Resources/swift-transformers_Hub.bundle/gpt2_tokenizer_config.json",
+        "bytes": 234,
+        "sha256": "551e26ec611d8d0c8edc3ef72e518a38418cb71f40de1347dd486a595e1557d7"
+      },
+      {
+        "path": "Contents/Resources/swift-transformers_Hub.bundle/t5_tokenizer_config.json",
+        "bytes": 20746,
+        "sha256": "e0aff0b1de9071e30d9a60a199303b6abe916a64a19932bd1c46992279b41a1f"
+      }
+    ],
+    "developmentArchive": {
+      "path": "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/normal-recording-continuity-package-v1/OSwind-recording-continuity-development.zip",
+      "bytes": 25577701,
+      "sha256": "c5be8c08c3391cebb54868f2a89296e7dcf88d5292bcf8d62860693f21fdfcf5",
+      "roundTripAllFileHashesAndStrictSignature": true
+    },
+    "durableDelivery": {
+      "directory": "/Users/vibhusapra/Documents/OSwind-builds/2026-12-01-recording-continuity-5eac92b",
+      "archive": "/Users/vibhusapra/Documents/OSwind-builds/2026-12-01-recording-continuity-5eac92b/OSwind-recording-continuity-development.zip",
+      "sha256": "c5be8c08c3391cebb54868f2a89296e7dcf88d5292bcf8d62860693f21fdfcf5"
+    }
+  },
+  "precedingPublishedCI": {
+    "head": "c19fde8c9a53e682203aed1a47717cace302903e",
+    "run": 41876222055,
+    "jobsSnapshot": {
+      "run": 41876222055,
+      "head": "c19fde8c9a53e682203aed1a47717cace302903e",
+      "allThreeLatestJobsSuccessful": true,
+      "jobs": [
+        {
+          "id": 126765133089,
+          "name": "native",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify compiled native model catalogs",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify pinned tokenizer source and license",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify pinned native PII runtime headers and license",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify pinned native PII preparation catalog",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prepare authored native-index diagnostics",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and test",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Independently inspect retained native media migration crashes",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain native media migration diagnostics",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify owned named clipboard adapters without general clipboard access",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain authored native-index diagnostics",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify tokenizer patch against resolved upstream",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify owned encrypted APFS images and app sessions",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify owner-addition app lifecycle with owned APFS and Keychain",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain owned owner-addition component renders",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain owned owner-addition vault diagnostics",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify peer membership update with owned APFS and Keychain",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain owned peer membership component renders",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify recorded meeting workspace and retained-page vault detach",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain owned recorded meeting components",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain owned native vault diagnostics",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify pinned native-model installer without network",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify evaluation asset integrity contracts offline",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify authored PII scorer and frozen input contracts offline",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify visual model tools without downloads",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify bounded Python SDK protocols without network",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Package app",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "CLI smoke test",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify capture parser preserves exact target and bounded duration",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify capture argument admission without history or native capture",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain capture argument admission receipt",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify packaged media reservations and backup erasure fencing",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain packaged media cleanup process receipt",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify inactive owned SQLite fixture boundaries",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify owned vault diagnostic admission without native tools",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify authored phrase Boolean speaker and metadata query contracts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain authored query contract receipt",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify owned canonical capture schema and process boundaries",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain canonical capture process receipt",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify history-free PII CLI refusals without model downloads",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify history-free PII setup CLI without downloads",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify original-source pattern privacy across imports exports and media",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify configured imports reject changed saved policies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify bounded import files and pending collector wipe ordering",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify experimental import PII refuses missing assets and invalid settings offline",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify PII check records cannot be forged by JSON without model assets",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify text-only mode boundaries and quiet portability without desktop capture",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify sampled text scopes and quiet portability without native capture",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise encrypted-library CLI and interruptions",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain owned pattern and terminal process receipts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise explicit external MCP client processes",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise API and MCP processes",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise explicit text collectors and Python SDK on encrypted APFS",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise offline Limitless API text migration on encrypted APFS",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise source-linked entity scopes, corrections and quiet backup",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify stable project corrections and quiet portability",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify project metadata preserves completed extraction",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise indexed API and MCP processes",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise durable conversation processes",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise long-source evidence and follow-ups",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise local chat provider and incomplete-response boundaries",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise required phrases and Boolean content across CLI, HTTP and MCP",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise preview-guarded erasure and concurrent writer admission",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise original-field erasure in actual schema-26 fixture copies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise single-delete and retention media safety",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise full-library wipe admission and durable retry",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise source-linked recap chains and portability",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise query scopes, literal mode and saved time bounds",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify normalized domain import filtering across CLI HTTP and MCP",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify complete calendar counts across CLI HTTP and MCP",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify indexed tags and quiet portability",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify capture area compatibility and quiet portability",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise complete backup, restore and interruption recovery",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise audio normalization, timestamp persistence and privacy",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify persistent component-soak harness contracts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify synthetic visual replay across processes",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise portable Markdown and media export",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise scheduled routines and quiet backup restore",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify long-transcript preview contracts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise recording-local speaker search across processes",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Evaluate authored retrieval fixture",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify vector scan self-match",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify indexed identity and non-self recall",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify maintained archive statistics",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify long-source semantic passage processes",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Render sample workspace",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Package portable archive",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 126765136290,
+          "name": "Recording names, calendar review and native lifecycle",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify recording names, calendar review, archive aliases and native shutdown",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain owned recording-name components, lookup observations and authored original recovery corpora",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 126765137582,
+          "name": "benchmark-harnesses",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v7",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify generated ASR assets without corpus downloads",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify local model setup presets and loopback routing offline",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify independent entity scorer and admission without corpus downloads",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify telemetry admission and owned-child boundaries without hardware",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify soak cleanup survives unavailable diagnostics without native capture",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify paired keyword benchmark result and archive admission offline",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify retained offline CLI keyword evidence rejects forged results",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify authored identity-scale review admission and typed frames offline",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify competitor comparison identities and stored-source admission without vendor downloads",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify independent scorers and process boundaries on generated fixtures",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v7",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify independent archived transcription payloads without vendor downloads",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v7",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v7",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    "nativePrimarySuite": {
+      "format": "First primary whole-suite boundary only",
+      "job": 126765133089,
+      "run": 41876222055,
+      "head": "c19fde8c9a53e682203aed1a47717cace302903e",
+      "logStartLine": 62812,
+      "logEndLine": 70156,
+      "defined": 3113,
+      "counts": {
+        "passed": 2915,
+        "skipped": 198
+      },
+      "terminalSuiteLine": "2026-11-04T18:54:28.1739670Z Test Suite 'All tests' passed at 2026-11-04 18:54:27.804.",
+      "scope": "Later overlapping stages are not added. Published c19 revision; current uncommitted continuity work is not qualified by this log."
+    },
+    "scope": "Historical published predecessor only. New publication-head CI is separate."
+  },
+  "oldManualSoak": {
+    "format": "Observed predecessor manual-capture process resources v1",
+    "runtime": "87dd predecessor, not current9e",
+    "resourceRows": 42137,
+    "psNonzeroRows": 0,
+    "roles": {
+      "generatedTarget": {
+        "samples": 42137,
+        "observedWallSeconds": 86408.31961989403,
+        "cpuTimeDeltaSeconds": 51.96,
+        "meanOneCoreCPUPercent": 0.060133098558760895,
+        "rssMiB": {
+          "first": 81.09375,
+          "last": 85.125,
+          "median": 83.8125,
+          "nearestRankP95": 95.90625,
+          "peak": 99.15625
+        },
+        "psRecentCPUPercent": {
+          "median": 0.0,
+          "peak": 6.6
+        }
+      },
+      "xctestCaptureWorker": {
+        "samples": 42137,
+        "observedWallSeconds": 86408.31961989403,
+        "cpuTimeDeltaSeconds": 435.93,
+        "meanOneCoreCPUPercent": 0.5045000318460476,
+        "rssMiB": {
+          "first": 32.421875,
+          "last": 248.9375,
+          "median": 262.0625,
+          "nearestRankP95": 279.8125,
+          "peak": 287.40625
+        },
+        "psRecentCPUPercent": {
+          "median": 0.0,
+          "peak": 43.2
+        }
+      }
+    },
+    "inputSHA256": "bd10480ce1d05e0097754549c04939b3d29cca3f0759e3193d03b9af1339daa2",
+    "inputBytes": 17861375,
+    "scope": "Read-only aggregate of actual retained ps pid/rss/time/%cpu samples. CPU is process cumulative-time delta divided by observed wall span, normalized to one CPU core; observer overhead, system services, GPU work, full native app process, watts and battery are excluded. Manual requested generated target, often locked; failed coverage result remains failed. No current-runtime or competitor energy claim.",
+    "verifiedProductionRuntimeCommit": "87ddff021500d0849245d9894ccb95473c13a81e",
+    "verifiedHost": {
+      "macOS": "26.6.2",
+      "chip": "Apple M5 Max"
+    }
+  },
+  "signingInventoryPublicCountsOnly": {
+    "observedUTC": "2026-12-01T10:55:31.231953+00:00",
+    "securityCommandExit": 0,
+    "appleDevelopmentIdentities": 1,
+    "developerIDApplicationIdentities": 0,
+    "privateIdentityMetadataPrintedOrWritten": false,
+    "scope": "Read-only count inventory; no key use, signing, enrollment or upload."
+  },
+  "rawEvidence": {
+    "createdUTC": "2026-12-01T11:14:11.209962+00:00",
+    "archive": "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/recording-session-transport-v1/publication-v1/recording-session-transport-raw-v1.zip",
+    "bytes": 59402171,
+    "sha256": "8cea13e1df9d0406d02d932e6173a675ae4dc31a59f6e420ae05a941422ecf1a",
+    "entries": 8018,
+    "credentialExactValueHits": 0,
+    "sensitiveEnvironmentValuesChecked": 1,
+    "privateSigningMetadataExcluded": true,
+    "sourceSnapshotsAndActualExecutablesIncluded": false,
+    "scope": "Scoped public evidence with original failed outcomes and exact per-file/engine/source manifests. Original actual engines/source snapshots and broad retained corpora remain local; no qualification replay.",
+    "publicArchivePath": "benchmarks/recording-session-transport-raw-v1.zip"
+  },
+  "remaining": [
+    "F042 remains partial: in-place repair of sessions already split by older broken writers is not implemented/qualified. New split prevention is not legacy repair.",
+    "Normal signed-app Calendar, keyboard/VoiceOver, microphone/system-controller and known-source ASR/device acceptance remain open.",
+    "Current actual automatic 24h capture, controlled energy and whole-app CPU/RSS/GPU/battery measurements remain open. Old manual soak completedWithGaps and does not satisfy these gates.",
+    "Private browser detection remains a title heuristic pending source-owned proof, safe unknown behavior and localized/live window tests.",
+    "Actual two-Mac/provider/membership lifecycle, notarized distribution, current held-out end-to-end competitor benchmarks, complete83-row parity and top-three ranking remain unproven."
+  ],
+  "notClaims": [
+    "No unchanged successful test rebuilt/replayed just to attach commit metadata.",
+    "Partial interrupted TSan229 observations are not a completed qualification. That attempt saved no final engine manifest; its exact binary identity is not claimed recovered.",
+    "Only opt-in owned service/session roots are retained; ordinary full-suite transient fixtures still use normal teardown.",
+    "Actual executable files and complete source snapshots stay local; publicraw includes their manifests and all explicitly listed focused authored corpora.",
+    "Private signing identity metadata, private diagnostic environment output and old capture images are excluded from publicraw."
+  ],
+  "reportQAEvidence": "benchmarks/recording-session-transport-report-qa-v1.json"
+}

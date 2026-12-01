@@ -97,6 +97,8 @@ struct SyncIdentityCatalog {
     private static let protectedSchemas=schemas.merging([
         "sync_identities_local":"CREATE INDEX sync_identities_local ON personal_sync_identities(table_name,local_key,object_digest)"
     ],uniquingKeysWith:{_,value in value})
+    /// Names only: absence can avoid a lookup, presence still requires full admission.
+    static var protectedSchemaNames:[String] {protectedSchemas.keys.sorted()}
     /// Ordinary opening upgrades an already-installed catalog without enabling
     /// capture or creating sync identities in a library that never opted in.
     static func migrateLookupIndexIfPresent(_ db:RoutineDatabase)throws {
@@ -110,11 +112,31 @@ struct SyncIdentityCatalog {
         else {try db.execute(sql)}
         _=try Self(database:db,scope:SyncChangeCapture.scope(db)).state()
     }
-    private func state()throws->(Int64,Bool) {
-        for (name,sql) in Self.protectedSchemas {
-            let s=try database.statement("SELECT sql FROM sqlite_master WHERE name=?");database.bind(s,1,name);defer {sqlite3_finalize(s)}
-            guard sqlite3_step(s)==SQLITE_ROW,database.text(s,0)==sql else {throw OSwindError.database("Sync identity schema differs")}
+    /// Fresh complete protection check, including absence/partial-state handling.
+    /// One query replaces repeated sqlite_master probes; it never installs or
+    /// persists an admission result for later calls.
+    private static func protectedSchemaExists(_ db:RoutineDatabase,allowAbsent:Bool=false)throws->Bool {
+        let names=protectedSchemas.keys.sorted(),row=try db.statement("SELECT name,sql FROM sqlite_master WHERE name IN ("+names.map {_ in "?"}.joined(separator:",")+")")
+        defer {sqlite3_finalize(row)}
+        for (index,name) in names.enumerated() {db.bind(row,Int32(index+1),name)}
+        var seen=Set<String>(),code=sqlite3_step(row)
+        while code==SQLITE_ROW {
+            let name=db.text(row,0)
+            guard let expected=protectedSchemas[name],seen.insert(name).inserted,db.text(row,1)==expected else {throw OSwindError.database("Sync identity schema differs")}
+            code=sqlite3_step(row)
         }
+        guard code==SQLITE_DONE else {throw db.error()}
+        if seen.isEmpty,allowAbsent {return false}
+        guard seen.count==protectedSchemas.count else {throw OSwindError.database("Sync identity schema differs")}
+        return true
+    }
+    private func state()throws->(Int64,Bool) {
+        _=try Self.protectedSchemaExists(database)
+        return try stateAfterSchemaValidation()
+    }
+    /// Only called immediately after a fresh complete schema check. Scope and
+    /// state values are still read and checked every time; no schema cache.
+    private func stateAfterSchemaValidation()throws->(Int64,Bool) {
         guard try SyncChangeCapture.scope(database)==scope else {throw OSwindError.invalid("Sync identity capture scope changed")}
         let s=try database.statement("SELECT origin,generation,through_seq,processing FROM personal_sync_identity_state WHERE singleton=1");defer {sqlite3_finalize(s)}
         guard sqlite3_step(s)==SQLITE_ROW,database.text(s,0)==scope.origin,database.text(s,1)==scope.generation,sqlite3_column_type(s,2)==SQLITE_INTEGER,sqlite3_column_int64(s,2)>=0,sqlite3_column_type(s,3)==SQLITE_INTEGER,(0...1).contains(sqlite3_column_int(s,3)) else {throw OSwindError.database("Sync identity state differs")}
@@ -160,6 +182,39 @@ struct SyncIdentityCatalog {
         var primary:[SyncRowCell]?
         if let frame {primary=try SyncRowSnapshot.decode(frame).cells;guard try Self.keyFrame(table,primary!)==frame,Data(SHA256.hash(data:frame))==key else {throw OSwindError.database("Sync local primary key differs")}}
         return SyncLocalObject(identity:identity,primary:primary,deleted:deleted)
+    }
+    /// Read existing source identities in one bounded probe. This neither
+    /// installs a catalog nor activates capture, and validates complete native
+    /// key frames rather than trusting a derived display-cache association.
+    static func existingSourceIdentities(_ db:RoutineDatabase,ids:[String])throws->[Data:SyncObjectIdentity] {
+        guard ids.count<=512 else {throw OSwindError.invalid("Read at most 512 source identities")}
+        if ids.isEmpty {return [:]}
+        guard try Self.protectedSchemaExists(db,allowAbsent:true) else {return [:]}
+        let catalog=Self(database:db,scope:try SyncChangeCapture.scope(db));_=try catalog.stateAfterSchemaValidation()
+        var wanted=[Data:(id:Data,frame:Data)]()
+        for id in ids {
+            let bytes=Data(id.utf8),frame=try keyFrame(.source,[.text(bytes)]),key=Data(SHA256.hash(data:frame))
+            if let before=wanted[key],before.id != bytes {throw OSwindError.database("Recording source key collision")}
+            wanted[key]=(bytes,frame)
+        }
+        let keys=Array(wanted.keys),row=try db.statement("SELECT c.local_key,c.object_digest,i.table_name,i.origin,i.lifetime,i.local_key,i.key_frame,i.deleted FROM personal_sync_identity_current c LEFT JOIN personal_sync_identities i ON i.object_digest=c.object_digest WHERE c.table_name='memories' AND c.local_key IN ("+keys.map {_ in "?"}.joined(separator:",")+")");defer {sqlite3_finalize(row)}
+        for (index,key) in keys.enumerated() {catalog.bind(row,Int32(index+1),key)}
+        var values=[Data:SyncObjectIdentity](),code=sqlite3_step(row)
+        while code==SQLITE_ROW {
+            try Task.checkCancellation()
+            guard let key=try catalog.data(row,0,maximum:32),let expected=wanted[key],SyncCanonicalTable(rawValue:db.text(row,2)) == .source else {throw OSwindError.database("Recording source catalog row differs")}
+            let identity=try SyncObjectIdentity(table:.source,origin:db.text(row,3),lifetime:db.text(row,4))
+            guard try identity.key.digest==db.text(row,1),try catalog.data(row,5,maximum:32)==key,sqlite3_column_type(row,7)==SQLITE_INTEGER,(0...1).contains(sqlite3_column_int(row,7)) else {throw OSwindError.database("Recording source identity differs")}
+            let frame=try catalog.data(row,6,maximum:SyncProtocolLimits.operationBytes+512)
+            if sqlite3_column_int(row,7)==1 {
+                guard frame==nil else {throw OSwindError.database("Deleted recording source retains its native frame")}
+            }else {
+                guard frame==expected.frame else {throw OSwindError.database("Recording source native frame differs")}
+                values[expected.id]=identity
+            }
+            code=sqlite3_step(row)
+        }
+        guard code==SQLITE_DONE else {throw db.error()};return values
     }
     func object(_ identity:SyncObjectIdentity)throws->SyncLocalObject? {_=try state();let value=try readObject(identity.key.digest);guard value==nil || value!.identity==identity else {throw OSwindError.database("Sync object identity differs")};return value}
     func object(for key:SyncObjectKey)throws->SyncLocalObject? {

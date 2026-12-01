@@ -1,5 +1,8 @@
 # Benchmark protocol and results
 
+[Recording session transport](recording-session-transport-v1.json), runtime `5eac92b`: whole optimized 2,946 passed / 192 skipped / 0 failed. Sanitizer selection: broad 962 passed / 23 skipped / 10 fixture-setup failures; corrected ten unchanged methods passed on the same engine without rebuild, zero race reports. Original failed setup/launch and interrupted attempts are retained; corrected methods use the same actual engine without rebuild. Fresh ad-hoc package passes CLI/code/signature/ZIP checks. This is software qualification, not a competitor-performance or full-v0 result. [Scope and open gates](../docs/RECORDING-DETAILS-WIP.md).
+
+
 [Two-Mac public/app lifecycle](sync-public-lifecycle-v1.json), source `8b1cdc2`:1,517 bound inputs;2,484 full Debug passes/136 skips;932 expanded TSan and optimized passes/73 skips each;280 owned login-Keychain/APFS/render passes without skips. All20 new methods pass each selection; four all-kind graphs retain243 guards, exact wire/original/checkpoint/noecho state and frozen32/33/34 pins;32 owned light/dark layouts pass OCR. The first fullrun retains one obsolete fixture failure, corrected with no runtime source change. Later reconnect/pause/embedding work and actual signedGUI/twoMac/provider/power/distribution/ranking remain separate. [Contract](../docs/SYNC-PUBLIC-LIFECYCLE-WIP.md).
 
 [Internal native35 erase and worker joins](sync-erase-authority-v1.json), source `8d5bc1d`:2,464 full Debug passes/136 skips;895 expanded sanitizer/optimized passes each/73 skips;237 owned native passes. Earlier qualified inputs and successful reviewers/publications remain frozen. [Scope](../docs/SYNC-ERASE-AUTHORITY-WIP.md).

@@ -241,8 +241,40 @@ private final class RestoreRows {
             let row=try db.statement("INSERT INTO historical_evidence_pins VALUES(?,?)");defer {sqlite3_finalize(row)};db.bind(row,1,id);db.bind(row,2,original);try db.done(row);code=sqlite3_step(bindings)
         };guard code==SQLITE_DONE else {throw source.db.error("Cannot restore historical pins")}
     }
+    func restoreRecordingSessionContinuity()throws {
+        let db=RoutineDatabase(handle:source.db.handle!)
+        try RecordingSessionContinuity.checkAccounting(db)
+        let hasPublic=try RecordingSessionContinuity.available(db)
+        let session=RecordingRelationshipIndexes.sessionID("m")
+        // One canonical scan, bounded batches and no trust in archive indexes.
+        // Keeping the read cursor avoids repeatedly sorting an audio archive.
+        let rows=try db.statement("SELECT m.id,\(session) FROM memories m NOT INDEXED WHERE m.kind='audio' AND length(CAST(\(session) AS BLOB)) BETWEEN 1 AND 32768");defer {sqlite3_finalize(rows)}
+        var publicCount:Int64=0,code=sqlite3_step(rows)
+        while true {
+            try Task.checkCancellation()
+            var batch=[(id:String,session:String)]()
+            while code==SQLITE_ROW && batch.count<256 {batch.append((db.text(rows,0),db.text(rows,1)));code=sqlite3_step(rows)}
+            guard code==SQLITE_ROW || code==SQLITE_DONE else {throw db.error()}
+            if batch.isEmpty {break}
+            let saved=try RecordingSessionContinuity.tokens(batch,db:db)
+            publicCount+=Int64(saved.count)
+            let legacy=try SyncVersionStore.existingPublicSessionBindings(batch.filter {saved[Data($0.id.utf8)]==nil},db:db)
+            for source in batch {
+                try Task.checkCancellation()
+                if let token=saved[Data(source.id.utf8)] ?? legacy[Data(source.id.utf8)] {
+                    let memory=try cachedMemory(source.id)
+                    guard memory.kind == .audio,memory.audioSessionID.map({Data($0.utf8)})==Data(source.session.utf8) else {throw BackupFileError.invalid("Restored public recording session differs from native source")}
+                    try destination.withRoutineDatabase {try RecordingSessionContinuity.retain($0,memory:memory,token:token)}
+                }
+            }
+            if code==SQLITE_DONE {break}
+        }
+        if hasPublic {guard try publicCount==db.eraseCount("SELECT COUNT(*) FROM recording_session_continuity") else {throw BackupFileError.invalid("Backup recording session continuity references missing or changed audio")}}
+        try destination.withRoutineDatabase {try RecordingSessionContinuity.checkAccounting($0)}
+    }
     func restore(into handle: OpaquePointer, progress: (LibraryBackupProgress) throws -> Void) throws {
         _ = try memories { try progress(LibraryBackupProgress(phase:"Restoring sources",completedItems:$0,unit:"records")) }
+        try restoreRecordingSessionContinuity()
         try restoreHistoricalData(into:handle)
         try destination.rebuildRecapLinks()
         try restoreVisualIndexes(into:handle)

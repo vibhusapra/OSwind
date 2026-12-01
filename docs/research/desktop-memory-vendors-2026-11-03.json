@@ -1,16 +1,16 @@
 {
-  "format": "OSwind targeted 20-offering primary-source refresh",
-  "checkedDate": "2026-11-03",
-  "scope": "Each row received at least one current primary homepage, pricing, support or README read. These are publisher-stated plans/features, not runtime/security/checkout measurements. Major live pricing modes and unresolved contradictions are labeled. Previous reports and benchmark files remain unchanged.",
+  "format": "OSwind24-offering comparison with explicit per-row and per-field source dates",
+  "checkedDate": "2026-12-01",
+  "scope": "Original20 rows retain November3 source dates, with explicit December1 field refreshes for Screenpipe/Rewind/Limitless. Four December1 additions: Anarlog, Cluely, ActivityWatch and Dayflow. Plans/features are publisher-stated; no new installed-app, encryption, checkout, energy or ranking validation. December 1 follow-up refreshes reviewed fields for Pieces, Littlebird, Granola and ScreenMemory; older unreviewed fields keep their original dates.",
   "vendors": [
     {
       "name": "Screenpipe",
       "lane": "Multimodal",
-      "plans": "Free: limited recent history. Basic: $250/year (page rounds to $21/month). Business: $500/seat/year (about $42/month). Enterprise: custom. Max/Ultra capacity prices not verified.",
+      "plans": "Free recent-history plan. Annual list/renewal: Basic $250/year; Business $500/seat/year. A December 1 snapshot displayed a time-limited first-year $200/$400 promotion; no checkout or continuing promotion verified. Enterprise custom; Max/Ultra price not established.",
       "features": "Screen, microphone/system audio, OCR and Accessibility text; timeline, search, AI questions, MCP, scheduled workflows, meeting reminders, saved model presets and narrated SOP exports.",
       "models": "Local/Ollama and supported cloud providers or own API credentials. Capture, cloud transcription, model requests, sync and connected apps have separate data paths. Local and enclave privacy-filter options.",
-      "difference": "Broad capture-to-automation reference. Personal cross-device sync is Business; shared teammate context and managed controls require Enterprise. Current source uses a commercial license, including restrictions on competing products.",
-      "caveat": "Publisher estimates for storage and RAM conflict across pages. Enclave processing sends selected text off-device. No current desktop binary, power or checkout validation.",
+      "difference": "Broad capture/agent-workflow reference. Business adds personal-device sync, frontier models/400 monthly AI credits and seat management; shared teammate context, automatic workflow discovery and cloud API require Enterprise.",
+      "caveat": "December 1 pricing refresh only; other feature/model/license fields retain November 3 source dates. Promotion is an observed temporary display. No current binary, power, accuracy or checkout test.",
       "tags": [
         "pixels",
         "audio",
@@ -26,7 +26,13 @@
         "https://docs.screenpipe.com/local-or-cloud-ai",
         "https://screenpipe.com/changelog",
         "https://github.com/screenpipe/screenpipe/blob/main/LICENSE.md"
-      ]
+      ],
+      "checkedDate": "2026-11-03",
+      "fieldCheckedDates": {
+        "plans": "2026-12-01",
+        "difference": "2026-12-01",
+        "caveat": "2026-12-01"
+      }
     },
     {
       "name": "Original Rewind / Limitless",
@@ -35,39 +41,55 @@
       "features": "Original desktop visual/audio memory is a historical design reference. Rewind screen and audio capture was disabled on December 19, 2025; Limitless desktop/web can no longer record.",
       "models": "The continuing offering is for existing Pendant customers. Export and account-deletion paths are documented.",
       "difference": "A migration and preservation target for OSwind, rather than an available new desktop-memory subscription.",
-      "caveat": "Some regions lost service in December 2025. Do not confuse this product with the separate rewind.app site.",
+      "caveat": "Official primary indexed notice reconfirmed December 1; direct homepage fetch timed out. Some regions lost access in December 2025. No inference about service beyond the stated 2026 support period. Distinct from rewind.app.",
       "tags": [
         "sunset",
         "audio"
       ],
       "sources": [
         "https://www.limitless.ai/"
-      ]
+      ],
+      "checkedDate": "2026-11-03",
+      "fieldCheckedDates": {
+        "plans": "2026-12-01",
+        "features": "2026-12-01",
+        "models": "2026-12-01",
+        "difference": "2026-12-01",
+        "caveat": "2026-12-01"
+      }
     },
     {
       "name": "Rewind Desktop / rewind.app",
       "lane": "Pixels",
-      "plans": "Current homepage does not publish a price. Older article pricing is not treated as a current quote.",
-      "features": "Continuous screen recording, local text search, visual result selection and timeline scrubbing. Optional personal Amazon S3 archive.",
-      "models": "Publisher says video and recovery backups are encrypted locally before upload; older video downloads on demand while text remains searchable locally.",
-      "difference": "Emphasizes visual recall with storage ownership and optional archival offload.",
-      "caveat": "No account, encrypted-archive recovery, current paid tier or runtime test. Distinct from original Rewind/Limitless.",
+      "plans": "Current homepage does not publish a price; no paid-tier or checkout quote verified.",
+      "features": "Continuous screen history, local text search, visual results, timeline scrubbing and a Command-Shift-R shortcut. Optional personal Amazon S3 archive.",
+      "models": "Publisher says video and recovery backups are encrypted locally before upload; older video downloads on demand while text remains searchable locally. Homepage does not establish a local LLM or BYOK feature.",
+      "difference": "Visual recall with local storage and optional archival offload. Separate offering from original Rewind/Limitless.",
+      "caveat": "December 1 homepage review only. No account, encrypted recovery, capture, model, power or paid-tier runtime validation.",
       "tags": [
         "pixels",
         "archive"
       ],
       "sources": [
         "https://rewind.app/"
-      ]
+      ],
+      "checkedDate": "2026-11-03",
+      "fieldCheckedDates": {
+        "plans": "2026-12-01",
+        "features": "2026-12-01",
+        "models": "2026-12-01",
+        "difference": "2026-12-01",
+        "caveat": "2026-12-01"
+      }
     },
     {
       "name": "Pieces",
       "lane": "Text",
-      "plans": "Pro: $18.99/user/month. Enterprise: $22.99/user/month or $69.99/user/quarter as displayed. Seven-day trial requires a card; no free plan. Annual selection not verified.",
-      "features": "On-device long-term work memory; app/site capture; chronological recall scoped by time, topic, person or tool; recaps, meeting prep, morning briefs and unlimited MCP.",
-      "models": "Per-question hosted-model selection and local models are advertised. Enterprise adds approved providers, own API keys and organization capture/feature policy.",
-      "difference": "Memory distributed into existing assistants through MCP, with a large ready-made summary catalog.",
-      "caveat": "On-device memory does not establish that model inference is always local. Current claims and monthly pricing were reviewed, without a runtime or checkout audit.",
+      "plans": "Pro $18.99/user/month, monthly billing. Enterprise $22.99/user/month, with a separately stated $69.99/user/quarter option. Seven-day card-required trial; 14-day refund policy. Yearly Pro advertises 25% off; annual checkout total not verified.",
+      "features": "On-device work memory across apps/websites, time/topic/person/tool recall, summaries, briefs and recaps, and unlimited MCP access. Enterprise adds organization capture/feature controls and approved providers/BYOK.",
+      "models": "Pricing page lists Claude, Gemini, ChatGPT and local model choices. On-device history storage does not establish that cloud-model requests stay local; own API keys are explicitly listed under Enterprise.",
+      "difference": "Work-memory layer carried into many AI tools through MCP, with paid Pro and separate organizational policy controls.",
+      "caveat": "December 1 pricing-page review. Annual total and runtime/provider data paths were not independently verified; no perpetual free tier is advertised.",
       "tags": [
         "local",
         "byok",
@@ -76,16 +98,24 @@
       ],
       "sources": [
         "https://pieces.app/pricing"
-      ]
+      ],
+      "checkedDate": "2026-11-03",
+      "fieldCheckedDates": {
+        "plans": "2026-12-01",
+        "features": "2026-12-01",
+        "models": "2026-12-01",
+        "difference": "2026-12-01",
+        "caveat": "2026-12-01"
+      }
     },
     {
       "name": "Littlebird",
       "lane": "Text",
-      "plans": "Basic: free. Plus: $204/year. Power: $510/year. Pro selected 5× tier: $100/month; other tier not priced here. Team: from $17/seat/month annual. Enterprise: custom.",
-      "features": "Basic has 25 total meeting notes, five routines and two Max messages/day. Plus has unlimited meeting notes, 100 routines, MCP and monthly credits. Power doubles Plus credits; Pro adds Ultra mode.",
+      "plans": "Basic free. Plus $17/month equivalent, $204/year up front; Power $42.50 equivalent, $510/year. Pro displays $100/month in the visible scale. Team starts $17/seat/month annually; Enterprise custom. Plus trial 14 days requires a card. Student $15/month, first two months free. Other billing/scaling modes not verified.",
+      "features": "Basic: 25 total meeting notes in 30+ languages, 5 routines, daily credits, 2 Max messages/day and Gmail/Calendar. Plus: unlimited notes, 100 routines, MCP, web/PDF artifacts and Max via credits. Power doubles credits/adds premium images; Pro adds Ultra. Teams share projects/templates and usage controls; Enterprise adds SSO.",
       "models": "Foreground-app context, chosen bot-free meetings and optional connected apps. Memory is stored in AWS US East; relevant context is sent to AI providers.",
-      "difference": "Strong routines, meeting preparation, contextual assistance and connected-work tooling. Enterprise adds SSO.",
-      "caveat": "Cloud memory is explicit; this is not a local-only architecture. Credits and model modes are not comparable to fixed token or request allowances.",
+      "difference": "Ambient-work/meeting assistance with routines, integrations and credit-based advanced modes; meeting and routine entitlements vary materially by tier.",
+      "caveat": "December 1 pricing review. Monthly Plus/Power and other Pro scales were not revalidated. Earlier privacy/model facts retain their own source dates; no client or checkout measurement.",
       "tags": [
         "audio",
         "mcp",
@@ -94,7 +124,14 @@
       "sources": [
         "https://littlebird.ai/pricing",
         "https://littlebird.ai/privacy"
-      ]
+      ],
+      "checkedDate": "2026-11-03",
+      "fieldCheckedDates": {
+        "plans": "2026-12-01",
+        "features": "2026-12-01",
+        "difference": "2026-12-01",
+        "caveat": "2026-12-01"
+      }
     },
     {
       "name": "Microsoft Recall",
@@ -110,22 +147,31 @@
       ],
       "sources": [
         "https://support.microsoft.com/en-us/windows/ai/ai-features/retrace-your-steps-with-recall"
-      ]
+      ],
+      "checkedDate": "2026-11-03"
     },
     {
       "name": "ScreenMemory",
       "lane": "Pixels",
-      "plans": "Free card lists both 24-hour and unlimited history, a contradiction. Standard: $29, one year of updates, three devices, optional $5/year renewal. Lifetime: $39 once.",
-      "features": "Screenshot history, scrubbable timeline, app filtering, on-device OCR search, calendar heatmaps, app blacklist and paid multi-monitor capture.",
-      "models": "Local storage and OCR. Periodic network license verification is described.",
-      "difference": "Simple visual history and low one-time pricing. Three licensed devices do not imply synchronized history.",
-      "caveat": "Publisher says encryption at rest is planned. Its 280 MB/day example assumes eight hours and 60-second captures; it is not a matched OSwind measurement.",
+      "plans": "Free advertises 24 hours of single-monitor OCR history. Standard $29 includes unlimited history, multiple monitors, 3 devices and one year of updates, with optional $5/year renewals. Lifetime $39 one-time includes lifetime updates. No purchase or license validation.",
+      "features": "Screen history, scrubbable high-resolution timeline, application filters, on-device OCR search, calendar heatmap and app blacklist. Universal macOS 13+ binary for Intel/Apple Silicon.",
+      "models": "Publisher describes local OCR and storage, with periodic online license checks. It says files remain readable to someone with filesystem access and encryption is planned. Local LLM/BYOK availability is not established.",
+      "difference": "Low-cost visual recall and offline history ownership, rather than a demonstrated broad conversational/meeting automation platform.",
+      "caveat": "Vendor estimate 280 MB/day assumes 8 hours and 60-second captures; this is not measured or comparable to OSwind at different cadence/resolution. December 1 page review only.",
       "tags": [
         "pixels"
       ],
       "sources": [
         "https://screenmemory.app/"
-      ]
+      ],
+      "checkedDate": "2026-11-03",
+      "fieldCheckedDates": {
+        "plans": "2026-12-01",
+        "features": "2026-12-01",
+        "models": "2026-12-01",
+        "difference": "2026-12-01",
+        "caveat": "2026-12-01"
+      }
     },
     {
       "name": "TimeScroll",
@@ -144,7 +190,8 @@
       ],
       "sources": [
         "https://timescroll.muzhen.org/"
-      ]
+      ],
+      "checkedDate": "2026-11-03"
     },
     {
       "name": "Retrace / haseab",
@@ -153,14 +200,15 @@
       "features": "Configurable captures, Apple Vision OCR, FTS5, timeline, app/date/exclusion filters, dashboard, Rewind import, hotkeys, HEVC storage and result highlighting.",
       "models": "Local Apple Silicon Mac app. README marks audio as disabled, semantic embeddings as prepared but inactive, and stored-data encryption as in progress.",
       "difference": "Clear visual-history and migration reference, with an explicit early-development status.",
-      "caveat": "README reports 50–70 GB/month and targets 15–20 GB/month; these are publisher figures and a target, not measured current parity or energy results.",
+      "caveat": "README reports 50\u201370 GB/month and targets 15\u201320 GB/month; these are publisher figures and a target, not measured current parity or energy results.",
       "tags": [
         "pixels",
         "source"
       ],
       "sources": [
         "https://github.com/haseab/retrace/blob/main/README.md"
-      ]
+      ],
+      "checkedDate": "2026-11-03"
     },
     {
       "name": "Retrace / jhammant",
@@ -178,7 +226,8 @@
       ],
       "sources": [
         "https://github.com/jhammant/retrace/blob/main/README.md"
-      ]
+      ],
+      "checkedDate": "2026-11-03"
     },
     {
       "name": "rem",
@@ -194,7 +243,8 @@
       ],
       "sources": [
         "https://github.com/jasonjmcghee/rem/blob/main/README.md"
-      ]
+      ],
+      "checkedDate": "2026-11-03"
     },
     {
       "name": "Unlost",
@@ -212,7 +262,8 @@
       ],
       "sources": [
         "https://github.com/Vincent-liuwingsang/unlost/blob/main/README.md"
-      ]
+      ],
+      "checkedDate": "2026-11-03"
     },
     {
       "name": "Pensieve / formerly Memos",
@@ -230,7 +281,8 @@
       ],
       "sources": [
         "https://github.com/arkohut/pensieve/blob/master/README.md"
-      ]
+      ],
+      "checkedDate": "2026-11-03"
     },
     {
       "name": "Minne",
@@ -247,7 +299,8 @@
       ],
       "sources": [
         "https://minne.sh/"
-      ]
+      ],
+      "checkedDate": "2026-11-03"
     },
     {
       "name": "Omi",
@@ -267,16 +320,17 @@
         "https://get.omi.me/",
         "https://www.omi.me/pages/download",
         "https://help.omi.me/en/articles/13159726-manage-my-subscription"
-      ]
+      ],
+      "checkedDate": "2026-11-03"
     },
     {
       "name": "Granola",
       "lane": "Meetings",
-      "plans": "Basic: $0, 30-day meeting history. Business: $14/user/month. Enterprise: $35/user/month as displayed.",
-      "features": "Bot-free meeting notes, speaker tagging, templates, voice typing, multilingual support and cross-meeting chat. Paid tiers add unlimited history, model choice, briefs, integrations, expanded MCP and API access.",
-      "models": "Audio is deleted after transcription according to the plan table. User model-training opt-out is available; Enterprise defaults and organization policy differ.",
-      "difference": "Meeting productivity and collaboration reference, not a full desktop visual-history recorder.",
-      "caveat": "Free MCP is limited to personal notes from the last 30 days. No transcript, consent-flow, security or billing checkout test was performed.",
+      "plans": "Basic free with 30 days of meeting history. Business displays $14/user/month; Enterprise $35/user/month. SSO availability specifies 50+ seats, with smaller organizations invited to contact sales. No checkout or annual total verified.",
+      "features": "Basic includes bot-free device-audio notes, speaker tags, templates, voice typing, recipes, shared folders, Slack and personal-note MCP for 30 days. Business adds unlimited history, model selection, pre-meeting/follow-up workflows, wider integrations/API/MCP and billing controls. Enterprise adds SSO/SCIM, audit API, policy and sharing controls.",
+      "models": "The page says audio is deleted after transcription. Users can opt out of Granola training on anonymized data; Enterprise defaults to opt-out. Third-party providers may not train on that data. Local inference/BYOK is not established by this page.",
+      "difference": "Meeting-notes, chat and dictation platform with increasingly broad assistant access. Retained original audio is a separate comparison axis from transcripts and summaries.",
+      "caveat": "December 1 publisher review. Certification, hosted retention/training promises and runtime accuracy are not independently audited here.",
       "tags": [
         "audio",
         "mcp",
@@ -284,7 +338,15 @@
       ],
       "sources": [
         "https://www.granola.ai/pricing"
-      ]
+      ],
+      "checkedDate": "2026-11-03",
+      "fieldCheckedDates": {
+        "plans": "2026-12-01",
+        "features": "2026-12-01",
+        "models": "2026-12-01",
+        "difference": "2026-12-01",
+        "caveat": "2026-12-01"
+      }
     },
     {
       "name": "OpenRecall",
@@ -301,7 +363,8 @@
       ],
       "sources": [
         "https://github.com/openrecall/openrecall/blob/main/README.md"
-      ]
+      ],
+      "checkedDate": "2026-11-03"
     },
     {
       "name": "OpenHistory",
@@ -319,7 +382,8 @@
       ],
       "sources": [
         "https://openhistory.sh/"
-      ]
+      ],
+      "checkedDate": "2026-11-03"
     },
     {
       "name": "silverfish",
@@ -336,7 +400,8 @@
       ],
       "sources": [
         "https://github.com/KonstantinKo/silverfish/blob/main/README.md"
-      ]
+      ],
+      "checkedDate": "2026-11-03"
     },
     {
       "name": "Goldfish",
@@ -352,7 +417,93 @@
       "sources": [
         "https://goldfish.sh/",
         "https://goldfish.sh/privacy"
-      ]
+      ],
+      "checkedDate": "2026-11-03"
+    },
+    {
+      "name": "Anarlog (formerly Hyprnote / Char)",
+      "lane": "Meetings",
+      "plans": "Free local/BYOK. Pro $14/person/month or $140/person/year. Enterprise custom. Current Pro page says unlimited sync devices; this supersedes the November 4 three/five-device observation.",
+      "features": "Local transcription/audio, notes/templates, chat/exports, API/CLI/MCP/webhooks and manual speaker labels. Pro adds hosted speech/LLM, scheduled recording/joining, dictation, speaker identification, E2EE sync, sharing, roles and automations.",
+      "models": "Free supports on-device models or separate speech/AI API keys. Hosted inference, sync and sharing are separate data paths.",
+      "difference": "Meeting-first local SQLite app; community MIT, enterprise code commercial. Useful free local/BYOK baseline for recording, notes and integrations.",
+      "caveat": "Vendor-stated plans/features; no installed-app, hosted encryption or performance validation. Enterprise adds SSO/SCIM and policy/audit/customer-hosted controls.",
+      "tags": [
+        "audio",
+        "local",
+        "byok",
+        "mcp",
+        "source"
+      ],
+      "sources": [
+        "https://anarlog.so/pricing/",
+        "https://github.com/fastrepl/anarlog"
+      ],
+      "checkedDate": "2026-12-01"
+    },
+    {
+      "name": "Cluely",
+      "lane": "Meeting copilot",
+      "plans": "Starter free with limits and three uploaded files. Current monthly desktop prices: Pro $19.99, Pro + Undetectability $149.99. Annual/mobile rates from November 4 were not revalidated and are not current quotes.",
+      "features": "Live meeting assistance, notetaking, past-meeting questions, instructions, keybinds and uploaded context. Pro removes listed response/notetaking/model/file limits; higher plan adds a screen-share hiding claim.",
+      "models": "Local inference and BYOK availability are not established by the reviewed pricing page.",
+      "difference": "Emphasizes in-call assistance and past-meeting chat; compare live latency separately from long-history search.",
+      "caveat": "Screen-share invisibility is a vendor claim, not independently tested. No checkout, runtime accuracy, power or privacy validation.",
+      "tags": [
+        "audio",
+        "assistant"
+      ],
+      "sources": [
+        "https://cluely.com/pricing"
+      ],
+      "checkedDate": "2026-12-01"
+    },
+    {
+      "name": "ActivityWatch",
+      "lane": "Activity metadata",
+      "plans": "Free MPL-2.0 application with no feature gates. Optional support: Personal $5/month or $50/year; Business $20/user/month excluding VAT; one-time $250 or $450.",
+      "features": "Local app/window and AFK tracking, categories and browser/editor watchers. Stable download page now lists v0.14.3; classic and experimental Tauri builds have separate release assets.",
+      "models": "Metadata-first local tracker; built-in OCR/audio RAG is not established by the reviewed sources.",
+      "difference": "Useful activity/AFK and lightweight tracking baseline. Patronage pays for development and unlocks no extra app capabilities.",
+      "caveat": "Pin exact version and classic/Tauri distribution before measurement. Published installer sizes are download sizes, not RAM or energy results. Optional sync has documented limitations; this review is not a sync/security audit.",
+      "tags": [
+        "activity",
+        "local",
+        "source"
+      ],
+      "sources": [
+        "https://activitywatch.net/",
+        "https://activitywatch.net/subscribe/",
+        "https://activitywatch.net/downloads/",
+        "https://github.com/orgs/ActivityWatch/discussions/1561",
+        "https://activitywatch.net/blog/introducing-tauri/",
+        "https://activitywatch.net/blog/syncing-your-activitywatch-devices/"
+      ],
+      "checkedDate": "2026-12-01"
+    },
+    {
+      "name": "Dayflow",
+      "lane": "Work journal",
+      "plans": "Free MIT app with local/BYOK analysis. Pro $20/month for managed AI. Enterprise custom with SSO/SAML and retention controls. Annual billing requires an in-app quote; no current annual total verified.",
+      "features": "Automatic screen activity, visual timeline, daily/weekly summaries, chat, date-range Markdown exports and MCP/CLI assistant access. Native macOS 14+; Windows is a waitlist.",
+      "models": "Ollama/LM Studio local analysis; own provider or supported local CLI paths; optional managed Pro analysis. Local recordings remain on the Mac, while cloud modes send selected screenshots.",
+      "difference": "Strong comparable baseline for readable work journals and model ownership. Source is MIT; provider and managed retention policies remain separate from local storage.",
+      "caveat": "Homepage ~100MB RAM/under1% CPU are unverified vendor claims, not controlled benchmarks. Local inference has separate GPU/battery costs. Read/edit assistant permissions are distinct.",
+      "tags": [
+        "pixels",
+        "local",
+        "byok",
+        "mcp",
+        "source",
+        "activity"
+      ],
+      "sources": [
+        "https://www.dayflow.so/",
+        "https://www.dayflow.so/pricing/",
+        "https://www.dayflow.so/product-details/",
+        "https://github.com/JerryZLiu/Dayflow"
+      ],
+      "checkedDate": "2026-12-01"
     }
   ]
 }

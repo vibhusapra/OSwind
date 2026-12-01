@@ -6,8 +6,13 @@ final class SyncNativeReceivedRetirementTests:XCTestCase {
     var root:URL!,a:MemoryStore!,b:MemoryStore!,pa:PersonalSyncPairing!,pb:PersonalSyncPairing!,sa:SyncLibraryService!,sb:SyncLibraryService!
     let storage=DeliveryTestStorage(),machine=SyncCredentialBindingTests.Machine(value:String(repeating:"a",count:64))
     var environment:SyncNativeWriterEnvironment {.init(stateRoot:root.appendingPathComponent("state"),machine:machine,storage:{[storage] _ in storage})}
+    private var preserveOwnedRoot=false
     override func setUpWithError()throws {
-        root=FileManager.default.temporaryDirectory.appendingPathComponent("owned-received-retirement-"+UUID().uuidString)
+        if let path=ProcessInfo.processInfo.environment["OSWIND_TEST_RECORDING_SESSION_ROOT"] {
+            let base=URL(fileURLWithPath:path,isDirectory:true)
+            guard base.path==path,base.resolvingSymlinksInPath().path==path,FileManager.default.fileExists(atPath:base.deletingLastPathComponent().path) else {throw OSwindError.invalid("Invalid owned recording-session fixture root")}
+            try Paths.ensure(base);root=base.appendingPathComponent("owned-recording-session-"+UUID().uuidString);preserveOwnedRoot=true
+        }else {root=FileManager.default.temporaryDirectory.appendingPathComponent("owned-received-retirement-"+UUID().uuidString)}
         a=try MemoryStore(root:root.appendingPathComponent("a"));b=try MemoryStore(root:root.appendingPathComponent("b"))
         try a.insert(Memory(id:"a-old",text:"Owned sender old history"));try b.insert(Memory(id:"b-old",text:"Owned receiver old history"))
         pa=try pairing(a);pb=try pairing(b);_=try pa.createGroup(deviceName:"Owned sender")
@@ -21,7 +26,7 @@ final class SyncNativeReceivedRetirementTests:XCTestCase {
     }
     override func tearDownWithError()throws {
         for service in [sa,sb].compactMap({$0}) {try? service.stop();service.inbox.close();service.transport.close()}
-        pa?.close();pb?.close();try a?.close();try b?.close();try FileManager.default.removeItem(at:root)
+        pa?.close();pb?.close();try a?.close();try b?.close();if !preserveOwnedRoot {try FileManager.default.removeItem(at:root)}
     }
     func pairing(_ library:MemoryStore)throws->PersonalSyncPairing {try PersonalSyncPairing(store:library,stateRoot:environment.stateRoot,machine:machine,storage:storage)}
     func ready(_ service:SyncLibraryService)throws->SyncLibraryServiceStep {
