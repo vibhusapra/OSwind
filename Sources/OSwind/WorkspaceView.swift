@@ -159,11 +159,29 @@ struct MemoryDetail: View {
     let memory: Memory
     var query = ""
     @State private var boxes = false
+    @State private var showAllBoxes = false
     @State private var tags = ""
+    init(memory:Memory,query:String = "",initialHighlightAll:Bool = false) {
+        self.memory = memory;self.query = query
+        _boxes = State(initialValue:!query.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty)
+        _showAllBoxes = State(initialValue:initialHighlightAll)
+    }
     var body: some View {
         VStack(alignment:.leading,spacing:18) {
             HStack { VStack(alignment:.leading,spacing:4) { Text(memory.title).font(.title2.weight(.semibold)); Text("\(memory.app) · \(memory.timestamp.formatted())").font(.caption).foregroundStyle(.secondary) }; Spacer(); Button("Done") { dismiss() }.keyboardShortcut(.cancelAction) }
             if let match=m.selectedVisual {Label(match.decodedTime.map {"Visual match at \($0.formatted(.number.precision(.fractionLength(1)))) s"} ?? "Matched image appearance",systemImage:"photo").font(.caption).foregroundStyle(.secondary)}
+            if memory.originalEvidence == nil && (memory.imagePath != nil || memory.visualRecording != nil) {
+                HStack(spacing:14) {
+                    Toggle("OCR highlights",isOn:$boxes).toggleStyle(.checkbox)
+                    if !query.isEmpty {
+                        Picker("Highlight",selection:$showAllBoxes) {
+                            Text("Search matches").tag(false)
+                            Text("All OCR").tag(true)
+                        }.labelsHidden().pickerStyle(.segmented).frame(maxWidth:260).disabled(!boxes)
+                    } else {Text("All OCR").font(.caption).foregroundStyle(.secondary)}
+                    Spacer(minLength:0)
+                }
+            }
             ScrollView {
                 if memory.originalEvidence != nil {
                     Label("Original evidence · read-only",systemImage:"lock.doc").font(.headline)
@@ -179,14 +197,14 @@ struct MemoryDetail: View {
                         Text("Ellipses mark omitted text. The complete source follows.").font(.caption2).foregroundStyle(.secondary)
                     }.frame(maxWidth:.infinity,alignment:.leading).padding(14).background(accent.opacity(0.06),in:RoundedRectangle(cornerRadius:8))
                 }
-                if memory.originalEvidence==nil,let recording=memory.visualRecording { VideoReplayView(recording:recording,url:memory.videoPath.flatMap {m.store.assetURL($0)},initialTime:m.selectedVisual?.decodedTime ?? recording.frameTime(passage:m.selectedPassage,query:query),boxes:$boxes).id("\(memory.id)-\(m.selectedVisual?.frameOrdinal ?? -1)") }
-                else if memory.originalEvidence==nil,let match=m.selectedVisual {VisualHitImage(hit:SearchHit(memory:memory,score:0,match:"visual similarity",visual:match),height:380,contentMode:.fit,maxDimension:2048)}
-                else if memory.originalEvidence==nil,let path = memory.imagePath, let url = m.store.assetURL(path), let image = NSImage(contentsOf:url) { Image(nsImage:image).resizable().aspectRatio(contentMode:.fit).overlay { if boxes { GeometryReader { geo in ForEach(Array(memory.regions.enumerated()),id:\.offset) { _,r in Rectangle().stroke(accent,lineWidth:1).frame(width:geo.size.width*r.width,height:geo.size.height*r.height).position(x:geo.size.width*(r.x+r.width/2),y:geo.size.height*(1-r.y-r.height/2)) } } } }.clipShape(RoundedRectangle(cornerRadius:9)) }
+                if memory.originalEvidence==nil,let recording=memory.visualRecording { VideoReplayView(recording:recording,url:memory.videoPath.flatMap {m.store.assetURL($0)},initialTime:m.selectedVisual?.decodedTime ?? recording.frameTime(passage:m.selectedPassage,query:query),boxes:$boxes,query:query,allBoxes:showAllBoxes || query.isEmpty).id("\(memory.id)-\(m.selectedVisual?.frameOrdinal ?? -1)") }
+                else if memory.originalEvidence==nil,let match=m.selectedVisual {VisualHitImage(hit:SearchHit(memory:memory,score:0,match:"visual similarity",visual:match),height:380,contentMode:.fit,maxDimension:2048,showBoxes:boxes,highlightQuery:query,allOCR:showAllBoxes || query.isEmpty)}
+                else if memory.originalEvidence==nil,let path = memory.imagePath, let url = m.store.assetURL(path), let image = NSImage(contentsOf:url) { Image(nsImage:image).resizable().aspectRatio(contentMode:.fit).overlay { if boxes {OCRHighlightsOverlay(regions:memory.regions,query:query,all:showAllBoxes || query.isEmpty,sourceSize:image.size)} }.clipShape(RoundedRectangle(cornerRadius:9)) }
                 if memory.kind == .audio { AudioPlaybackView(memory:memory,url:memory.originalEvidence==nil ? memory.audioPath.flatMap { m.store.assetURL($0) }:nil) }
                 if (memory.visualRecording==nil || memory.originalEvidence != nil) && ((memory.transcript?.segments.isEmpty ?? true) || memory.transcript?.segments.allSatisfy({$0.text == "[REDACTED]"}) == true) { Text(memory.text).textSelection(.enabled).font(.system(size:14)).frame(maxWidth:.infinity,alignment:.leading).padding(.top,12) }
             }
             if let url = memory.url, let parsed = URL(string:url), ["https","http"].contains(parsed.scheme) { Link(url,destination:parsed).font(.caption).lineLimit(1) }
-            if memory.originalEvidence==nil {HStack { TextField("Tags, comma separated",text:$tags).onSubmit { do { try m.store.setTags(memory.id,tags:tags.split(separator:",").map { $0.trimmingCharacters(in:.whitespaces) }); m.refreshSelectedPIIScan();m.refresh() } catch { m.errorMessage = error.localizedDescription } }; if memory.imagePath != nil || memory.visualRecording != nil { Toggle("OCR boxes",isOn:$boxes).toggleStyle(.checkbox) }; Button("Link to entity") {showEntityLink=true}; Button("Copy text") { NSPasteboard.general.clearContents(); NSPasteboard.general.setString(memory.text,forType:.string) }; Button("Save") { m.favorite(memory) }; Button("Delete",role:.destructive) { m.delete(memory); dismiss() }.disabled(m.deletingID != nil || m.maintenanceBusy) }} else {Button("Copy text") {NSPasteboard.general.clearContents();NSPasteboard.general.setString(memory.text,forType:.string)}}
+            if memory.originalEvidence==nil {HStack { TextField("Tags, comma separated",text:$tags).onSubmit { do { try m.store.setTags(memory.id,tags:tags.split(separator:",").map { $0.trimmingCharacters(in:.whitespaces) }); m.refreshSelectedPIIScan();m.refresh() } catch { m.errorMessage = error.localizedDescription } }; Button("Link to entity") {showEntityLink=true}; Button("Copy text") { NSPasteboard.general.clearContents(); NSPasteboard.general.setString(memory.text,forType:.string) }; Button("Save") { m.favorite(memory) }; Button("Delete",role:.destructive) { m.delete(memory); dismiss() }.disabled(m.deletingID != nil || m.maintenanceBusy) }} else {Button("Copy text") {NSPasteboard.general.clearContents();NSPasteboard.general.setString(memory.text,forType:.string)}}
             Text("Source \(memory.id)").font(.system(size:10,design:.monospaced)).foregroundStyle(.tertiary).textSelection(.enabled)
         }.padding(24).frame(width:850,height:760).onAppear { tags = memory.tags.joined(separator:", ") }.sheet(isPresented:$showEntityLink) {EntityLinkSheet(sourceID:memory.id).environmentObject(m)}
     }

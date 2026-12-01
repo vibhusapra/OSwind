@@ -3,6 +3,48 @@ import Foundation
 /// Lexical excerpts of the original text. Ellipses mark omitted source ranges;
 /// no generated text is substituted for evidence. This is not semantic chunking.
 public enum EvidenceText {
+    /// Uses the same lexical prefix/plural/Unicode semantics as source excerpts.
+    /// Intended for a utility worker: large imported OCR arrays are bounded,
+    /// and incomplete scanning is explicit rather than reported as no match.
+    public static func regionHighlights(_ regions: [TextRegion], query: String,
+                                        all: Bool = false) -> OCRRegionHighlights {
+        let queryUnits = Array(query.utf16.prefix(2049))
+        let queryTerms = all ? [] : terms(String(decoding:queryUnits.prefix(2048),as:UTF16.self))
+        var indices = [Int](), found = 0, inspected = 0, consumed = 0
+        var limited = regions.count > OCRRegionHighlights.maximumInspectedRegions || (!all && queryUnits.count > 2048)
+        func result(cancelled: Bool = false) -> OCRRegionHighlights {
+            OCRRegionHighlights(indices:cancelled ? [] : indices,matchedCount:cancelled ? 0 : found,
+                inspectedCount:inspected,scanLimited:limited,displayLimited:found > indices.count,
+                hasQueryTerms:!queryTerms.isEmpty,all:all,cancelled:cancelled)
+        }
+        guard all || !queryTerms.isEmpty else {return result(cancelled:Task.isCancelled)}
+        for (index,region) in regions.prefix(OCRRegionHighlights.maximumInspectedRegions).enumerated() {
+            if Task.isCancelled {return result(cancelled:true)}
+            inspected += 1
+            guard [region.x,region.y,region.width,region.height].allSatisfy(\.isFinite),
+                  region.x >= 0,region.y >= 0,region.width > 0,region.height > 0,
+                  region.x + region.width <= 1,region.y + region.height <= 1 else {
+                limited = true;continue
+            }
+            var accepted = all
+            if !all {
+                let remaining = OCRRegionHighlights.maximumTotalUTF16 - consumed
+                guard remaining > 0 else {limited = true;break}
+                let budget = min(remaining,OCRRegionHighlights.maximumRegionUTF16)
+                let units = Array(region.text.utf16.prefix(budget + 1))
+                if units.count > budget {limited = true}
+                consumed += min(units.count,budget)
+                let text = String(decoding:units.prefix(budget),as:UTF16.self) as NSString
+                accepted = !matches(text,terms:queryTerms,perTerm:1).isEmpty
+            }
+            if accepted {
+                found += 1
+                if indices.count < OCRRegionHighlights.maximumDrawnRegions {indices.append(index)}
+            }
+        }
+        return result(cancelled:Task.isCancelled)
+    }
+
     private struct Match { var range: NSRange; var term: Int }
     private static func terms(_ query: String) -> [String] {
         Array(Set(MemoryStore.queryTerms(query).map { term in

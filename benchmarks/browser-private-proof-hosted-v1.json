@@ -1,0 +1,103 @@
+{
+  "head": "33198112e91e252cee0d3ad6243d47f315cb6dd5",
+  "run": 46678078361,
+  "initialBrowserJob": {
+    "id": 142751418633,
+    "conclusion": "cancelled",
+    "cause": "No hosted Mac runner acquired; capacity annotation retained"
+  },
+  "browserRetry": {
+    "job": 142895365004,
+    "logSHA256": "a3b240307ef6c5050d13a0f428957a6e5b5cb9eb1f4a2b1df11e6c718d0c82e8",
+    "defined": 384,
+    "counts": {
+      "passed": 382,
+      "skipped": 2,
+      "failed": 0
+    },
+    "failedMethods": [],
+    "errors": []
+  },
+  "nativeFailure": {
+    "head": "33198112e91e252cee0d3ad6243d47f315cb6dd5",
+    "run": 46678078361,
+    "job": 142751418141,
+    "logBytes": 10466231,
+    "logSHA256": "90e6aaea435e23cd56119b9d3f934ad24ea45e2ad0c319b82d7a4f1c5646c215",
+    "failedMethods": [
+      [
+        "OSwindAppTests.EntityMemoryModelTests testEntityNavigationKeepsVisibleScopeAndClearsOnOtherSection",
+        "2.057"
+      ]
+    ],
+    "errors": [
+      "2026-12-01T15:35:05.0338920Z /Users/runner/work/OSwind/OSwind/Sources/OSwindCore/MediaAdmissionLease.swift:41: error: -[OSwindAppTests.EntityMemoryModelTests testEntityNavigationKeepsVisibleScopeAndClearsOnOtherSection] : failed: caught error: \"unavailable(\"Cannot open the media admission lock\")\"",
+      "2026-12-01T16:07:22.0505800Z ##[error]Process completed with exit code 1."
+    ],
+    "defined": 3186,
+    "counts": {
+      "passed": 2979,
+      "skipped": 206,
+      "failed": 1
+    }
+  },
+  "recording": {
+    "job": 142751418719,
+    "run": 46678078361,
+    "head": "33198112e91e252cee0d3ad6243d47f315cb6dd5",
+    "defined": 203,
+    "counts": {
+      "passed": 201,
+      "skipped": 2,
+      "failed": 0
+    },
+    "logSHA256": "8ba3fd64fb7129e2f3b6cecf56736143d3a84dff7a3b1ed66ad37308ebdb66bb",
+    "unchangedBudgetMethodPassed": true,
+    "performanceMethods": [
+      {
+        "name": "OSwindCoreTests.RecordingSessionNamePerformanceTests testOwnedSessionNameLookupCostAtDifferentDensities",
+        "state": "passed"
+      }
+    ]
+  },
+  "entityTargetedReproduction": {
+    "actualFrozenPrivateEngineUnchanged": true,
+    "entityTestSourceIdentical": "0b61e79371e042fad46a58b708b3d56fe44435a5a612dbbe6398dcc50e21f29d",
+    "parentDescriptorLimitUnchanged": [
+      1048575,
+      9223372036854775807
+    ],
+    "observations": [
+      {
+        "condition": "normal",
+        "childDescriptorLimit": null,
+        "exitCode": 0,
+        "seconds": 1.9873390831053257,
+        "defined": 6,
+        "counts": {
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0
+        },
+        "logSHA256": "848872a43808d8f48874e8b92fbb47931f0b142531c4133e6ecc0dd83635513d",
+        "errors": []
+      },
+      {
+        "condition": "descriptor256",
+        "childDescriptorLimit": 256,
+        "exitCode": 0,
+        "seconds": 0.6848670418839902,
+        "defined": 6,
+        "counts": {
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0
+        },
+        "logSHA256": "132503f8491739caf173554f1587f18acc282778319ffc169a84b6082af847b2",
+        "errors": []
+      }
+    ],
+    "scope": "Targeted original entity suite on retained actual private Debug engine, normal and child-only descriptor limit256. Does not resolve the retained broader hosted failure."
+  },
+  "scope": "Three hosted jobs pass; original full native failure remains unresolved and carried with original timestamps. Targeted local entity passes do not replace that failure."
+}

@@ -73,6 +73,8 @@ struct VideoReplayView:View {
     let url:URL?
     let initialTime:Double
     @Binding var boxes:Bool
+    var query=""
+    var allBoxes=true
     @StateObject private var playback=VideoReplayModel()
     private var activeIndex:Int {recording.frames.lastIndex(where:{$0.time<=playback.position+0.001}) ?? 0}
     var body:some View {
@@ -81,10 +83,7 @@ struct VideoReplayView:View {
                 ReplayPlayerSurface(player:playback.player)
                     .aspectRatio(CGFloat(recording.width)/CGFloat(recording.height),contentMode:.fit)
                     .frame(maxHeight:350)
-                    .overlay {if boxes {GeometryReader {geometry in ForEach(Array(recording.frames[activeIndex].regions.enumerated()),id:\.offset) {_,region in
-                        let rect=ReplayVideoGeometry.regionRect(region,video:CGSize(width:recording.width,height:recording.height),container:geometry.size)
-                        Rectangle().stroke(OSwindTheme.accent,lineWidth:1).frame(width:rect.width,height:rect.height).position(x:rect.midX,y:rect.midY)
-                    }}.allowsHitTesting(false)}}
+                    .overlay {if boxes {OCRHighlightsOverlay(regions:recording.frames[activeIndex].regions,query:query,all:allBoxes,sourceSize:CGSize(width:recording.width,height:recording.height))}}
                     .clipShape(RoundedRectangle(cornerRadius:9))
                 HStack {
                     Button {playback.toggle()} label:{Image(systemName:playback.playing ? "pause.fill":"play.fill").frame(width:18)}.accessibilityLabel(playback.playing ? "Pause replay":"Play replay").disabled(playback.player==nil || playback.error != nil)

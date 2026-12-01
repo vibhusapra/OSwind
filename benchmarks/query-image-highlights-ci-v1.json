@@ -1,0 +1,105 @@
+{
+  "actualPassingLogs": {
+    "focused-debug-v3": {
+      "defined": 85,
+      "counts": {
+        "passed": 85
+      },
+      "classes": [
+        "OSwindAppTests.OCRHighlightModelTests",
+        "OSwindAppTests.SourceOpeningTests",
+        "OSwindAppTests.SourceReadLifecycleTests",
+        "OSwindAppTests.SourceWriteLifecycleTests",
+        "OSwindAppTests.VideoReplayTests",
+        "OSwindCoreTests.EvidenceTextTests",
+        "OSwindCoreTests.OCRRegionHighlightTests",
+        "OSwindCoreTests.VisualImageSnapshotTests",
+        "OSwindCoreTests.VisualRecordingTests",
+        "OSwindCoreTests.VisualRetrievalTests",
+        "OSwindCoreTests.VisualSourcePlanTests"
+      ],
+      "logSHA256": "6b8596bcdcdeee05d9717ca838d9f41210ed80db82bf41bd729c84baa865bfca",
+      "selectionComplete": true,
+      "scope": "OCR selection, authored Vision and source/replay software lifecycle; no physical capture or power claim."
+    },
+    "focused-optimized-v1": {
+      "defined": 85,
+      "counts": {
+        "passed": 85
+      },
+      "classes": [
+        "OSwindAppTests.OCRHighlightModelTests",
+        "OSwindAppTests.SourceOpeningTests",
+        "OSwindAppTests.SourceReadLifecycleTests",
+        "OSwindAppTests.SourceWriteLifecycleTests",
+        "OSwindAppTests.VideoReplayTests",
+        "OSwindCoreTests.EvidenceTextTests",
+        "OSwindCoreTests.OCRRegionHighlightTests",
+        "OSwindCoreTests.VisualImageSnapshotTests",
+        "OSwindCoreTests.VisualRecordingTests",
+        "OSwindCoreTests.VisualRetrievalTests",
+        "OSwindCoreTests.VisualSourcePlanTests"
+      ],
+      "logSHA256": "e66b89cca6fcfb1dee2bf6dc59ee2b61d37d4a88e65034bd731eefb5c148e61a",
+      "selectionComplete": true,
+      "scope": "OCR selection, authored Vision and source/replay software lifecycle; no physical capture or power claim."
+    },
+    "focused-tsan-v1": {
+      "defined": 85,
+      "counts": {
+        "passed": 85
+      },
+      "classes": [
+        "OSwindAppTests.OCRHighlightModelTests",
+        "OSwindAppTests.SourceOpeningTests",
+        "OSwindAppTests.SourceReadLifecycleTests",
+        "OSwindAppTests.SourceWriteLifecycleTests",
+        "OSwindAppTests.VideoReplayTests",
+        "OSwindCoreTests.EvidenceTextTests",
+        "OSwindCoreTests.OCRRegionHighlightTests",
+        "OSwindCoreTests.VisualImageSnapshotTests",
+        "OSwindCoreTests.VisualRecordingTests",
+        "OSwindCoreTests.VisualRetrievalTests",
+        "OSwindCoreTests.VisualSourcePlanTests"
+      ],
+      "logSHA256": "e28ea876cbae4892790659b224458968d9cfcab2606bc6b1f8a05a17a0da192e",
+      "selectionComplete": true,
+      "scope": "OCR selection, authored Vision and source/replay software lifecycle; no physical capture or power claim."
+    }
+  },
+  "negativeControlsRejected": [
+    "empty",
+    "duplicate",
+    "truncated",
+    "wrong-module-first-selection",
+    "app-only-followup",
+    "wrong-class",
+    "race",
+    "skipped"
+  ],
+  "actualCLIReview": {
+    "defined": 85,
+    "counts": {
+      "passed": 85
+    },
+    "classes": [
+      "OSwindAppTests.OCRHighlightModelTests",
+      "OSwindAppTests.SourceOpeningTests",
+      "OSwindAppTests.SourceReadLifecycleTests",
+      "OSwindAppTests.SourceWriteLifecycleTests",
+      "OSwindAppTests.VideoReplayTests",
+      "OSwindCoreTests.EvidenceTextTests",
+      "OSwindCoreTests.OCRRegionHighlightTests",
+      "OSwindCoreTests.VisualImageSnapshotTests",
+      "OSwindCoreTests.VisualRecordingTests",
+      "OSwindCoreTests.VisualRetrievalTests",
+      "OSwindCoreTests.VisualSourcePlanTests"
+    ],
+    "logSHA256": "e28ea876cbae4892790659b224458968d9cfcab2606bc6b1f8a05a17a0da192e",
+    "selectionComplete": true,
+    "scope": "OCR selection, authored Vision and source/replay software lifecycle; no physical capture or power claim."
+  },
+  "scriptSHA256": "d5f850d904f3b54ec569fda805ee9e7b9ff23061dcddffb932f5b7faa2e026a2",
+  "workflowSHA256": "ff7da98bb2b7bacce8984b910e3ffbb95c279c8e61ba7aa79a5c74a40a59614f",
+  "hostedExecutionVerified": false
+}

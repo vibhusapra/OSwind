@@ -7,11 +7,14 @@ struct VisualHitImage:View {
     var height:CGFloat=150
     var contentMode:ContentMode = .fill
     var maxDimension:Int=640
+    var showBoxes=false
+    var highlightQuery=""
+    var allOCR=false
     @State private var image:NSImage?
     @State private var unavailable=false
     var body:some View {
         ZStack {
-            if let image {Image(nsImage:image).resizable().aspectRatio(contentMode:contentMode)}
+            if let image {Image(nsImage:image).resizable().aspectRatio(contentMode:contentMode).overlay {if showBoxes {OCRHighlightsOverlay(regions:hit.memory.regions,query:highlightQuery,all:allOCR,sourceSize:image.size)}}}
             else if unavailable {Label("Source changed or unavailable",systemImage:"photo.badge.exclamationmark").font(.caption).foregroundStyle(.secondary)}
             else {ProgressView().controlSize(.small)}
         }.frame(height:height).frame(maxWidth:.infinity).clipped()

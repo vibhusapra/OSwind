@@ -188,7 +188,7 @@
     "axis": "Retrieval",
     "feature": "OCR highlights, copy and source link",
     "status": "partial",
-    "evidence": "Query-matched text excerpts/highlights, all OCR boxes, text copy and http(s) source links; query-only image boxes pending Source b3a92f5 separately owns actual selected privacy metadata, source hydration and active original validation through Quit/switch/wipe/lock, retains replaced readers until return, rejects retired/draining reads, and leaves idle validation timers out of exit work. All 298 required controls pass in three builds, 56 native/no skips and 32 fresh package stages; independent review preserves 53 prior app trees. Native clicks/highlight and broader product gates remain open. See SELECTED-READER-LIFECYCLE.md.",
+    "evidence": "Runtime 751a717 adds query-matched existing OCR line boxes and explicit All OCR across screenshots, guarded semantic image previews and sampled replay. Bounded utility selection refuses invalid geometry, reports omitted regions and suppresses stale/cancelled frame/query results. Selected 85 methods pass Debug/optimized/TSan, zero skips/failures/races; actual Vision on authored pixels and three representative native modes reviewed. Shared-host warm selection at 200/2,000 regions: 0.405/3.711 ms; 100k input is intentionally scan-limited. Prior guarded source metadata/hydration/erasure handling remains. Natural interactive source/replay and wider device acceptance stay open; see QUERY-IMAGE-HIGHLIGHTS.md.",
     "references": "TimeScroll, Retrace, Unlost"
   },
   {
