@@ -23,25 +23,35 @@ enum RecordingSessionContinuity {
         "recording_session_continuity_source_change":"CREATE TRIGGER recording_session_continuity_source_change AFTER UPDATE OF id,kind,payload ON memories WHEN old.id IS NOT new.id OR old.kind IS NOT new.kind OR json_extract(CAST(old.payload AS TEXT),'$.audioSessionID') IS NOT json_extract(CAST(new.payload AS TEXT),'$.audioSessionID') BEGIN DELETE FROM recording_session_continuity WHERE memory_id=old.id; END"
     ]
     /// Read-only and bounded by the fixed schema. Never install from a read.
-    static func available(_ db:RoutineDatabase)throws->Bool {
-        var found=0,storedMaximum=maximumBudget
-        for (name,sql) in schemas {
-            let row=try db.statement("SELECT sql FROM sqlite_master WHERE name=?");defer {sqlite3_finalize(row)};db.bind(row,1,name)
-            let code=sqlite3_step(row)
-            if code==SQLITE_ROW {
-                let actual=db.text(row,0)
-                if name=="recording_session_continuity_state",actual==sql.replacingOccurrences(of:"536870912",with:"33554432") {storedMaximum=legacyMaximumBudget}
-                else {guard actual==sql else {throw OSwindError.database("Recording session continuity protection differs")}}
-                found+=1
-            }
-            else {guard code==SQLITE_DONE else {throw db.error()}}
+    private struct ReadAdmission {let hasProofs:Bool,hasCatalog:Bool}
+    struct AliasRead {
+        let direct:[Data:SyncSessionToken],groups:[Data:SyncSessionToken]
+        let identityCatalogMayExist:Bool
+    }
+    static func available(_ db:RoutineDatabase)throws->Bool {try readAdmission(db) != nil}
+    private static func readAdmission(_ db:RoutineDatabase)throws->ReadAdmission? {
+        // Check every reserved object in one fresh schema read. Do not cache
+        // this admission: compatible writers can change the schema after open.
+        let names=schemas.keys.sorted(),schema=try db.statement("SELECT name,sql FROM sqlite_master WHERE name IN ("+names.map {_ in "?"}.joined(separator:",")+")")
+        defer {sqlite3_finalize(schema)}
+        for (index,name) in names.enumerated() {db.bind(schema,Int32(index+1),name)}
+        var seen=Set<String>(),storedMaximum=maximumBudget,code=sqlite3_step(schema)
+        while code==SQLITE_ROW {
+            let name=db.text(schema,0),actual=db.text(schema,1)
+            guard let expected=schemas[name],seen.insert(name).inserted else {throw OSwindError.database("Recording session continuity protection differs")}
+            if name=="recording_session_continuity_state",actual==expected.replacingOccurrences(of:"536870912",with:"33554432") {storedMaximum=legacyMaximumBudget}
+            else {guard actual==expected else {throw OSwindError.database("Recording session continuity protection differs")}}
+            code=sqlite3_step(schema)
         }
-        guard found==0 || found==schemas.count else {throw OSwindError.database("Recording session continuity protection is incomplete")}
-        guard found>0 else {return false}
-        let row=try db.statement("SELECT used_bytes,budget FROM recording_session_continuity_state WHERE singleton=1");defer {sqlite3_finalize(row)}
+        guard code==SQLITE_DONE else {throw db.error()}
+        guard seen.isEmpty || seen.count==schemas.count else {throw OSwindError.database("Recording session continuity protection is incomplete")}
+        guard !seen.isEmpty else {return nil}
+        let catalogNames=SyncIdentityCatalog.protectedSchemaNames
+        let row=try db.statement("SELECT used_bytes,budget,EXISTS(SELECT 1 FROM recording_session_continuity LIMIT 1),(SELECT count(*) FROM sqlite_master WHERE name IN ("+catalogNames.map {_ in "?"}.joined(separator:",")+")) FROM recording_session_continuity_state WHERE singleton=1");defer {sqlite3_finalize(row)}
+        for (index,name) in catalogNames.enumerated() {db.bind(row,Int32(index+1),name)}
         guard sqlite3_step(row)==SQLITE_ROW,sqlite3_column_type(row,0)==SQLITE_INTEGER,sqlite3_column_type(row,1)==SQLITE_INTEGER,
               sqlite3_column_int64(row,0)>=0,sqlite3_column_int64(row,0)<=sqlite3_column_int64(row,1),(1...Int64(storedMaximum)).contains(sqlite3_column_int64(row,1)) else {throw OSwindError.database("Recording session continuity budget differs")}
-        return true
+        return .init(hasProofs:sqlite3_column_int(row,2) != 0,hasCatalog:sqlite3_column_int64(row,3)>0)
     }
     static func install(_ db:RoutineDatabase)throws {
         guard sqlite3_get_autocommit(db.handle)==0 else {throw OSwindError.invalid("Install recording session continuity in its owning transaction")}
@@ -71,9 +81,8 @@ enum RecordingSessionContinuity {
                   try SyncSessionToken(origin:token.origin,localID:native)==token else {throw OSwindError.invalid("Recording session continuity token differs")}
         }
     }
-    static func tokens(_ sources:[(id:String,session:String)],db:RoutineDatabase)throws->[Data:SyncSessionToken] {
+    private static func requestedSources(_ sources:[(id:String,session:String)])throws->[Data:Data] {
         guard sources.count<=512 else {throw OSwindError.invalid("Read at most 512 recording session continuities")}
-        guard !sources.isEmpty,try available(db) else {return [:]}
         var wanted=[Data:Data]()
         for source in sources {
             let id=Data(source.id.utf8),native=Data(source.session.utf8)
@@ -81,6 +90,15 @@ enum RecordingSessionContinuity {
                   wanted[id]==nil || wanted[id]==native else {throw OSwindError.invalid("Recording session continuity lookup differs")}
             wanted[id]=native
         }
+        return wanted
+    }
+    static func tokens(_ sources:[(id:String,session:String)],db:RoutineDatabase)throws->[Data:SyncSessionToken] {
+        guard sources.count<=512 else {throw OSwindError.invalid("Read at most 512 recording session continuities")}
+        guard !sources.isEmpty,try available(db) else {return [:]}
+        return try checkedTokens(sources,db:db)
+    }
+    private static func checkedTokens(_ sources:[(id:String,session:String)],db:RoutineDatabase)throws->[Data:SyncSessionToken] {
+        let wanted=try requestedSources(sources)
         let row=try db.statement("SELECT memory_id,native_session,token,checksum FROM recording_session_continuity WHERE memory_id IN ("+Array(repeating:"?",count:sources.count).joined(separator:",")+")");defer {sqlite3_finalize(row)}
         for (index,source) in sources.enumerated() {db.bind(row,Int32(index+1),source.id)}
         var result=[Data:SyncSessionToken](),code=sqlite3_step(row)
@@ -103,11 +121,10 @@ enum RecordingSessionContinuity {
         guard sources.count<=512 else {throw OSwindError.invalid("Read at most 512 recording session continuities")}
         let candidates=sources.filter {!$0.session.isEmpty && $0.session.utf8.count<=4096 && !($0.session.hasPrefix("sync-") && $0.session.utf8.count==106)}
         guard !candidates.isEmpty,try available(db) else {return [:]}
-        var wanted=[Data:Data]()
-        for source in candidates {
-            let id=Data(source.id.utf8),native=Data(source.session.utf8)
-            guard !id.isEmpty,id.count<=SyncProtocolLimits.operationBytes,wanted[id]==nil || wanted[id]==native else {throw OSwindError.invalid("Recording session continuity lookup differs")};wanted[id]=native
-        }
+        return try checkedRawSessionTokens(candidates,db:db)
+    }
+    private static func checkedRawSessionTokens(_ candidates:[(id:String,session:String)],db:RoutineDatabase)throws->[Data:SyncSessionToken] {
+        let wanted=try requestedSources(candidates)
         let query="""
         WITH requested AS (
             SELECT json_extract(value,'$[0]') AS requested_id,CAST(json_extract(value,'$[1]') AS BLOB) AS requested_session FROM json_each(?)
@@ -133,6 +150,23 @@ enum RecordingSessionContinuity {
             result[request]=token;code=sqlite3_step(row)
         }
         guard code==SQLITE_DONE else {throw db.error()};return result
+    }
+    /// One fresh read admission for both alias kinds. Empty proof/catalog
+    /// namespaces avoid empty source probes, never schema or budget checks.
+    /// The admission is local to this synchronous call, with no persistent cache.
+    static func aliasTokens(_ sources:[(id:String,session:String)],db:RoutineDatabase)throws->AliasRead {
+        guard sources.count<=512 else {throw OSwindError.invalid("Read at most 512 recording session continuities")}
+        guard !sources.isEmpty else {return .init(direct:[:],groups:[:],identityCatalogMayExist:false)}
+        guard let admission=try readAdmission(db) else {return .init(direct:[:],groups:[:],identityCatalogMayExist:true)}
+        if !admission.hasProofs {
+            _=try requestedSources(sources)
+            return .init(direct:[:],groups:[:],identityCatalogMayExist:admission.hasCatalog)
+        }
+        let direct=try checkedTokens(sources,db:db)
+        let candidates=sources.filter {!$0.session.isEmpty && $0.session.utf8.count<=4096 && !($0.session.hasPrefix("sync-") && $0.session.utf8.count==106)}
+        let groups:[Data:SyncSessionToken]
+        if candidates.isEmpty {groups=[:]}else {groups=try checkedRawSessionTokens(candidates,db:db)}
+        return .init(direct:direct,groups:groups,identityCatalogMayExist:admission.hasCatalog)
     }
     /// Caller supplies a checked current native source and admitted wire token.
     static func retain(_ db:RoutineDatabase,memory:Memory,token:SyncSessionToken)throws {

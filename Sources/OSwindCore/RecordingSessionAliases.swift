@@ -9,9 +9,11 @@ enum RecordingSessionAliases {
         guard sources.count<=512 else {throw OSwindError.invalid("Read at most 512 recording aliases")}
         let candidates=sources.filter {!$0.session.isEmpty && $0.session.utf8.count<=4096 && $0.id.utf8.count<=SyncProtocolLimits.operationBytes && !($0.session.hasPrefix("sync-") && $0.session.utf8.count==106)}
         if candidates.isEmpty {return [:]}
-        let saved=try RecordingSessionContinuity.tokens(candidates,db:db)
-        let groups=try RecordingSessionContinuity.rawSessionTokens(candidates,db:db)
-        let identities=try SyncIdentityCatalog.existingSourceIdentities(db,ids:candidates.map(\.id));var aliases=[Data:String]()
+        let continuity=try RecordingSessionContinuity.aliasTokens(candidates,db:db)
+        let saved=continuity.direct,groups=continuity.groups
+        let identities:[Data:SyncObjectIdentity]
+        if continuity.identityCatalogMayExist {identities=try SyncIdentityCatalog.existingSourceIdentities(db,ids:candidates.map(\.id))}else {identities=[:]}
+        var aliases=[Data:String]()
         for source in candidates {
             try Task.checkCancellation();let id=Data(source.id.utf8)
             if let token=groups[id] ?? saved[id] {aliases[id]=token.localProjection}

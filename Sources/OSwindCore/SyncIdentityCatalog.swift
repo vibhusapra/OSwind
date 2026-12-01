@@ -97,6 +97,8 @@ struct SyncIdentityCatalog {
     private static let protectedSchemas=schemas.merging([
         "sync_identities_local":"CREATE INDEX sync_identities_local ON personal_sync_identities(table_name,local_key,object_digest)"
     ],uniquingKeysWith:{_,value in value})
+    /// Names only: absence can avoid a lookup, presence still requires full admission.
+    static var protectedSchemaNames:[String] {protectedSchemas.keys.sorted()}
     /// Ordinary opening upgrades an already-installed catalog without enabling
     /// capture or creating sync identities in a library that never opted in.
     static func migrateLookupIndexIfPresent(_ db:RoutineDatabase)throws {
@@ -110,11 +112,31 @@ struct SyncIdentityCatalog {
         else {try db.execute(sql)}
         _=try Self(database:db,scope:SyncChangeCapture.scope(db)).state()
     }
-    private func state()throws->(Int64,Bool) {
-        for (name,sql) in Self.protectedSchemas {
-            let s=try database.statement("SELECT sql FROM sqlite_master WHERE name=?");database.bind(s,1,name);defer {sqlite3_finalize(s)}
-            guard sqlite3_step(s)==SQLITE_ROW,database.text(s,0)==sql else {throw OSwindError.database("Sync identity schema differs")}
+    /// Fresh complete protection check, including absence/partial-state handling.
+    /// One query replaces repeated sqlite_master probes; it never installs or
+    /// persists an admission result for later calls.
+    private static func protectedSchemaExists(_ db:RoutineDatabase,allowAbsent:Bool=false)throws->Bool {
+        let names=protectedSchemas.keys.sorted(),row=try db.statement("SELECT name,sql FROM sqlite_master WHERE name IN ("+names.map {_ in "?"}.joined(separator:",")+")")
+        defer {sqlite3_finalize(row)}
+        for (index,name) in names.enumerated() {db.bind(row,Int32(index+1),name)}
+        var seen=Set<String>(),code=sqlite3_step(row)
+        while code==SQLITE_ROW {
+            let name=db.text(row,0)
+            guard let expected=protectedSchemas[name],seen.insert(name).inserted,db.text(row,1)==expected else {throw OSwindError.database("Sync identity schema differs")}
+            code=sqlite3_step(row)
         }
+        guard code==SQLITE_DONE else {throw db.error()}
+        if seen.isEmpty,allowAbsent {return false}
+        guard seen.count==protectedSchemas.count else {throw OSwindError.database("Sync identity schema differs")}
+        return true
+    }
+    private func state()throws->(Int64,Bool) {
+        _=try Self.protectedSchemaExists(database)
+        return try stateAfterSchemaValidation()
+    }
+    /// Only called immediately after a fresh complete schema check. Scope and
+    /// state values are still read and checked every time; no schema cache.
+    private func stateAfterSchemaValidation()throws->(Int64,Bool) {
         guard try SyncChangeCapture.scope(database)==scope else {throw OSwindError.invalid("Sync identity capture scope changed")}
         let s=try database.statement("SELECT origin,generation,through_seq,processing FROM personal_sync_identity_state WHERE singleton=1");defer {sqlite3_finalize(s)}
         guard sqlite3_step(s)==SQLITE_ROW,database.text(s,0)==scope.origin,database.text(s,1)==scope.generation,sqlite3_column_type(s,2)==SQLITE_INTEGER,sqlite3_column_int64(s,2)>=0,sqlite3_column_type(s,3)==SQLITE_INTEGER,(0...1).contains(sqlite3_column_int(s,3)) else {throw OSwindError.database("Sync identity state differs")}
@@ -167,10 +189,8 @@ struct SyncIdentityCatalog {
     static func existingSourceIdentities(_ db:RoutineDatabase,ids:[String])throws->[Data:SyncObjectIdentity] {
         guard ids.count<=512 else {throw OSwindError.invalid("Read at most 512 source identities")}
         if ids.isEmpty {return [:]}
-        let count=try db.eraseCount("SELECT count(*) FROM sqlite_master WHERE type='table' AND name IN ('personal_sync_identity_state','personal_sync_identities','personal_sync_identity_current','personal_sync_identity_bootstrap')")
-        if count==0 {return [:]}
-        guard count==schemas.count else {throw OSwindError.database("Incomplete recording source identity catalog")}
-        let catalog=Self(database:db,scope:try SyncChangeCapture.scope(db));_=try catalog.state()
+        guard try Self.protectedSchemaExists(db,allowAbsent:true) else {return [:]}
+        let catalog=Self(database:db,scope:try SyncChangeCapture.scope(db));_=try catalog.stateAfterSchemaValidation()
         var wanted=[Data:(id:Data,frame:Data)]()
         for id in ids {
             let bytes=Data(id.utf8),frame=try keyFrame(.source,[.text(bytes)]),key=Data(SHA256.hash(data:frame))
