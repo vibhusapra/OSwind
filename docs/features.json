@@ -332,7 +332,7 @@
     "axis": "Audio",
     "feature": "Meeting sessions / detection",
     "status": "partial",
-    "evidence": "Nov 4: recording workspace/scoped Ask, native labels and reviewed Calendar links; exact-original recovery, durable reassignment and bounded no-edit erasure/outbox reconciliation pass selected native/optimized/TSAN controls. Full late/concurrent/restored transport and live/device acceptance remain WIP; see RECORDING-DETAILS-WIP.md.",
+    "evidence": "Runtime 5eac92b adds checked session aliases, reviewed public-provenance restore, late-clip/return-edit continuity and offline last-clip label erasure. Whole optimized 2,946 passed / 192 skipped / 0 failed; selected 46-class TSan broad 962 passed / 23 skipped / 10 fixture-setup failures; corrected ten unchanged methods passed on the same engine without rebuild, no race warnings. Original failed attempts and partial interrupted sanitizer remain retained. F042 stays partial: already-split legacy repair and live/device acceptance open; see RECORDING-DETAILS-WIP.md.",
     "references": "Granola, Littlebird, Omi"
   },
   {

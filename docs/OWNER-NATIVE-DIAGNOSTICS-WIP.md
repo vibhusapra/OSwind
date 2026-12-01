@@ -1,5 +1,10 @@
 # Owned owner-app vault diagnostics
 
+## Current recording transport qualification — 5eac92b
+
+Whole optimized: **2,946 passed / 192 skipped / 0 failed**. Resolved 46-class TSan with explicit native Keychain/APFS and recording flags: **broad 962 passed / 23 skipped / 10 fixture-setup failures; corrected ten unchanged methods passed on the same engine without rebuild, zero race reports**. Completed-run actual engines, known prior frozen engines, original failed probes and per-run corpora remain retained. The incomplete v2 never saved its final engine identity. Prior v2 sanitizer stops after 227 passes/two skips without a final exit; that attempt is incomplete. These controls neither establish a cause for older unrelated detach failures nor prove physical GUI interaction or distribution readiness. Published predecessor c19 CI succeeded; new publication-head CI is a separate gate. [Current scope](RECORDING-DETAILS-WIP.md#recording-session-transport-and-reviewed-restore--5eac92b) · [Receipt](../benchmarks/recording-session-transport-v1.json).
+
+
 ## 58ed3b0 recording erasure follow-up
 
 The no-edit recording reconciliation/required-graph audit production snapshot passes scoped 34-class Debug 826 passed / 20 skipped, optimized 828 passed / 18 skipped and Thread Sanitizer 826 passed / 20 skipped, zero failures or race reports, including the retained owned APFS/Keychain controls. The exact sanitizer exit is saved before retention. Two later test methods have separate optimized results on identical production inputs; no unchanged broad replay is used for provenance. The fresh normal ad-hoc package passes actual-own-canonical-product and ZIP/signature checks. These results do not explain or erase the earlier unrelated owner/peer failures, prove physical interaction, or promote full v0. CurrentTSan generated images are 2×; only the optimized 1x set is byte-identical to prior reviewed outputs. [Recording scope and failures](RECORDING-DETAILS-WIP.md#no-edit-erasure-reconciliation--58ed3b0) · [Receipt](../benchmarks/recording-reconciliation-v1.json).

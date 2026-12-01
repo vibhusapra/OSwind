@@ -2,7 +2,7 @@
 
 Local desktop memory for your Mac: save chosen windows and conversations, search retained evidence, and ask questions with links back to the original source. Open source, with local models and optional bring-your-own API keys.
 
-**v0 is in development.** Capture, retrieval, local audio, saved answers, recaps and privacy controls are implemented to varying levels of validation. The [83-requirement matrix](docs/landscape.html) compares 20 offerings and records every gap. Complete personal-device sync, sustained power measurements, notarized distribution and broad live device acceptance remain open. Whole-product parity and a top-three ranking are not established.
+**v0 is in development.** Capture, retrieval, local audio, saved answers, recaps and privacy controls are implemented to varying levels of validation. The [83-requirement matrix](docs/desktop-memory-landscape-2026-11-03.html) compares 24 offerings with explicit source dates and records every gap. Complete personal-device sync, sustained power measurements, notarized distribution and broad live device acceptance remain open. Whole-product parity and a top-three ranking are not established.
 
 - [Build and run](#build--run) · [Local models](#local-models) · [Command line](#command-line)
 - [Feature scope and progress](docs/PROGRESS.md) · [Current competitive research](docs/desktop-memory-landscape-2026-11-03.html) · [Benchmark receipts](benchmarks/README.md)

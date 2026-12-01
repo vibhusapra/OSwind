@@ -1,5 +1,14 @@
 # OSwind delivery ledger
 
+## 2026-12-01 — recording continuity qualified; v0 remains in development
+
+Runtime `5eac92b` preserves checked recording-session labels through late clips, returning edits, offline final-clip erasure and reviewed public-provenance restore without restoring old enrollment or credentials. Retained November 4 whole optimized: **2,946 passed / 192 skipped / 0 failed** (3,138 defined). Resolved 46-class TSan: **broad 962 passed / 23 skipped / 10 fixture-setup failures; corrected ten unchanged methods passed on the same engine without rebuild, zero race reports**. Original failed and interrupted runs remain retained. Counts overlap.
+
+The fresh normal ad-hoc app passes its own canonical-product match, packaged CLI and ZIP/hash/signature round trip. All 42 optimized component images match actual prior 2x rasters; two are manually inspected. F042 stays partial: already-split legacy repair and live/device gates remain open. The comparison now covers 24 offerings with explicit November 3 / December 1 source dates, including Anarlog, Cluely, ActivityWatch and Dayflow.
+
+Private-window source proof, actual automatic 24h capture, normal-app audio/ASR, controlled power, real two-Mac/provider, notarized distribution, full parity and current competitor ranking still need work. The old manual soak failed its coverage gate. [Details/TODOs](RECORDING-DETAILS-WIP.md) · [Receipt](../benchmarks/recording-session-transport-v1.json).
+
+
 ## 2026-11-04 — recording metadata reconciles after original erasure
 
 Runtime `58ed3b0` removes the caption-edit requirement after original-only erasure. One bounded operational marker and the existing canonical index drive ordinary admitted export; partial scans, second erasure, restart, cancellation, work quota and policy retry are covered. An actual encrypted-folder control exposed and fixes an audit of an uncited replaced root while keeping retained originals/non-root graphs checked.

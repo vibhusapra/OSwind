@@ -1,0 +1,40 @@
+{
+  "createdUTC": "2026-12-01T11:21:14.201Z",
+  "reportSHA256": "1c7b6a8ffb12ca89cbd4bca8c7332a4233ae9ead277b30bf751ded5a0a79ca4b",
+  "checks": {
+    "vendorCount": 24,
+    "featureCount": 83,
+    "searchDayflow": 1,
+    "searchAnarlog": 1,
+    "searchActivityWatch": 1,
+    "searchCluely": 1,
+    "searchScreenpipe": 1,
+    "copyHandlerIntercepted": true,
+    "desktop": {
+      "viewport": 1600,
+      "document": 1600
+    },
+    "narrow": {
+      "viewport": 390,
+      "document": 390
+    }
+  },
+  "consoleErrors": [],
+  "scope": "Isolated headless report UI/filters/narrow layout. Clipboard write intercepted in-page; host clipboard untouched. Screenshots require separate visual inspection. Not native app interaction. Two exact current screenshots visually inspected via byte equality to inspected outputs.",
+  "screenshots": [
+    {
+      "path": "docs/research/desktop-memory-2026-12-01-desktop-f042.png",
+      "sha256": "71c7333ce44998f0944ca714aabac162b399bd6756852723dde65080d474faec",
+      "bytes": 198410,
+      "manuallyInspected": true,
+      "unchangedFromManuallyInspectedV3": true
+    },
+    {
+      "path": "docs/research/desktop-memory-2026-12-01-narrow-dayflow.png",
+      "sha256": "4bdd32169e07bb0eb49cd24d928694576b9e70b286cf5e3e534afc305ae4ef9e",
+      "bytes": 92439,
+      "manuallyInspected": true,
+      "unchangedFromManuallyInspectedV3": true
+    }
+  ]
+}
