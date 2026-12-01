@@ -426,3 +426,23 @@ jobs:
             ${{ runner.temp }}/oswind-recording-names/originals/
           include-hidden-files: true
           if-no-files-found: ignore
+
+  browser-privacy:
+    runs-on: macos-26
+    env:
+      OSWIND_BROWSER_PRIVACY_FILTER: 'OSwindCoreTests\.AccessibilityCoordinatorTests|OSwindCoreTests\.AccessibilityReaderTests|OSwindCoreTests\.AccessibilityTextCaptureTests|OSwindCoreTests\.AudioPrivacyTests|OSwindCoreTests\.BrowserAppleEventCodecTests|OSwindCoreTests\.BrowserCapturePrivacyTests|OSwindCoreTests\.BrowserPrivacyContextTests|OSwindCoreTests\.BrowserWindowPrivacyTests|OSwindCoreTests\.ClipboardContextTests|OSwindCoreTests\.PrivacyAndIntegrationTests|OSwindCoreTests\.ReplayContextMonitorTests|OSwindCoreTests\.SnapshotAdmissionTests|OSwindCoreTests\.SnapshotDisplayPrivacyTests|OSwindCoreTests\.TextObservationCaptureTests|OSwindCoreTests\.VisualRecordingTests'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check live browser capture admission without device permissions
+        run: |
+          mkdir -p "$RUNNER_TEMP/oswind-browser-privacy"
+          swift test --jobs 4 --filter "$OSWIND_BROWSER_PRIVACY_FILTER" 2>&1 | tee "$RUNNER_TEMP/oswind-browser-privacy/debug.log"
+      - name: Check browser capture admission with Thread Sanitizer
+        run: swift test --sanitize=thread --jobs 4 --filter "$OSWIND_BROWSER_PRIVACY_FILTER" 2>&1 | tee "$RUNNER_TEMP/oswind-browser-privacy/tsan.log"
+      - name: Retain browser privacy software diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-privacy-software-evidence
+          path: ${{ runner.temp }}/oswind-browser-privacy/*.log
+          if-no-files-found: ignore

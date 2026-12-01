@@ -92,7 +92,7 @@ import Vision
             let candidates=content.windows.filter {$0.owningApplication?.processID==context.pid && $0.windowLayer==0 && $0.frame.width>100 && $0.frame.height>100}
             guard let selected=FocusedWindowBinding.select(candidates.map {CaptureWindowDescriptor(frame:$0.frame,title:$0.title)},context:context) else {onStatus("Replay waiting for an unambiguous focused window");return}
             let window=candidates[selected]
-            guard settings.privacy.exclusion(app:context.bundle,title:window.title ?? context.title,url:context.url,isBrowser:context.browser)==nil else {return}
+            guard context.captureExclusion(policy:settings.privacy,title:window.title ?? context.title,windowID:window.windowID)==nil else {return}
             let source=try ReplayScreenSource(filter:SCContentFilter(desktopIndependentWindow:window),maximumDimension:settings.profile.maxDimension,interval:interval)
             let notify=onMemory
             let writer=VisualChunkRecorder(store:store,embedder:embedder,gate:gate,onMemory:{memory in await notify(memory)})
@@ -109,16 +109,18 @@ import Vision
                 do {
                     for try await frame in source.frames {
                         try Task.checkCancellation()
-                        guard let self,self.generation==token,let before=await self.eligible(),Self.key(before)==key else {break}
+                        guard let self,self.generation==token,let before=await self.eligible(),Self.key(before)==key,before.captureExclusion(policy:policy,windowID:window.windowID)==nil else {break}
                         guard self.generation==token,!self.stopped else {break}
                         let extracted=try await Task.detached(priority:.utility) {
                             try VisualOCR.regions(frame.buffer)
                         }.value
                         try Task.checkCancellation()
-                        guard self.generation==token,let after=await self.eligible(),Self.key(after)==key else {break}
+                        guard self.generation==token,let after=await self.eligible(),Self.key(after)==key,after.captureExclusion(policy:policy,windowID:window.windowID)==nil else {break}
                         guard self.generation==token,!self.stopped else {break}
                         let text=extracted.map(\.text).joined(separator:"\n")+(before.accessibilityText.isEmpty ? "":"\n\n"+before.accessibilityText)
-                        let input=ReplayFrameInput(buffer:frame.buffer,time:frame.time,capturedAt:frame.capturedAt,app:before.app,bundle:before.bundle,title:before.title,url:before.url,display:display,text:text,regions:extracted,secure:before.secure,browser:before.browser)
+                        var input=ReplayFrameInput(buffer:frame.buffer,time:frame.time,capturedAt:frame.capturedAt,app:before.app,bundle:before.bundle,title:before.title,url:before.url,display:display,text:text,regions:extracted,secure:before.secure,browser:before.browser)
+                        input.processID = after.pid;input.processLaunchedAt = after.processLaunchedAt
+                        input.windowBounds = after.bounds;input.browserPrivacy = after.browserPrivacy;input.windowID = window.windowID
                         try await writer.append(input,privacy:policy,interval:interval)
                     }
                     if let self,self.generation==token {self.retire()}

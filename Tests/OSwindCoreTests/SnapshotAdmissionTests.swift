@@ -18,7 +18,11 @@ private final class SnapshotRecognitionGate:@unchecked Sendable {
     func release(){condition.lock();released=true;condition.broadcast();condition.unlock()}
 }
 @MainActor private final class SnapshotWorld {
-    var context:WindowContext?=WindowContext(app:"Fixture Browser",bundle:"org.fixture.chrome",pid:8123,title:"Owned public page",url:"https://example.org/page",accessibilityText:"Owned accessible text",secure:false,bounds:CGRect(x:0,y:0,width:480,height:300))
+    private var storedContext:WindowContext?=WindowContext(app:"Fixture Browser",bundle:"com.google.Chrome",pid:8123,title:"Owned public page",url:"https://example.org/page",accessibilityText:"Owned accessible text",secure:false,bounds:CGRect(x:0,y:0,width:480,height:300))
+    var context:WindowContext? {
+        get { OwnedBrowserContext.refreshed(storedContext) }
+        set { storedContext = newValue }
+    }
     var locked=false,permitted=true,captured=0
 }
 @MainActor final class SnapshotAdmissionTests:XCTestCase {
@@ -36,6 +40,7 @@ private final class SnapshotRecognitionGate:@unchecked Sendable {
     }
     private func environment(_ world:SnapshotWorld,frame:SnapshotCaptureFrame)->SnapshotCaptureEnvironment {
         var environment=SnapshotCaptureEnvironment();environment.locked={world.locked};environment.permitted={world.permitted};environment.context={_ in world.context};environment.identityCurrent={context,_ in world.context.map {context.pid==$0.pid && context.bundle==$0.bundle} ?? false}
+        var frame = frame;frame.windowID = OwnedBrowserContext.windowID
         environment.frames={_,_ in [frame]};environment.recognize={_ in [.init(text:"Owned screen region",x:0.1,y:0.2,width:0.5,height:0.1)]}
         return environment
     }
@@ -96,7 +101,7 @@ private final class SnapshotRecognitionGate:@unchecked Sendable {
         let world=SnapshotWorld(),bitmap=try image();var environment=environment(world,frame:.init(display:"owned",title:"Owned",capture:{XCTFail("Display scope widened to window pixels");return bitmap}));environment.context={_ in XCTFail("Scope rejection reached context");return world.context}
         var settings=AppSettings();settings.allDisplays=true;settings.snapshotRegions.selectedDisplays=[]
         let controller=CaptureController(store:store,embedder:LocalEmbedder(),settings:settings,snapshots:environment)
-        await controller.captureOnce(manual:true,targetBundleID:"org.fixture.chrome");try assertEmpty(controller);XCTAssertTrue(controller.status.contains("focused-window mode"))
+        await controller.captureOnce(manual:true,targetBundleID:"com.google.Chrome");try assertEmpty(controller);XCTAssertTrue(controller.status.contains("focused-window mode"))
         do {try await controller.captureReplay(seconds:1);XCTFail("Display scope widened to replay")}catch {XCTAssertTrue(error.localizedDescription.contains("focused-window mode"))}
     }
     func testInvalidAreaBlocksFocusedSnapshotAndReplayBeforeContextOrDevices() async throws {

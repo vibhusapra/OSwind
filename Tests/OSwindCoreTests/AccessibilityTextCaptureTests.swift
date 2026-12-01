@@ -5,7 +5,11 @@ import AppKit
 @MainActor private final class TextCaptureWorld {
     var locked=false,permitted=true,idle=0.0,reads=0
     var targets=[String?]()
-    var context:WindowContext?=WindowContext(app:"Owned browser",bundle:"org.oswind.fixture.chrome",pid:8123,title:"Owned page",url:"https://example.org/page",accessibilityText:"Maya owns the Friday release checklist.",secure:false,bounds:CGRect(x:10,y:20,width:600,height:400))
+    private var storedContext:WindowContext?=WindowContext(app:"Owned browser",bundle:"com.google.Chrome",pid:8123,title:"Owned page",url:"https://example.org/page",accessibilityText:"Maya owns the Friday release checklist.",secure:false,bounds:CGRect(x:10,y:20,width:600,height:400))
+    var context:WindowContext? {
+        get { OwnedBrowserContext.refreshed(storedContext) }
+        set { storedContext = newValue }
+    }
     func environment()->SnapshotCaptureEnvironment {
         var e=SnapshotCaptureEnvironment()
         e.locked={self.locked};e.accessibilityPermitted={self.permitted};e.idleSeconds={self.idle}

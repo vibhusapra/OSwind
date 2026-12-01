@@ -17,6 +17,17 @@ struct ReplayFrameInput:@unchecked Sendable {
     var regions:[TextRegion]
     var secure=false
     var browser=false
+    var processID:Int32 = 0
+    var processLaunchedAt:Date? = nil
+    var windowBounds:CGRect? = nil
+    var windowID:UInt32? = nil
+    var browserPrivacy:BrowserPrivacyEvidence = .unknown(.unsupported)
+    func captureExclusion(policy:PrivacyPolicy)->String? {
+        var context = WindowContext(app:app,bundle:bundle,pid:processID,title:title,url:url,accessibilityText:"",secure:secure,bounds:windowBounds)
+        context.processLaunchedAt = processLaunchedAt;context.browserPrivacy = browserPrivacy
+        if (browser || context.browser),policy.requireBrowserPrivacyProof,windowID == nil {return "Browser capture window unavailable"}
+        return context.captureExclusion(policy:policy,windowID:windowID,browser:browser)
+    }
     var contextKey:String {[bundle,title,url ?? "",display].joined(separator:"\u{0}")}
 }
 actor VisualChunkRecorder {
@@ -59,7 +70,7 @@ actor VisualChunkRecorder {
         await acquire();defer {release()}
         try Task.checkCancellation();guard !closed else {return}
         guard frame.time.isFinite,frame.capturedAt.timeIntervalSinceReferenceDate.isFinite,interval.isFinite,interval>=0.25,interval<=45 else {throw OSwindError.invalid("Invalid replay clock")}
-        if frame.secure || privacy.exclusion(app:frame.bundle,title:frame.title,url:frame.url,isBrowser:frame.browser) != nil {try await finishCurrent(endAt:frame.time);return}
+        if frame.secure || frame.captureExclusion(policy:privacy) != nil {try await finishCurrent(endAt:frame.time);return}
         let clean=privacy.sanitize(frame.text),title=privacy.sanitize(frame.title),url=privacy.sanitize(frame.url ?? "")
         let rawAllowed=privacy.retainImages && !clean.redacted && !title.redacted && !url.redacted && !frame.regions.contains {privacy.sanitize($0.text).redacted}
         guard rawAllowed else {

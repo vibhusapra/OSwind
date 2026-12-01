@@ -9,7 +9,27 @@ public struct PrivacyPolicy: Codable, Equatable, Sendable {
     public var retentionDays = 30
     public var maxStorageGB = 20
     public var requireBrowserContext = true
+    public var requireBrowserPrivacyProof = true
     public init() {}
+    private enum CodingKeys: String, CodingKey {
+        case excludedApps, excludedDomains, excludedTitles, redactSecrets, retainImages
+        case retentionDays, maxStorageGB, requireBrowserContext, requireBrowserPrivacyProof
+    }
+    public init(from decoder: Decoder) throws {
+        self.init()
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        excludedApps = try values.decode([String].self, forKey: .excludedApps)
+        excludedDomains = try values.decode([String].self, forKey: .excludedDomains)
+        excludedTitles = try values.decode([String].self, forKey: .excludedTitles)
+        redactSecrets = try values.decode(Bool.self, forKey: .redactSecrets)
+        retainImages = try values.decode(Bool.self, forKey: .retainImages)
+        retentionDays = try values.decode(Int.self, forKey: .retentionDays)
+        maxStorageGB = try values.decode(Int.self, forKey: .maxStorageGB)
+        requireBrowserContext = try values.decode(Bool.self, forKey: .requireBrowserContext)
+        if values.contains(.requireBrowserPrivacyProof) {
+            requireBrowserPrivacyProof = try values.decode(Bool.self, forKey: .requireBrowserPrivacyProof)
+        }
+    }
     private static func hostKey(_ value:String)->String {
         value.lowercased().trimmingCharacters(in:CharacterSet(charactersIn:"."))
     }

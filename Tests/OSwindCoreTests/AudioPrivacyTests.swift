@@ -43,6 +43,20 @@ private struct OwnedAudioBackend:NativeSpeechBackend {
         var left=count
         while left>0 {let size=min(left,AudioAccumulator.maximumCallbackSamples);sink.add(Array(repeating:Float(0.05),count:size));left-=size}
     }
+    func testUnknownAndKnownPrivateBrowserContextsNeverAcquireAudioHardware() async throws {
+        for privateMode in [false,true] {
+            var context = ownedAudioContext(bundle:"com.google.Chrome")
+            context.title = "Authored meeting";context.url = "https://owned.invalid/"
+            context.bounds = CGRect(x:22,y:52,width:1200,height:900)
+            context.processLaunchedAt = Date(timeIntervalSince1970:100)
+            if privateMode {context.browserPrivacy = .privateWindow(.init(pid:context.pid,bundle:context.bundle,launchedAt:context.processLaunchedAt!))}
+            let observed = context,f = try fixture(context:{observed})
+            await f.audio.start()
+            XCTAssertEqual(f.capture.starts,0);XCTAssertFalse(f.audio.running)
+            XCTAssertTrue(wavFiles(f.root).isEmpty);XCTAssertEqual(try f.store.stats(includeDiskUsage:false).count,0)
+            try await cleanup(f)
+        }
+    }
     func testExcludedApplicationLaunchStopsSystemCaptureThroughInjectedPublisher() async throws {
         let launches=PassthroughSubject<String,Never>(),f=try fixture(launches:launches.eraseToAnyPublisher())
         await f.audio.start();let sink=try XCTUnwrap(f.capture.sink)

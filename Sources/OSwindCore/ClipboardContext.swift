@@ -50,7 +50,7 @@ public struct ClipboardTextDraft:Sendable {
         guard context.pid>0,!context.secure,!context.bundle.isEmpty,context.bundle.utf8.count<=512,context.app.utf8.count<=512,
               !context.title.isEmpty,context.title.utf8.count<=16384,(context.url?.utf8.count ?? 0)<=8192,
               context.bundle != "com.oswind.desktop",context.bundle != "com.oswind.desktop.demo",
-              policy.exclusion(app:context.bundle,title:context.title,url:context.url,isBrowser:context.browser)==nil else {throw ClipboardObservationSkip("Foreground clipboard context is unavailable, protected or excluded")}
+              context.captureExclusion(policy:policy)==nil else {throw ClipboardObservationSkip("Foreground clipboard context is unavailable, protected or excluded")}
     }
     public init(snapshot:ClipboardTextSnapshot,before:WindowContext,after:WindowContext,sessionID:String,at date:Date,elapsedSeconds:Double,policy:PrivacyPolicy)throws {
         try Self.admittedTypes(snapshot.types,itemCount:snapshot.itemCount)

@@ -15,8 +15,11 @@ public struct WindowContext: Sendable {
     public var accessibilityText: String
     public var secure: Bool
     public var bounds: CGRect? = nil
+    var processLaunchedAt: Date? = nil
+    var declaredBrowserRole = false
+    var browserPrivacy: BrowserPrivacyEvidence = .unknown(.unsupported)
     public static func isBrowser(bundle:String)->Bool { ["safari", "chrome", "firefox", "arc", "brave", "edge", "vivaldi", "orion"].contains { bundle.lowercased().contains($0) } }
-    public var browser: Bool {Self.isBrowser(bundle:bundle)}
+    public var browser: Bool {declaredBrowserRole || Self.isBrowser(bundle:bundle)}
 }
 public enum SessionState {
     public static var locked: Bool {
@@ -152,12 +155,12 @@ public struct CaptureMetrics: Sendable {
     private func snapshotCurrent(token:UUID,manual:Bool)->Bool {
         !Task.isCancelled && epoch==token && (running || manual) && !suspended && !snapshots.locked() && snapshots.permitted()
     }
-    private func snapshotContext(_ original:WindowContext,token:UUID,manual:Bool,target:String?) async -> WindowContext? {
+    private func snapshotContext(_ original:WindowContext,token:UUID,manual:Bool,target:String?,windowID:UInt32?=nil) async -> WindowContext? {
         guard snapshotCurrent(token:token,manual:manual) else {return nil}
         let now=await readSnapshotContext(target)
         guard snapshotCurrent(token:token,manual:manual) else {return nil}
         guard let now,SnapshotContextBinding.matches(original,now),snapshots.identityCurrent(now,target),
-              settings.privacy.exclusion(app:now.bundle,title:now.title,url:now.url,isBrowser:now.browser)==nil else {
+              now.captureExclusion(policy:settings.privacy,windowID:windowID)==nil else {
             metrics.excluded+=1;status="Context changed · snapshot discarded";return nil
         }
         return now
@@ -183,16 +186,19 @@ public struct CaptureMetrics: Sendable {
         guard let context=initial,snapshots.identityCurrent(context,targetBundleID) else {status="Application context unavailable or busy";return}
         if context.bundle=="com.oswind.desktop" || context.bundle==Bundle.main.bundleIdentifier {status="OSwind window · skipped";return}
         if context.secure {metrics.excluded+=1;status="Protected text field · skipped";return}
-        if let reason=settings.privacy.exclusion(app:context.bundle,title:context.title,url:context.url,isBrowser:context.browser) {metrics.excluded+=1;status=reason;return}
+        if let reason=context.captureExclusion(policy:settings.privacy) {metrics.excluded+=1;status=reason;return}
         do {
             let frames=try await snapshots.frames(settings,context)
             if frames.isEmpty {if epoch==token {status="Waiting for an eligible capture source"};return}
             for frame in frames {
-                guard await snapshotContext(context,token:token,manual:manual,target:targetBundleID) != nil else {return}
+                if context.browser, settings.privacy.requireBrowserPrivacyProof, !settings.allDisplays, frame.windowID == nil {
+                    metrics.excluded += 1;status = "Browser capture window unavailable · snapshot discarded";return
+                }
+                guard await snapshotContext(context,token:token,manual:manual,target:targetBundleID,windowID:frame.windowID) != nil else {return}
                 let image=try await frame.capture()
-                guard await snapshotContext(context,token:token,manual:manual,target:targetBundleID) != nil else {return}
+                guard await snapshotContext(context,token:token,manual:manual,target:targetBundleID,windowID:frame.windowID) != nil else {return}
                 guard try await frame.privacyStillMasked() else {metrics.excluded+=1;status="Source privacy changed · snapshot discarded";return}
-                guard var captured=await snapshotContext(context,token:token,manual:manual,target:targetBundleID) else {return}
+                guard var captured=await snapshotContext(context,token:token,manual:manual,target:targetBundleID,windowID:frame.windowID) else {return}
                 if !frame.includeAccessibilityText {captured.accessibilityText=""}
                 let pixels=Self.fingerprint(image)
                 if !manual,let old=fingerprints[frame.display],Self.difference(old,pixels)<2.0 {metrics.unchanged+=1;status="Unchanged · skipped";continue}
@@ -219,7 +225,7 @@ public struct CaptureMetrics: Sendable {
                 let prepared=try await withTaskCancellationHandler {try await worker.value} onCancel:{worker.cancel()}
                 defer {prepared.2?.release()}
                 guard try await frame.privacyStillMasked() else {metrics.excluded+=1;status="Source privacy changed · snapshot discarded";return}
-                guard await snapshotContext(context,token:token,manual:manual,target:targetBundleID) != nil else {return}
+                guard await snapshotContext(context,token:token,manual:manual,target:targetBundleID,windowID:frame.windowID) != nil else {return}
                 var memory=prepared.0;memory.timestamp=begin
                 var imageTree:BackupFileTree?,written:String?,admitted=false
                 defer {if !admitted,let written {try? imageTree?.remove(written)}}
@@ -282,7 +288,7 @@ public struct CaptureMetrics: Sendable {
             guard let context=initial,snapshots.identityCurrent(context,targetBundleID) else {status="Application context unavailable or busy";return}
             guard context.bundle != "com.oswind.desktop",context.bundle != Bundle.main.bundleIdentifier else {status="OSwind window · skipped";return}
             guard !context.secure else {metrics.excluded+=1;status="Protected text field · skipped";return}
-            if let reason=configuration.privacy.exclusion(app:context.bundle,title:context.title,url:context.url,isBrowser:context.browser) {metrics.excluded+=1;status=reason;return}
+            if let reason=context.captureExclusion(policy:configuration.privacy) {metrics.excluded+=1;status=reason;return}
             let previous=lastTextCapture,embedding=snapshots.textEmbedding
             let cadence=configuration.profile.effectiveInterval(lowPower:ProcessInfo.processInfo.isLowPowerModeEnabled,thermalLimited:ProcessInfo.processInfo.thermalState == .serious || ProcessInfo.processInfo.thermalState == .critical,idleSeconds:0) ?? 20
             let gapLimit=min(TextObservationSpan.maximumGap,max(10,cadence*2.5))
@@ -304,7 +310,7 @@ public struct CaptureMetrics: Sendable {
             let latest=await readSnapshotContext(targetBundleID)
             guard textCurrent(token:token,manual:manual) else {return}
             guard let latest,SnapshotContextBinding.matches(context,latest),snapshots.identityCurrent(latest,targetBundleID),
-                  configuration.privacy.exclusion(app:latest.bundle,title:latest.title,url:latest.url,isBrowser:latest.browser)==nil else {metrics.excluded+=1;status="Context changed · text discarded";return}
+                  latest.captureExclusion(policy:configuration.privacy)==nil else {metrics.excluded+=1;status="Context changed · text discarded";return}
             let proposed=prepared.memory,commitPermitted=snapshots.textCommitPermitted
             let commit=Task.detached(priority:.utility) {
                 let admitted:Memory=try gate.commit {

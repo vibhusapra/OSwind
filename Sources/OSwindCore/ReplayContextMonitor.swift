@@ -49,14 +49,14 @@ import ApplicationServices
         guard available,let context,environment.identityCurrent(context,target),
               !context.secure,context.bundle != Bundle.main.bundleIdentifier,
               context.bundle != "com.oswind.desktop",
-              policy.exclusion(app:context.bundle,title:context.title,url:context.url,isBrowser:context.browser)==nil else {return nil}
+              context.captureExclusion(policy:policy)==nil else {return nil}
         return context
     }
     func cancel(){reads.cancel();bindings.cancel()}
     private static func bindingKey(_ context:WindowContext)->String {
-        [String(context.pid),context.bundle,context.title,context.bounds.map {NSStringFromRect($0)} ?? ""].joined(separator:"\u{0}")
+        [String(context.pid),context.bundle,context.processLaunchedAt.map {String($0.timeIntervalSince1970)} ?? "",context.title,context.bounds.map {NSStringFromRect($0)} ?? ""].joined(separator:"\u{0}")
     }
     static func key(_ context:WindowContext)->String {
-        [String(context.pid),context.bundle,context.title,context.url ?? "",context.bounds.map {NSStringFromRect($0)} ?? ""].joined(separator:"\u{0}")
+        [String(context.pid),context.bundle,context.processLaunchedAt.map {String($0.timeIntervalSince1970)} ?? "",context.title,context.url ?? "",context.bounds.map {NSStringFromRect($0)} ?? ""].joined(separator:"\u{0}")
     }
 }
