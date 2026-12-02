@@ -1,5 +1,9 @@
 # OSwind delivery ledger
 
+## 2026-12-02 — WIP: complete technical question transfer, unchanged profiles
+
+The complete17,405-document /506-question /1,395-label CQADupStack webmasters comparison is running through the unchanged normal6de app. Apple ordinary import/index/1,518 attempts are in progress; Qwen native backup/restore/index and1,518 attempts follow only after independent Apple review. Ten offline harness contracts and900-attempt legacy SciFact replay pass;89,944 full returned source bodies are checked. No target tuning, comparative score or new app change is claimed. [Selection, source retrieval and remaining work](TECHNICAL-RETRIEVAL-WIP.md).
+
 ## 2026-12-02 — trace the complete index; reject an unsupported batch increase
 
 The unchanged normal6de app indexes5,183 public sources in a fresh owned clone. The complete loopback trace has1,623 HTTP requests/541 embedding calls/5,899 inputs; all5,183 source vectors/5,183 manifests/715 passage vectors, original source bodies and all34 app files pass independent checks. Observed process138.057s includes119.824s upstream embedding calls and129.898s all upstream HTTP; buffering observer/caches/host are uncontrolled. No earlier-run speedup or energy claim.

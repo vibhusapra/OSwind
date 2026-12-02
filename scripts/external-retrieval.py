@@ -19,6 +19,10 @@ import time
 
 MODES = ("keyword", "hybrid", "semantic")
 KS = (1, 5, 10, 20, 100)
+DATASETS = {
+    "scifact-test": ("BEIR SciFact test", 5183, 1109, 300, "scifact-"),
+    "cqadupstack-webmasters-test": ("BEIR CQADupStack webmasters test", 17405, 506, 506, "cqa-webmasters-"),
+}
 
 
 def digest(path):
@@ -115,8 +119,9 @@ def bundle_files(cli):
 def prepare(args):
     corpus, queries = records(args.corpus), records(args.queries)
     qrels = labels(args.qrels, corpus, queries)
-    if (len(corpus), len(queries), len(qrels)) != (5183, 1109, 300):
-        raise ValueError("This protocol requires the complete BEIR SciFact corpus and test split")
+    dataset, corpus_count, query_count, labeled_count, prefix = DATASETS[args.dataset]
+    if (len(corpus), len(queries), len(qrels)) != (corpus_count, query_count, labeled_count):
+        raise ValueError("This protocol requires the complete " + dataset + " corpus and query/label split")
     app, files = bundle_files(args.oswind)
     if digest(args.oswind) != args.expected_cli_sha256:
         raise ValueError("CLI does not match its declared qualified package")
@@ -128,15 +133,15 @@ def prepare(args):
     for identity, item in sorted(corpus.items(), key=lambda x: int(x[0])):
         if not isinstance(item.get("text"), str) or not isinstance(item.get("title"), str):
             raise ValueError("Invalid corpus title/text")
-        memories.append(dict(id="scifact-" + identity, timestamp="2001-01-01T00:00:00Z", kind="note", app="", bundleID="", title=item["title"], text=item["text"], regions=[], favorite=False, tags=[]))
+        memories.append(dict(id=prefix + identity, timestamp="2001-01-01T00:00:00Z", kind="note", app="", bundleID="", title=item["title"], text=item["text"], regions=[], favorite=False, tags=[]))
     write(out / "import.json", memories)
-    protocol = dict(dataset="BEIR SciFact test", corpus=len(corpus), queries=len(qrels), relevancePairs=sum(map(len, qrels.values())), modes=MODES, k=KS,
+    protocol = dict(dataset=dataset, datasetKey=args.dataset, nativeIDPrefix=prefix, corpus=len(corpus), queries=len(qrels), relevancePairs=sum(map(len, qrels.values())), modes=MODES, k=KS,
                     runnerSHA256=digest(__file__),
                     publicCorpusExact=args.public_corpus_exact,
                     cli=str(Path(args.oswind).resolve()), cliSHA256=digest(args.oswind), app=str(app), appFiles=files,
                     inputs={p.name: digest(p) for p in out.iterdir() if p.is_file()},
-                    procedure="Ordinary JSON import; verify complete exported original title/text. PublicCorpusExact explicitly disables redactSecrets only in a fresh isolated public-corpus root; otherwise defaults apply. Explicit Apple reindex before all searches. Fixed timestamp and empty app/bundle fields for all abstracts. Original title and abstract stay in separate native fields. Literal query content avoids desktop scope/Boolean syntax. Top100 preview/details; rotate mode order by query; all300 labels and all three modes, no selection or tuning. A failed process contributes an empty ranking and remains counted. Changed/unknown source payloads invalidate qualification.",
-                    limits="Independent public scientific-abstract retrieval, not natural desktop history, medical advice, answer faithfulness, capture, controlled timing/power, competitor or whole-product ranking. No generation or judge model.")
+                    procedure="Ordinary JSON import; verify complete exported original title/text. PublicCorpusExact explicitly disables redactSecrets only in a fresh isolated public-corpus root; otherwise defaults apply. Explicit Apple reindex before all searches. Fixed timestamp and empty app/bundle fields for all abstracts. Original title and abstract stay in separate native fields. Literal query content avoids desktop scope/Boolean syntax. Top100 preview/details; rotate mode order by query; all published labels and all three modes, no selection or tuning. A failed process contributes an empty ranking and remains counted. Changed/unknown source payloads invalidate qualification.",
+                    limits="Independent public relevance retrieval, not natural desktop history, medical advice, answer faithfulness, capture, controlled timing/power, competitor or whole-product ranking. No generation or judge model.")
     write(out / "protocol.json", protocol)
     print(json.dumps({"prepared": str(out), "protocolSHA256": digest(out / "protocol.json"), "corpus": len(corpus), "queries": len(qrels)}))
 
@@ -236,7 +241,7 @@ def run(args):
                 source = actual.get(memory["id"])
                 if source is None or memory.get("title") != source["title"] or not math.isfinite(hit["score"]):
                     raise ValueError("Unexpected returned source or score")
-                returned.append(memory["id"].removeprefix("scifact-"))
+                returned.append(memory["id"].removeprefix(protocol.get("nativeIDPrefix", "scifact-")))
             rankings[mode][identity] = returned
             for warning in response["warnings"]:
                 warnings[mode + ":" + warning] += 1
@@ -268,6 +273,7 @@ def main():
     p = sub.add_parser("prepare")
     for name in ("corpus", "queries", "qrels", "source-receipt", "oswind", "expected-cli-sha256", "output"):
         p.add_argument("--" + name, required=True)
+    p.add_argument("--dataset", choices=DATASETS, default="scifact-test", help="Require the complete declared corpus and published split; defaults to the original SciFact protocol")
     p.add_argument("--public-corpus-exact", action="store_true", help="Disable secret-pattern redaction only in the newly created public benchmark root; app defaults remain unchanged")
     p = sub.add_parser("run")
     p.add_argument("--prepared", required=True)

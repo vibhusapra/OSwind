@@ -6,6 +6,9 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import argparse
+import contextlib
+import io
 
 spec = importlib.util.spec_from_file_location("external_retrieval", Path(__file__).with_name("external-retrieval.py"))
 subject = importlib.util.module_from_spec(spec)
@@ -67,6 +70,28 @@ class RelevanceContracts(unittest.TestCase):
         for labels in ({}, {"q": {}}, {"q": {"unknown": 1}}, {"q": {"a": 0}}, {"q": {"a": True}}):
             with self.subTest(labels=labels), self.assertRaises(ValueError):
                 subject.score(labels, {q: [] for q in labels}, {"a"})
+
+    def test_complete_technical_domain_preparation_preserves_ids_and_original_fields(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);corpus=root/"corpus.jsonl";queries=root/"queries.jsonl";qrels=root/"qrels.tsv"
+            # Full declared cardinalities, tiny authored source bodies; no download/model.
+            corpus.write_text("".join(json.dumps({"_id":str(i),"title":"Owned title "+str(i),"text":"Original body "+str(i)})+"\n" for i in range(17405)))
+            queries.write_text("".join(json.dumps({"_id":str(i),"title":"","text":"Owned question "+str(i)})+"\n" for i in range(506)))
+            qrels.write_text("query-id\tcorpus-id\tscore\n"+"".join(f"{i}\t{i}\t1\n" for i in range(506)))
+            source=root/"source.json";source.write_text('{"authored":true}')
+            cli=root/"Owned.app/Contents/MacOS/oswindctl";cli.parent.mkdir(parents=True);cli.write_text("Authored pin only; never executed")
+            args=argparse.Namespace(corpus=str(corpus),queries=str(queries),qrels=str(qrels),source_receipt=str(source),oswind=str(cli),expected_cli_sha256=subject.digest(cli),output=str(root/"prepared"),public_corpus_exact=False,dataset="cqadupstack-webmasters-test")
+            with contextlib.redirect_stdout(io.StringIO()):subject.prepare(args)
+            plan=json.loads((root/"prepared/protocol.json").read_text());memories=json.loads((root/"prepared/import.json").read_text())
+            self.assertEqual((plan["corpus"],plan["queries"]),(17405,506));self.assertEqual(plan["nativeIDPrefix"],"cqa-webmasters-")
+            self.assertEqual(memories[0]["id"],"cqa-webmasters-0");self.assertEqual(memories[-1]["id"],"cqa-webmasters-17404")
+            for i,memory in enumerate(memories):
+                self.assertEqual((memory["title"],memory["text"]),("Owned title "+str(i),"Original body "+str(i)))
+            self.assertFalse(plan["publicCorpusExact"])
+            # Omitting a source must reject before creating a prepared output.
+            corpus.write_text("\n".join(corpus.read_text().splitlines()[:-1])+"\n");args.output=str(root/"missing-source")
+            with self.assertRaises(ValueError):subject.prepare(args)
+            self.assertFalse((root/"missing-source").exists())
 
     def test_duplicate_corpus_and_bad_qrels_are_rejected(self):
         with tempfile.TemporaryDirectory() as root:
