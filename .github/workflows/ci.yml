@@ -382,6 +382,10 @@ jobs:
         run: python3 scripts/test-external-retrieval.py
       - name: Verify Unicode OCR scoring and complete authored corpus offline
         run: python3 scripts/test-multilingual-ocr.py
+      - name: Verify retained selected-model desktop capture qualification offline
+        run: |
+          python3 -m zipfile -e benchmarks/selected-model-capture-raw-v1.zip "$RUNNER_TEMP/oswind-selected-capture"
+          python3 scripts/review-selected-model-capture.py "$RUNNER_TEMP/oswind-selected-capture"
       - name: Verify independent entity scorer and admission without corpus downloads
         run: |
           python3 scripts/entity_quality.py

@@ -38,7 +38,7 @@ public struct CaptureMetrics: Sendable {
     @Published public private(set) var metrics = CaptureMetrics()
     public var settings: AppSettings {
         didSet {
-            guard settings.profile != oldValue.profile || settings.visualCaptureMode != oldValue.visualCaptureMode || settings.allDisplays != oldValue.allDisplays || settings.snapshotRegions != oldValue.snapshotRegions || settings.privacy != oldValue.privacy else {return}
+            guard settings.profile != oldValue.profile || settings.visualCaptureMode != oldValue.visualCaptureMode || settings.allDisplays != oldValue.allDisplays || settings.snapshotRegions != oldValue.snapshotRegions || settings.privacy != oldValue.privacy else {replay?.settings=settings;return}
             if settings.snapshotRegions != oldValue.snapshotRegions {fingerprints.removeAll()}
             epoch=UUID(); replayGate.invalidate();replayGate=ReplayCommitGate()
             cancelSnapshotWork()
@@ -202,7 +202,7 @@ public struct CaptureMetrics: Sendable {
                 if !frame.includeAccessibilityText {captured.accessibilityText=""}
                 let pixels=Self.fingerprint(image)
                 if !manual,let old=fingerprints[frame.display],Self.difference(old,pixels)<2.0 {metrics.unchanged+=1;status="Unchanged · skipped";continue}
-                let policy=settings.privacy,quality=settings.profile.jpegQuality,recognize=snapshots.recognize,localEmbedder=embedder,mediaStore=store,title=frame.title,display=frame.display
+                let configuration=settings,policy=settings.privacy,quality=settings.profile.jpegQuality,recognize=snapshots.recognize,localEmbedder=embedder,mediaStore=store,title=frame.title,display=frame.display
                 let worker=Task.detached(priority:.utility) {() throws -> (Memory,Data?,MediaAdmissionLease?) in
                     try Task.checkCancellation();let regions=try recognize(image);try Task.checkCancellation()
                     let ocr=regions.map(\.text).joined(separator:"\n"),text=policy.sanitize(ocr+(captured.accessibilityText.isEmpty ? "":"\n\n"+captured.accessibilityText))
@@ -218,7 +218,9 @@ public struct CaptureMetrics: Sendable {
                         guard CGImageDestinationFinalize(output),bytes.length<=64*1024*1024 else {throw OSwindError.unavailable("Cannot encode a bounded screenshot")}
                         data=bytes as Data;try Task.checkCancellation();lease=try mediaStore.mediaWriteLease()
                     }
-                    memory.embedding=localEmbedder.embed(memory.searchableText);memory.embeddingModel=memory.embedding==nil ? nil:localEmbedder.modelID
+                    if configuration.search.provider == .apple {
+                        memory.embedding=localEmbedder.embed(memory.searchableText);memory.embeddingModel=memory.embedding==nil ? nil:localEmbedder.modelID
+                    }
                     do {try Task.checkCancellation();return (memory,data,lease)} catch {lease?.release();throw error}
                 }
                 snapshotWorker=worker;defer {snapshotWorker=nil}
@@ -244,7 +246,7 @@ public struct CaptureMetrics: Sendable {
                 fingerprints[frame.display]=pixels;metrics.saved+=1
                 let saved=memory,passageStore=store
                 var pending:String?
-                if settings.search.indexOnLowPower || !ProcessInfo.processInfo.isLowPowerModeEnabled {
+                if configuration.search.provider == .apple && (settings.search.indexOnLowPower || !ProcessInfo.processInfo.isLowPowerModeEnabled) {
                     let indexing=Task.detached(priority:.utility) {try passageStore.indexApplePassages(saved,embedder:localEmbedder)}
                     snapshotPassages=indexing;defer {snapshotPassages=nil}
                     do {try await withTaskCancellationHandler {try await indexing.value} onCancel:{indexing.cancel()}}
@@ -300,7 +302,9 @@ public struct CaptureMetrics: Sendable {
                 if continuation==nil {
                     if !manual {memory.textObservation=TextObservationSpan()}
                     try memory.textObservation?.validated(for:memory)
-                    memory.embedding=try embedding(memory.searchableText,localEmbedder);memory.embeddingModel=memory.embedding==nil ? nil:localEmbedder.modelID
+                    if configuration.search.provider == .apple {
+                        memory.embedding=try embedding(memory.searchableText,localEmbedder);memory.embeddingModel=memory.embedding==nil ? nil:localEmbedder.modelID
+                    }
                 }
                 try Task.checkCancellation();return PreparedTextObservation(memory:memory,digest:digest,binding:binding,continuation:continuation)
             }
@@ -331,7 +335,7 @@ public struct CaptureMetrics: Sendable {
             }
             if prepared.continuation != nil {metrics.lastLatencyMS=Date().timeIntervalSince(start)*1000;status="Observed unchanged text · \(memory.textObservation?.samples ?? 1) samples";onObservation?(memory);return}
             var pending:String?
-            if settings.search.indexOnLowPower || !ProcessInfo.processInfo.isLowPowerModeEnabled {
+            if configuration.search.provider == .apple && (settings.search.indexOnLowPower || !ProcessInfo.processInfo.isLowPowerModeEnabled) {
                 let indexing=Task.detached(priority:.utility) {try sourceStore.indexApplePassages(memory,embedder:localEmbedder)}
                 snapshotPassages=indexing;defer {snapshotPassages=nil}
                 do {try await withTaskCancellationHandler {try await indexing.value} onCancel:{indexing.cancel()}}catch {pending=error.localizedDescription}

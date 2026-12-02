@@ -1,0 +1,78 @@
+{
+  "html": "docs/desktop-memory-landscape-2026-12-02.html",
+  "sha256": "30cf030aa6b8ad0c693125d228a2873c1a52b5a543226ed17f43804c892b5671",
+  "sourceSHA256": "edfe859e220c2d7027cb59627dbe4859fedd2febe94e8159cf55a35fe5a15888",
+  "results": [
+    {
+      "name": "desktop",
+      "width": 1600,
+      "height": 1100,
+      "products": 24,
+      "requirements": 83,
+      "allFamiliesAndAcceptanceFiltersVerified": true,
+      "screenshots": [
+        {
+          "path": "docs/assets/selected-model-capture/desktop-overview.png",
+          "sha256": "97b6c489119efd0d9b05b1799f3d79b8820dfb9f3b70bf763318419b46b4e3fb"
+        },
+        {
+          "path": "docs/assets/selected-model-capture/desktop-plan.png",
+          "sha256": "48ff02678a3cae1dd102384bf805fddf3775343662657da18ac9d7de1749a13f"
+        },
+        {
+          "path": "docs/assets/selected-model-capture/desktop-requirement-F003.png",
+          "sha256": "79ec91f7347e5af378c10a62fbc901d670a5dec9903dc8e17b71e07563124f3f"
+        },
+        {
+          "path": "docs/assets/selected-model-capture/desktop-requirement-F015.png",
+          "sha256": "f7b64f824b2254c10331e73b811ce1af498b2ff0c9cc031cc825b8cb6ecefeb4"
+        },
+        {
+          "path": "docs/assets/selected-model-capture/desktop-requirement-F077.png",
+          "sha256": "56d8d620f2460c77c948501faf5f3707e8e18304ac75777caed10c7708e96840"
+        }
+      ],
+      "errors": [],
+      "runtimeNetworkRequests": [],
+      "horizontalOverflow": false
+    },
+    {
+      "name": "narrow",
+      "width": 390,
+      "height": 1000,
+      "products": 24,
+      "requirements": 83,
+      "allFamiliesAndAcceptanceFiltersVerified": true,
+      "screenshots": [
+        {
+          "path": "docs/assets/selected-model-capture/narrow-overview.png",
+          "sha256": "157433ffbe8db8400e48c38ed07448e286fb47fc0738c828c556fc5b6af28c75"
+        },
+        {
+          "path": "docs/assets/selected-model-capture/narrow-plan.png",
+          "sha256": "f2d6469ceed8a6a674c11f44b328f2bcfc03ce80bc5309289105dbe1cb6bc2ce"
+        },
+        {
+          "path": "docs/assets/selected-model-capture/narrow-requirement-F003.png",
+          "sha256": "de313033fc53c469602fd4338f8ad95ae6bd45c2896243b0b358742d8c5ed1e1"
+        },
+        {
+          "path": "docs/assets/selected-model-capture/narrow-requirement-F015.png",
+          "sha256": "04a57815da739b1c7ff19a12d937980c80e1c8f904e05eb9aff3f41708ce75d1"
+        },
+        {
+          "path": "docs/assets/selected-model-capture/narrow-requirement-F077.png",
+          "sha256": "e1e142d748d60e2b79ab35f9c36e686ff3581142e9a0626e1f15c6a3541fc653"
+        },
+        {
+          "path": "docs/assets/selected-model-capture/narrow-requirement-F077-tail.png",
+          "sha256": "7ee1437e364ff8d805f59534e86f0c569ad3690824f99d42ec6daa94e8e1d547"
+        }
+      ],
+      "errors": [],
+      "runtimeNetworkRequests": [],
+      "horizontalOverflow": false
+    }
+  ],
+  "scope": "Standalone report two-layout/filter/source-text/empty-state/requirement-expansion checks. Source research is documentation, not competitor execution or price checkout."
+}

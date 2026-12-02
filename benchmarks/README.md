@@ -1,5 +1,8 @@
 # Benchmark protocol and results
 
+[Selected-model desktop capture](selected-model-capture-v1.json): snapshot/text/replay skip unused eager Apple work under Ollama; provider changes preserve replay clips, and missing Apple parents receive catch-up. Owned media/lifecycle tests and twelve authored real Apple/Qwen capture-to-index cases run in each focused build. [Behavior, reproduction and open gates](../docs/SELECTED-MODEL-CAPTURE.md).
+
+
 [Complete authored multilingual OCR](multilingual-ocr-qualification-v1.json):105cases/99distinct images,30native identifiers plus unsupported/mixed controls,10extra native/image/snapshot/BGRA layouts. Final Debug/optimized/TSan each2collector methods pass, zero skips/failures/races and identical per-case metrics. Supported90cases have83visible-exact/82space-aware-exact. A proposed row sort is rejected after a genuine column regression; production/defaults unchanged. Independent Unicode/layout readers, eight contracts/five negative controls/one positive and fresh1302-file archive/report reproduction pass. Native collection is distinct from accuracy; no natural-desktop/GPU/power/vendor claim. [Interactive image/text review](../docs/multilingual-ocr-review.html).
 
 [Actual hosted-appearance renderer](recording-render-appearance-v1.json): test-only lifecycle barrier; delayed actual content fails once without it, all3methods pass each Debug/optimized/TSan with zero skips/failures/races. All42original build images match inspected goldens; three new control images separately inspected. Full native/guard success and separate hosted guard failure retained with queued remaining work. No production/full-v0 or historical-cause claim. [Procedure](../docs/RECORDING-HOSTED-APPEARANCE.md).

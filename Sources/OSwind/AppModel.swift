@@ -173,7 +173,7 @@ import EventKit
     private var housekeeping: Timer?
     private var housekeepingRequested=false
     @Published private(set) var housekeepingActive=false
-    init(root selectedRoot: URL? = nil, startServices: Bool = true, localEmbedder:LocalEmbedder = LocalEmbedder(),nativeModelSetup:NativeModelSetupModel?=nil,localModelSetup:LocalModelLibraryModel?=nil,visualSetup:VisualModelSetupModel?=nil,piiSetup:PIIModelSetupModel?=nil,preparedStore:MemoryStore?=nil,drafting:ContextualDraftModel?=nil,meetingsSetup:((MemoryStore,AppSettings)->MeetingsModel)?=nil,toolsSetup:((MemoryStore,AppSettings)->MCPToolsModel)?=nil,clipboardSetup:((MemoryStore,AppSettings)->ClipboardContextModel)?=nil,voiceSetup:((MemoryStore,AppSettings,ContextualDraftModel)->VoiceTypingModel)?=nil,workflowSetup:((MemoryStore,AppSettings)->WorkflowModel)?=nil,personalSyncSetup:((MemoryStore)->PersonalSyncModel)?=nil,audioSetup:((MemoryStore,LocalEmbedder,AppSettings)->AudioController)?=nil,recordingsLocked:@escaping ()->Bool={SessionState.locked},recordingCalendarProvider:MeetingCalendarProvider?=nil) throws {
+    init(root selectedRoot: URL? = nil, startServices: Bool = true, localEmbedder:LocalEmbedder = LocalEmbedder(),nativeModelSetup:NativeModelSetupModel?=nil,localModelSetup:LocalModelLibraryModel?=nil,visualSetup:VisualModelSetupModel?=nil,piiSetup:PIIModelSetupModel?=nil,preparedStore:MemoryStore?=nil,drafting:ContextualDraftModel?=nil,meetingsSetup:((MemoryStore,AppSettings)->MeetingsModel)?=nil,toolsSetup:((MemoryStore,AppSettings)->MCPToolsModel)?=nil,clipboardSetup:((MemoryStore,AppSettings)->ClipboardContextModel)?=nil,voiceSetup:((MemoryStore,AppSettings,ContextualDraftModel)->VoiceTypingModel)?=nil,workflowSetup:((MemoryStore,AppSettings)->WorkflowModel)?=nil,personalSyncSetup:((MemoryStore)->PersonalSyncModel)?=nil,captureSetup:((MemoryStore,LocalEmbedder,AppSettings)->CaptureController)?=nil,audioSetup:((MemoryStore,LocalEmbedder,AppSettings)->AudioController)?=nil,recordingsLocked:@escaping ()->Bool={SessionState.locked},recordingCalendarProvider:MeetingCalendarProvider?=nil) throws {
         self.embedder=localEmbedder
         self.recordingCalendarProvider=recordingCalendarProvider
         self.drafting=drafting ?? ContextualDraftModel()
@@ -192,7 +192,7 @@ import EventKit
         }else {store = try MemoryStore(root:root)}
         let loaded = AppSettings.load(root:root)
         settings = loaded
-        capture = CaptureController(store:store, embedder:embedder, settings:loaded)
+        capture = captureSetup?(store,embedder,loaded) ?? CaptureController(store:store, embedder:embedder, settings:loaded)
         audio = audioSetup?(store,embedder,loaded) ?? AudioController(store:store, embedder:embedder, settings:loaded)
         entityMemory=EntityMemoryModel(store:store)
         activity=ActivityCalendarModel(store:store)
@@ -825,7 +825,9 @@ import EventKit
         queueVisualIndex(memory)
         refreshStatistics(force:true)
         if refreshing { pendingRefresh = true } else { refresh() }
-        guard settings.search.provider == .ollama || memory.text.utf16.count > 2400 else { return }
+        // An admitted capture can complete after its search provider changes.
+        // Catch up a missing Apple parent as well as Ollama and long sources.
+        guard settings.search.provider == .ollama || memory.embedding == nil || memory.embeddingModel != embedder.modelID || memory.text.utf16.count > 2400 else { return }
         guard settings.search.indexOnLowPower || !ProcessInfo.processInfo.isLowPowerModeEnabled else { indexStatus = "GPU indexing deferred in Low Power Mode; keyword/Apple capture continues"; return }
         if pendingIndex.count >= 64 { indexStatus = "GPU index is behind capture. Rebuild to catch up."; return }
         pendingIndex.removeAll { $0.id == memory.id }; pendingIndex.append(memory)
