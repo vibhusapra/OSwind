@@ -1,5 +1,11 @@
 # OSwind delivery ledger
 
+## 2026-12-02 — actual external OpenRecall components and retained availability failures
+
+Pinned unmodified OpenRecall installation fails Torch/Torchvision resolution. Its original route, in a separate retrieval-only environment with an unused capture-refusal sentinel, returns500 from a384/192vector shape mismatch. Separate unchanged native NLP/DB/cosine components run on MPS across17405originals/506queries/1395labels. Qwen hybrid0.438893 vsMiniLM components0.377733 nDCG@10;139improvements/75regressions/292ties. Independent readers recompute8806930cosines and all3036retained OSwind attempts; four altered evidence sets reject/one positive overlay passes. Two actual public archive parts rejoin and freshly replay offline. Desktop/narrow controls and five visual inspections pass. Initial archive-loop and reader-interpreter invocation errors are retained, corrected without data/inference/product changes.
+
+[Every comparison case](openrecall-retrieval-review.html) · [Exact scope/procedure](OPENRECALL-RETRIEVAL-COMPONENTS.md) · [Receipt and raw archive](../benchmarks/openrecall-retrieval-components-v1.json). MiniLM declares StackExchange training; no decontamination, whole-product/vendor rank, speed/energy or desktop-answer claim. All83states and full-v0 gates remain unchanged. Latest local development app remains97c8572. Hosted5115recording render readiness fails again; its complete log is retained for a separate diagnosis. No executed failure has been blindly retried.
+
 ## 2026-12-02 — import under the selected model; full current suite passes
 
 Runtime97c8572 avoids unused Apple embedding work for saved-Ollama JSON/Limitless imports; default Apple work remains eager. App catch-up/model progress stays separate, CLI reports pending semantic indexing, and a changed saved model refuses before publication. The corrected original control fails exactly two unused-load assertions; initial timestamp/provenance fixture mistakes remain retained.

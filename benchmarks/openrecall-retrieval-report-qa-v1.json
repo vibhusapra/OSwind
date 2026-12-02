@@ -1,0 +1,74 @@
+{
+  "state": "passed",
+  "results": [
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "counts": {
+        "improved": 139,
+        "regressed": 75,
+        "tied": 292,
+        "all": 506
+      },
+      "emptyState": true,
+      "lossOrder": true,
+      "expandedSourceLinks": 31,
+      "overflow": false,
+      "errors": [],
+      "remoteRequests": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "counts": {
+        "improved": 139,
+        "regressed": 75,
+        "tied": 292,
+        "all": 506
+      },
+      "emptyState": true,
+      "lossOrder": true,
+      "expandedSourceLinks": 31,
+      "overflow": false,
+      "errors": [],
+      "remoteRequests": []
+    }
+  ],
+  "screenshots": {
+    "desktop-regressions.png": {
+      "bytes": 121948,
+      "sha256": "15c39f9837f67d6eb320cf2cd9f25af61c56e4795ed2fddb8e260026f53a5c86"
+    },
+    "desktop-top.png": {
+      "bytes": 162158,
+      "sha256": "efd5d926b95e492bf0a02fe4863aa9a177487f00bfe6dba4db97cf27f8932839"
+    },
+    "narrow-expanded.png": {
+      "bytes": 60750,
+      "sha256": "97b40e6d15d06314c214457000583e8c4c7fed4c3abe99a224d023a575fd67e0"
+    },
+    "narrow-regressions.png": {
+      "bytes": 67214,
+      "sha256": "e926361f09f01f5f181c5b0047c61c6faacd6fdfd395b221fa9fd2e5741e7093"
+    },
+    "narrow-top.png": {
+      "bytes": 79583,
+      "sha256": "5ab85eef2b8b745139f8934881338cfdd95c68a6e0c30166c9dec0d2ea29ec69"
+    }
+  },
+  "visualInspections": {
+    "images": [
+      "desktop-regressions.png",
+      "desktop-top.png",
+      "narrow-expanded.png",
+      "narrow-regressions.png",
+      "narrow-top.png"
+    ],
+    "state": "All five opened and visually inspected; desktop/narrow hierarchy, filtered regressions, expanded source ranks readable; no clipped content or overlaps observed."
+  },
+  "reportSHA256": "0a9f84bac29fb8cfbcebd459d11657c74be146c429efcd478bf91b8ec89b8322"
+}
