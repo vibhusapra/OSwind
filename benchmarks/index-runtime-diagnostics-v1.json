@@ -1,0 +1,224 @@
+{
+  "format": "OSwind native-index-runtime-diagnostics v1",
+  "checkedDate": "2026-12-02",
+  "productChange": false,
+  "runtimeSourceCommit": "6de51f71a72dd08d971dfede688c94ab22f6b93a",
+  "nativeProfile": {
+    "state": "completed-functional-profile",
+    "sourceCount": 5183,
+    "indexed": 5183,
+    "passageManifests": 5183,
+    "appAndOriginalSourcesUnchanged": true,
+    "modelDigestStable": true,
+    "indexProcess": {
+      "argv": [
+        "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-local-search-setup-6de51f7/OSwind.app/Contents/MacOS/oswindctl",
+        "--data",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/indexing-runtime-profile-full-v1/owned-library",
+        "reindex",
+        "--provider",
+        "ollama",
+        "--model",
+        "qwen3-embedding:0.6b",
+        "--use-model"
+      ],
+      "exitCode": 0,
+      "seconds": 138.05674516689032,
+      "stdoutSHA256": "863112a3c8cdcbd40187a26af2d405781007e98e636e1eb0f167ef61bd2b2877",
+      "stderrSHA256": "040f60635a1a0996e054729b7dc9dabcbdcfe2274dd5a1589e5696f3ecc074ca"
+    },
+    "importProcess": {
+      "notRun": true,
+      "scope": "Read-only cloned original Apple baseline; import excluded from this profile."
+    },
+    "requestCount": 1623,
+    "embeddingRequests": 541,
+    "embeddingInputCount": 5899,
+    "upstreamEmbeddingSeconds": 119.82401878503151,
+    "upstreamAllRequestSeconds": 129.89793000859208,
+    "scope": "Proxy observes method, byte counts, public input hashes, dimensions and runtime metrics. It buffers unmodified responses and adds overhead; not direct-versus-proxy performance, battery/power, natural desktop or competitor evidence. One functional profile with warm/cache/background state retained, not controlled repeated timing. Public-corpus exact redaction exception applies only to this fresh owned root."
+  },
+  "independentNativeReview": {
+    "state": "independently-reviewed-functional-profile",
+    "actualAppFilesReverified": true,
+    "originalSources": 5183,
+    "sourceVectors": 5183,
+    "passageVectors": 715,
+    "allVectorDimensionsAndNormsVerified": 5898,
+    "expectedEmbeddingCallsIndependentlyReconstructed": 541,
+    "expectedInputsIndependentlyReconstructed": 5899,
+    "allPublicInputHashesAndNativePassageRangesVerified": true,
+    "requestTimingTotalsRecomputed": true,
+    "resultSHA256": "fa64f25b4ddefa7d1a39af6f8c20c85ad0d332dab763d7e7d657e2b9d2cfeb4b",
+    "scope": "Reader imports no profiling driver and does not trust its request/input totals. Exact corpus, source rows, all source/passage vectors/ranges, independently reconstructed inputs/API order, model tag observations, timing arithmetic checked; actual app files checked only when --app is supplied. One buffered-proxy functional trace; not causal speedup, controlled repeated timing, per-operation GPU profiling or energy/product/competitor ranking."
+  },
+  "batchReview": {
+    "state": "independently-reviewed-exploratory-batches",
+    "runs": [
+      {
+        "run": 0,
+        "batchSize": 16,
+        "seconds": 80.1868814160116
+      },
+      {
+        "run": 1,
+        "batchSize": 32,
+        "seconds": 49.25176304206252
+      },
+      {
+        "run": 2,
+        "batchSize": 32,
+        "seconds": 48.7083088750951
+      },
+      {
+        "run": 3,
+        "batchSize": 16,
+        "seconds": 48.34845891711302
+      },
+      {
+        "run": 4,
+        "batchSize": 32,
+        "seconds": 73.46494845789857
+      },
+      {
+        "run": 5,
+        "batchSize": 16,
+        "seconds": 23.31981954094954
+      },
+      {
+        "run": 6,
+        "batchSize": 16,
+        "seconds": 11.324283333029598
+      },
+      {
+        "run": 7,
+        "batchSize": 32,
+        "seconds": 11.437152459053323
+      }
+    ],
+    "medianSeconds": {
+      "16": 35.83413922903128,
+      "32": 48.98003595857881
+    },
+    "fourRunBlockMedians": [
+      {
+        "16": 64.26767016656231,
+        "32": 48.98003595857881
+      },
+      {
+        "16": 17.322051436989568,
+        "32": 42.45105045847595
+      }
+    ],
+    "vectorsChecked": 4096,
+    "dimensions": 1024,
+    "minimumCosineVersusFirstTrial": 1.0,
+    "maximumAbsoluteCoordinateDelta": 0.0,
+    "numericalGatePass": true,
+    "timingGatePass": false,
+    "productDecision": "Keep original source batch budget; timing direction is inconsistent between counterbalanced blocks. No performance improvement established.",
+    "limits": "One Mac, warm runtime, serialized requests, uncontrolled host/cache/thermal state. API-only, not end-to-end indexing, cancellation, power, natural desktop, answer quality or competitor ranking. Raw vectors retained to assess batch-dependent numerical drift."
+  },
+  "portableControls": {
+    "controls": [
+      {
+        "name": "unmodified-copy",
+        "kind": "portable-native",
+        "expectedAccepted": true,
+        "exitCode": 0,
+        "accepted": true
+      },
+      {
+        "name": "changed-aggregate",
+        "kind": "portable-native",
+        "expectedAccepted": false,
+        "exitCode": 1,
+        "accepted": false
+      },
+      {
+        "name": "missing-request",
+        "kind": "portable-native",
+        "expectedAccepted": false,
+        "exitCode": 1,
+        "accepted": false
+      },
+      {
+        "name": "changed-input-hash",
+        "kind": "portable-native",
+        "expectedAccepted": false,
+        "exitCode": 1,
+        "accepted": false
+      },
+      {
+        "name": "changed-declared-model",
+        "kind": "portable-native",
+        "expectedAccepted": false,
+        "exitCode": 1,
+        "accepted": false
+      },
+      {
+        "name": "changed-corpus-with-new-hash",
+        "kind": "portable-native",
+        "expectedAccepted": false,
+        "exitCode": 1,
+        "accepted": false
+      },
+      {
+        "name": "native-extra-source",
+        "kind": "portable-native",
+        "expectedAccepted": false,
+        "exitCode": 1,
+        "accepted": false
+      },
+      {
+        "name": "batch-median",
+        "kind": "portable-batches",
+        "expectedAccepted": false,
+        "exitCode": 1,
+        "accepted": false
+      },
+      {
+        "name": "batch-missing-event",
+        "kind": "portable-batches",
+        "expectedAccepted": false,
+        "exitCode": 1,
+        "accepted": false
+      },
+      {
+        "name": "batch-nonfinite-vector",
+        "kind": "portable-batches",
+        "expectedAccepted": false,
+        "exitCode": 1,
+        "accepted": false
+      }
+    ],
+    "rejected": 9,
+    "positive": 2,
+    "withoutAppExplicitlyUnverified": true,
+    "scope": "Fresh portable-reader admission checks, including six retained owned native controls and three new batch controls. No model requests or original database mutation."
+  },
+  "archive": {
+    "archive": "benchmarks/index-runtime-diagnostics-raw-v1.tar.xz",
+    "bytes": 46216336,
+    "sha256": "46ba07028edbf2ee4217727963e5068acdf96b8cbb4abaa64b23ea3981a7baa5",
+    "files": 77,
+    "scanMatches": 0,
+    "compressionSeconds": 14.83232166711241,
+    "roundTripAllFileHashes": true,
+    "freshOfflineReadersPassed": 2
+  },
+  "readers": {
+    "review-index-runtime-profile.py": "755307650ce25ec7fa102035ad9c38e2101393e9c47e844739418800bfd54ae8",
+    "review-embedding-batch-study.py": "7935e2afa254819756f867a0772b45ca278223a64235300c337a2642cd9accfd"
+  },
+  "decision": "Keep the existing 16-source rebuild budget. No model/default/query change or new app package. The second block reverses the first block timing direction.",
+  "limits": [
+    "One buffered-proxy native functional trace, not a controlled speedup or per-operation GPU/power result.",
+    "Eight API-only exploratory runs use repeated fixed public texts; host, cache, sleep and thermal conditions are uncontrolled.",
+    "Decision gate saved after first three aggregate durations but before vector inspection and later durations; not a blinded confirmatory study.",
+    "Server-reported model digest checked; earlier weight-blob checks not repeated here.",
+    "Raw executable binaries excluded; offline reader explicitly reports whether actual package files were reverified.",
+    "Full-v0, all-day capture/energy, physical permission/audio, two-Mac/provider, notarized distribution and competitor ranking remain unqualified."
+  ],
+  "featureStatesChanged": false
+}
