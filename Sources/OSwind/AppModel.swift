@@ -9,7 +9,7 @@ import EventKit
 @MainActor final class AppModel: ObservableObject {
     let store: MemoryStore
     let drafting:ContextualDraftModel
-    let embedder = LocalEmbedder()
+    let embedder:LocalEmbedder
     let capture: CaptureController
     let audio: AudioController
     let entityMemory:EntityMemoryModel
@@ -173,7 +173,8 @@ import EventKit
     private var housekeeping: Timer?
     private var housekeepingRequested=false
     @Published private(set) var housekeepingActive=false
-    init(root selectedRoot: URL? = nil, startServices: Bool = true, nativeModelSetup:NativeModelSetupModel?=nil,localModelSetup:LocalModelLibraryModel?=nil,visualSetup:VisualModelSetupModel?=nil,piiSetup:PIIModelSetupModel?=nil,preparedStore:MemoryStore?=nil,drafting:ContextualDraftModel?=nil,meetingsSetup:((MemoryStore,AppSettings)->MeetingsModel)?=nil,toolsSetup:((MemoryStore,AppSettings)->MCPToolsModel)?=nil,clipboardSetup:((MemoryStore,AppSettings)->ClipboardContextModel)?=nil,voiceSetup:((MemoryStore,AppSettings,ContextualDraftModel)->VoiceTypingModel)?=nil,workflowSetup:((MemoryStore,AppSettings)->WorkflowModel)?=nil,personalSyncSetup:((MemoryStore)->PersonalSyncModel)?=nil,audioSetup:((MemoryStore,LocalEmbedder,AppSettings)->AudioController)?=nil,recordingsLocked:@escaping ()->Bool={SessionState.locked},recordingCalendarProvider:MeetingCalendarProvider?=nil) throws {
+    init(root selectedRoot: URL? = nil, startServices: Bool = true, localEmbedder:LocalEmbedder = LocalEmbedder(),nativeModelSetup:NativeModelSetupModel?=nil,localModelSetup:LocalModelLibraryModel?=nil,visualSetup:VisualModelSetupModel?=nil,piiSetup:PIIModelSetupModel?=nil,preparedStore:MemoryStore?=nil,drafting:ContextualDraftModel?=nil,meetingsSetup:((MemoryStore,AppSettings)->MeetingsModel)?=nil,toolsSetup:((MemoryStore,AppSettings)->MCPToolsModel)?=nil,clipboardSetup:((MemoryStore,AppSettings)->ClipboardContextModel)?=nil,voiceSetup:((MemoryStore,AppSettings,ContextualDraftModel)->VoiceTypingModel)?=nil,workflowSetup:((MemoryStore,AppSettings)->WorkflowModel)?=nil,personalSyncSetup:((MemoryStore)->PersonalSyncModel)?=nil,audioSetup:((MemoryStore,LocalEmbedder,AppSettings)->AudioController)?=nil,recordingsLocked:@escaping ()->Bool={SessionState.locked},recordingCalendarProvider:MeetingCalendarProvider?=nil) throws {
+        self.embedder=localEmbedder
         self.recordingCalendarProvider=recordingCalendarProvider
         self.drafting=drafting ?? ContextualDraftModel()
         nativeModels=nativeModelSetup ?? NativeModelSetupModel()
@@ -1187,13 +1188,18 @@ import EventKit
     // The observer is an internal test seam; production callers leave it nil.
     func importJSONFile(_ url:URL,limitlessAPI:Bool=false,observeWorker:(@Sendable (JSONImportPhase)throws->Void)?=nil,scannerFactory:@escaping @Sendable (PIIImportConfiguration) async throws->PIIImportScanner = {try await $0.scanner()}) {
         guard libraryWorkAvailable,!libraryWipe.busy,!importingJSON,jsonImportDrainers==0 else {return};importingJSON=true;importStatus=limitlessAPI ? "Importing Limitless text and checking privacy rules…":"Importing sources and checking recap links…"
-        let store=self.store,embedder=self.embedder,policy=settings.privacy,pii=settings.piiImports,generation=libraryOperationGeneration
+        let store=self.store,embedder=self.embedder,policy=settings.privacy,pii=settings.piiImports,search=settings.search,generation=libraryOperationGeneration
         let worker=Task.detached(priority:.utility) {()throws->String in
             try Task.checkCancellation();try observeWorker?(.started);try Task.checkCancellation()
             let activity=try store.mediaWriteLease();defer {activity.release()}
             let snapshot=try LibrarySettingsSnapshot.capture(root:store.root)
             defer {snapshot.release()}
             guard snapshot.settings.privacy==policy,snapshot.settings.piiImports==pii else {throw OSwindError.unavailable("The import's privacy settings no longer match saved settings. Retry with the current privacy settings.")}
+            guard snapshot.settings.search==search else {throw OSwindError.unavailable("Saved search settings changed. Retry the import with the current model selection.")}
+            // Avoid preparing an unused Apple cache before the selected local
+            // model's existing catch-up worker can start.
+            let ingestionEmbedder:LocalEmbedder? = search.provider == .apple ? embedder:nil
+            let modelNotice=search.provider == .ollama ? " Text search is ready; model indexing has separate progress in Models.":""
             try observeWorker?(.settingsCaptured);try Task.checkCancellation()
             func perform(_ scanner:PIIImportScanner?) async throws -> String {
                 func suffix(_ result:PIIImportSummary?)->String {
@@ -1202,14 +1208,14 @@ import EventKit
                 }
                 if limitlessAPI {
                     let result:LimitlessImportResult
-                    if let scanner {result=try await store.importLimitlessAPI(from:url,embedder:embedder,policy:policy,settingsSnapshot:snapshot,admission:activity,scanner:scanner)}
-                    else {result=try store.importLimitlessAPI(from:url,embedder:embedder,policy:policy,settingsSnapshot:snapshot,admission:activity)}
-                    return "Imported \(result.imported) Limitless text notes · \(result.excluded) excluded."+(result.hasMorePages ? " This response has another page; import each saved page to complete the export.":" Only the supplied response was imported.")+suffix(result.learnedPrivacy)
+                    if let scanner {result=try await store.importLimitlessAPI(from:url,embedder:ingestionEmbedder,policy:policy,settingsSnapshot:snapshot,admission:activity,scanner:scanner)}
+                    else {result=try store.importLimitlessAPI(from:url,embedder:ingestionEmbedder,policy:policy,settingsSnapshot:snapshot,admission:activity)}
+                    return "Imported \(result.imported) Limitless text notes · \(result.excluded) excluded."+(result.hasMorePages ? " This response has another page; import each saved page to complete the export.":" Only the supplied response was imported.")+suffix(result.learnedPrivacy)+modelNotice
                 }
                 let result:JSONImportResult
-                if let scanner {result=try await store.importJSONDetailed(from:url,embedder:embedder,policy:policy,settingsSnapshot:snapshot,admission:activity,scanner:scanner)}
-                else {result=try store.importJSONDetailed(from:url,embedder:embedder,policy:policy,settingsSnapshot:snapshot,admission:activity)}
-                return "Imported \(result.imported) records · \(result.excluded) excluded · \(result.skippedLinkedRecaps) linked recaps omitted because an original was excluded, redacted or stale."+suffix(result.learnedPrivacy)
+                if let scanner {result=try await store.importJSONDetailed(from:url,embedder:ingestionEmbedder,policy:policy,settingsSnapshot:snapshot,admission:activity,scanner:scanner)}
+                else {result=try store.importJSONDetailed(from:url,embedder:ingestionEmbedder,policy:policy,settingsSnapshot:snapshot,admission:activity)}
+                return "Imported \(result.imported) records · \(result.excluded) excluded · \(result.skippedLinkedRecaps) linked recaps omitted because an original was excluded, redacted or stale."+suffix(result.learnedPrivacy)+modelNotice
             }
             if pii.enabled {
                 let scanner=try await scannerFactory(pii)
