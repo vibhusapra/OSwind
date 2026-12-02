@@ -1,0 +1,55 @@
+{
+  "dataset": "BEIR SciFact",
+  "corpusRepo": {
+    "repo": "BeIR/scifact",
+    "sha": "b3b5335604bf5ee3c4447671af975ea25143d4f5"
+  },
+  "qrelsRepo": {
+    "repo": "BeIR/scifact-qrels",
+    "sha": "2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029"
+  },
+  "files": {
+    "corpus-00000-of-00001.parquet": {
+      "bytes": 4469916,
+      "sha256": "243324b35f03d82bd6d98a5f575966876e86cad7ce16e5333a35b1b793dc4f45"
+    },
+    "queries-00000-of-00001.parquet": {
+      "bytes": 64982,
+      "sha256": "1c37956c5dc8b810b60302323c24d1a9e79e26411ba8f5ad9d0888642e2a9034"
+    },
+    "corpus.jsonl": {
+      "bytes": 8005290,
+      "sha256": "f4a47c54e01f9dfe7f0cbbcae0e1df17c5a90d6553f3a9d5b1ba32184545b3d8"
+    },
+    "queries.jsonl": {
+      "bytes": 143390,
+      "sha256": "d893cb3883e50906995d70ac86650b034f6231ca2cc4ba93ca75e0fa36b78686"
+    },
+    "test.tsv": {
+      "bytes": 5389,
+      "sha256": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"
+    },
+    "beir-readme.md": {
+      "bytes": 27120,
+      "sha256": "d030c5374d29194e6c23ded13314dc6964b253c137cbcf606765a4222f4bc4e1"
+    },
+    "license-raw-second-route.md": {
+      "bytes": 542,
+      "sha256": "56ee69bc639cbab8f0b2e4b67091ec5e9390aa99a1d65f0a35e4274686c9a806"
+    }
+  },
+  "reader": {
+    "version": "pyarrow21.0.0",
+    "installation": "Python3.12, pinned existing requirements-screenpipe-oracle.txt, --require-hashes --only-binary --no-deps",
+    "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+    "executable": "/Users/vibhusapra/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+  },
+  "upstreamLicense": "AI2 claims/evidence CC BY4.0; abstracts ODC-By1.0; HF card additionally labels its distribution CC BY-SA4.0. Attribution/source notices retained; no legal conclusion about license precedence.",
+  "urls": [
+    "https://github.com/beir-cellar/beir",
+    "https://huggingface.co/datasets/BeIR/scifact",
+    "https://huggingface.co/datasets/BeIR/scifact-qrels",
+    "https://github.com/allenai/scifact/blob/master/LICENSE.md"
+  ],
+  "zipMirrorEquivalenceNotClaimed": "Original UKP ZIP unavailable: urllib disconnect, curlHTTP2 framing error and HTTP1 timeout retained. Mirror file hashes separately verified against pinned primary HF revision metadata."
+}

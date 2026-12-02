@@ -361,6 +361,8 @@ jobs:
         run: python3 scripts/test-prepare-asr-eval.py
       - name: Verify local model setup presets and loopback routing offline
         run: python3 scripts/test-setup-models.py
+      - name: Verify external retrieval relevance and complete-query denominators offline
+        run: python3 scripts/test-external-retrieval.py
       - name: Verify independent entity scorer and admission without corpus downloads
         run: |
           python3 scripts/entity_quality.py
