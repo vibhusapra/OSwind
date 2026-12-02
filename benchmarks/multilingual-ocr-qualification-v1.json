@@ -803,31 +803,31 @@
   "archive": {
     "path": "benchmarks/multilingual-ocr-raw-v1.tar.xz",
     "creation": {
-      "bytes": 11896928,
-      "sha256": "e6f1f94f8ccf296e696fcf33943477df922fa2dc4351a0e56e42bc49b7df7fa5",
-      "files": 1291,
-      "sourceBytes": 58762003,
-      "seconds": 2.946069834055379
+      "bytes": 12055200,
+      "sha256": "58a75c4216725e6a2946aad7c78b601e32a2107a4055514a861c35b68fd9e23d",
+      "files": 1302,
+      "sourceBytes": 59540056,
+      "seconds": 6.891416207887232
     },
     "freshVerification": {
-      "archiveBytes": 11896928,
-      "archiveSHA256": "e6f1f94f8ccf296e696fcf33943477df922fa2dc4351a0e56e42bc49b7df7fa5",
-      "files": 1291,
+      "archiveBytes": 12055200,
+      "archiveSHA256": "58a75c4216725e6a2946aad7c78b601e32a2107a4055514a861c35b68fd9e23d",
+      "files": 1302,
       "everyEntryHashAndSizeMatched": true,
       "fiveNativeMatricesFreshlyScored": true,
       "allThreeFinalMetricGroupsIdentical": true,
       "nativeLayoutReaderPassed": true,
       "rejectedColumnRegressionRetained": true,
       "freshStandaloneReportByteIdentical": true,
-      "reportSHA256": "4506733a7cc1d7c6177899655c83ca9f49faabfd44054ad293e61c073cedf656",
+      "reportSHA256": "3ddb60d9e4427b341ab3cbf54ac1ac0fa6b8d5bd8adbfedc246056395501a408",
       "commonCredentialMarkerMatches": 0,
-      "scope": "Offline extracted original-text/image/geometry/metric/source consistency and exact report reproduction. Actual engine binaries are excluded; no native inference or model process rerun."
+      "scope": "Offline extracted original-text/image/geometry/metric/source consistency and exact report reproduction. Engine binaries excluded; no new native inference."
     }
   },
   "sourcePrograms": {
     "scripts/review-multilingual-ocr.py": "44eb9cb805c102b12e881f53f70cc05c87b3d41d700a97a4a3e0ae1f74a8a477",
     "scripts/review-ocr-layouts.py": "4470ddd4d3746cc81547193bd0959b9d1635acb8f7f174fb36f108ebd9627e0b",
-    "scripts/render-multilingual-ocr.py": "6fb141fda1b6d3da87ba4032f96449e48d60e384b195c1dfcd03a4e5b472ee38",
+    "scripts/render-multilingual-ocr.py": "bf68824d20c366dfbc04abcc268e625f2a678f858a10fbbb7ec98de3e4c32f40",
     "scripts/test-multilingual-ocr.py": "3d9de32b572404638e4586d70a4ed711804dd3cc42de8b65e7b9be27a3e13865"
   },
   "featureStatesChanged": false,
