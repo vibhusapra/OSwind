@@ -1,5 +1,12 @@
 # OSwind delivery ledger
 
+## 2026-12-01 — owner export fixture waits for unrelated peer checkpoints
+
+A real peer note/checkpoint control demonstrates that an active peer can invalidate the cancellation test's whole-fixture storage baseline. The test now joins that peer before taking the snapshot; complete byte equality and actual owner worker/join/store-close checks remain. The exact historical failed account/cause is still unobserved;20 natural repetitions pass, and the failed compile/two invalid setup probes remain retained. **Two methods pass in Debug, optimized and TSan, zero skips/failures/races**. The complete explicitly enabled owned APFS/Keychain peer class passes18 with two rendering-only skips. Test-only change; no app rebuild or feature status change. [Details and limitations](OWNER-EXPORT-STORAGE-QUIESCENCE.md) · [Receipt](../benchmarks/owner-export-storage-quiescence-v1.json).
+
+Prior grouped-citation head `a4bf839` now has all three hosted jobs successful. Initial native3208/3001passed/207skipped/zero failed; recording203/201passed/two skipped; browser Debug/TSan192/191passed/one skipped each; query Debug/TSan92passed each. Actual logs and exact-head independent reviews retained. This does not qualify the newer multipart or fixture heads, and the original media-lock cause/full-v0 gates remain open.
+
+
 
 ## 2026-12-01 — more distant requested evidence within the same budget
 

@@ -1,0 +1,288 @@
+{
+  "format": "oswind-owner-export-storage-quiescence-v1",
+  "comparisonBase": "059975129f5c42166f3b2289e0fd7d4143381271",
+  "productionEquivalence": {
+    "comparisonBase": "059975129f5c42166f3b2289e0fd7d4143381271",
+    "scopes": [
+      "Sources",
+      "Package.swift",
+      "Package.resolved",
+      "ThirdParty",
+      "models",
+      "assets",
+      "scripts/build-app.sh"
+    ],
+    "allProductDependencyModelCatalogAssetsPackagingInputsUnchanged": true,
+    "newNormalAppRebuildRequired": false,
+    "lastQualifiedApp": "/Users/vibhusapra/Documents/OSwind-builds/2026-12-01-multipart-evidence-b239710/OSwind.app",
+    "scope": "Test fixture and diagnostics only. No new product-runtime behavior or delivery claim."
+  },
+  "investigation": {
+    "priorFailure": {
+      "head": "d57b9914423ca4dfac04e4eeaf51ca056154cf9e",
+      "run": 46761734680,
+      "job": 143051818572,
+      "accountChangedNotObserved": true
+    },
+    "controlledEvidence": "Actual peer pause, insert native note, resume, observe delivery checkpoint, join. Only peer delivery bytes change; historical causal attribution remains unproven.",
+    "unsuccessfulProbes": {
+      "controlled-red-debug-v1": "Compile error: await inside XCTest autoclosure; no method executed.",
+      "controlled-red-debug-v2": "Preference update did not change an external checkpoint; setup expectation failed, invalid as a stale-snapshot reproduction.",
+      "controlled-red-debug-v3": "Note inserted but worker retired before checkpoint processing; setup expectation failed, invalid as reproduction.",
+      "controlled-red-debug-v4": "Valid controlled stale-snapshot failure only at final global equality after owner cancellation/join/close."
+    },
+    "redGreenScope": "Test fixture isolation. All-byte storage equality and original worker-gate, busy, no-page, join and store-close checks retained. No product or CI behavior change.",
+    "noPerformanceClaim": "Functional diagnostics only. Native XCTest summary and Python elapsed time disagree; neither is used as a latency, throughput, power or stability score."
+  },
+  "focused": {
+    "green-pair-debug-v1": {
+      "exitCode": 0,
+      "seconds": 8.40379995899275,
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--filter",
+        "OSwindAppTests\\.PeerMembershipAppSessionTests[/.](testCancelledOwnerExportJoinsActualWorkerBeforeLibraryClose|testPeerCheckpointDrainsBeforeCancelledOwnerExportBaseline)"
+      ],
+      "defined": 2,
+      "counts": {
+        "passed": 2,
+        "skipped": 0,
+        "failed": 0
+      },
+      "expectedClasses": [
+        "PeerMembershipAppSessionTests"
+      ],
+      "actualClasses": [
+        "PeerMembershipAppSessionTests"
+      ],
+      "selectionComplete": true,
+      "logSHA256": "47f200e56bf2f9570d5877e707bc6f6342b417304ccb3180cac8f6adbc9c814c",
+      "errors": [],
+      "scope": "Quiescent full-fixture baseline plus controlled real peer checkpoint. Both exact owner cancellation/worker join/store-close methods; all-byte equality remains, no production change.",
+      "qualificationPassed": true
+    },
+    "green-pair-optimized-v1": {
+      "exitCode": 0,
+      "seconds": 228.30260833282955,
+      "command": [
+        "swift",
+        "test",
+        "-c",
+        "release",
+        "--jobs",
+        "2",
+        "--filter",
+        "OSwindAppTests\\.PeerMembershipAppSessionTests[/.](testCancelledOwnerExportJoinsActualWorkerBeforeLibraryClose|testPeerCheckpointDrainsBeforeCancelledOwnerExportBaseline)"
+      ],
+      "defined": 2,
+      "counts": {
+        "passed": 2,
+        "skipped": 0,
+        "failed": 0
+      },
+      "expectedClasses": [
+        "PeerMembershipAppSessionTests"
+      ],
+      "actualClasses": [
+        "PeerMembershipAppSessionTests"
+      ],
+      "selectionComplete": true,
+      "logSHA256": "356d299f2ca51f113cab6fed0689472f66331fd57b53e29f344c7b4a96ae6e8f",
+      "errors": [],
+      "scope": "Quiescent full-fixture baseline plus controlled real peer checkpoint. Both exact owner cancellation/worker join/store-close methods; all-byte equality remains, no production change.",
+      "qualificationPassed": true
+    },
+    "green-pair-tsan-v1": {
+      "exitCode": 0,
+      "seconds": 113.10439358302392,
+      "command": [
+        "swift",
+        "test",
+        "--sanitize=thread",
+        "--jobs",
+        "2",
+        "--filter",
+        "OSwindAppTests\\.PeerMembershipAppSessionTests[/.](testCancelledOwnerExportJoinsActualWorkerBeforeLibraryClose|testPeerCheckpointDrainsBeforeCancelledOwnerExportBaseline)"
+      ],
+      "defined": 2,
+      "counts": {
+        "passed": 2,
+        "skipped": 0,
+        "failed": 0
+      },
+      "expectedClasses": [
+        "PeerMembershipAppSessionTests"
+      ],
+      "actualClasses": [
+        "PeerMembershipAppSessionTests"
+      ],
+      "selectionComplete": true,
+      "logSHA256": "6f15d8915ee8b86683b92c6ba6a7424049be3e638cc0c75f19b70b2f078d7f1c",
+      "errors": [],
+      "scope": "Quiescent full-fixture baseline plus controlled real peer checkpoint. Both exact owner cancellation/worker join/store-close methods; all-byte equality remains, no production change.",
+      "qualificationPassed": true
+    }
+  },
+  "controlledStaleBaselineRed": {
+    "exitCode": 1,
+    "seconds": 7.14354637498036,
+    "command": [
+      "swift",
+      "test",
+      "--jobs",
+      "2",
+      "--filter",
+      "OSwindAppTests\\.PeerMembershipAppSessionTests[/.]testControlledPeerCheckpointExposesStaleOwnerExportBaseline"
+    ],
+    "defined": 1,
+    "counts": {
+      "passed": 0,
+      "skipped": 0,
+      "failed": 1
+    },
+    "expectedClasses": [
+      "PeerMembershipAppSessionTests"
+    ],
+    "actualClasses": [
+      "PeerMembershipAppSessionTests"
+    ],
+    "selectionComplete": true,
+    "logSHA256": "eccebfc568bf4fd2211b567d5892d429513172224e1dc3a6de6e097e5035b87b",
+    "errors": [
+      "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/Tests/OSwindAppTests/OwnerAdditionAppSessionTests.swift:647: error: -[OSwindAppTests.PeerMembershipAppSessionTests testControlledPeerCheckpointExposesStaleOwnerExportBaseline] : XCTAssertTrue failed - Stale whole-fixture snapshot includes a different peer's real checkpoint"
+    ],
+    "scope": "Controlled real other-peer native history checkpoint while actual owner pairing is held. Expected stale whole-fixture equality failure; no production change or private bytes logged.",
+    "qualificationPassed": false
+  },
+  "originalNaturalRepeats": {
+    "completed": true,
+    "repetitions": 20,
+    "actualEngineAndSourceInputsUnchanged": true,
+    "passed": 20,
+    "failed": 0,
+    "scope": "Twenty fresh-process natural-scheduling observations of instrumented original fixture, no production change, quiescence fix, new timeout/budget or assertion relaxation. Passing repetitions do not resolve hosted failure or prove its cause."
+  },
+  "completeOwnedNativePeerDebug": {
+    "exitCode": 0,
+    "seconds": 197.85255616693757,
+    "command": [
+      "swift",
+      "test",
+      "--skip-build",
+      "--jobs",
+      "2",
+      "--filter",
+      "OSwindAppTests\\.PeerMembershipAppSessionTests"
+    ],
+    "defined": 20,
+    "counts": {
+      "passed": 18,
+      "skipped": 2,
+      "failed": 0
+    },
+    "expectedClasses": [
+      "PeerMembershipAppSessionTests"
+    ],
+    "actualClasses": [
+      "PeerMembershipAppSessionTests"
+    ],
+    "selectionComplete": true,
+    "logSHA256": "ba5f834ca1fb234d048de36ee65ac59cddeb963212ea1c15bf8c8ad2e188efb6",
+    "errors": [],
+    "scope": "Quiescent full-fixture baseline plus controlled real peer checkpoint. Complete peer-membership app class, explicitly owned encrypted APFS/generated Keychain variants enabled; raster-only opt-ins omitted. Same Debug engine --skip-build, no production change.",
+    "qualificationPassed": true
+  },
+  "sanitizer": {
+    "logSHA256": "6f15d8915ee8b86683b92c6ba6a7424049be3e638cc0c75f19b70b2f078d7f1c",
+    "raceOrFatalDiagnosticCount": 0,
+    "patterns": [
+      "WARNING: ThreadSanitizer",
+      "ThreadSanitizer: data race",
+      "Sanitizer:DEADLYSIGNAL"
+    ]
+  },
+  "priorGroupedCitationHosted": {
+    "head": "a4bf839909d164aa7fe27d3959bd62ebf54b1273",
+    "run": 46764104198,
+    "allThreeJobsSuccess": true,
+    "native": {
+      "job": 143060077044,
+      "bytes": 11168452,
+      "sha256": "f8f0366a7269a2245a17f7257c12cbf2b05a1db0abfea36687a2114c0c0072ef",
+      "terminalObservations": 3472,
+      "counts": {
+        "passed": 3258,
+        "skipped": 214,
+        "failed": 0
+      },
+      "raceWarnings": 0,
+      "initialWholeSelection": {
+        "defined": 3208,
+        "unique": 3208,
+        "counts": {
+          "passed": 3001,
+          "skipped": 207,
+          "failed": 0
+        }
+      }
+    },
+    "consolidatedSelections": [
+      {
+        "label": "recording",
+        "defined": 203,
+        "counts": {
+          "passed": 201,
+          "skipped": 2,
+          "failed": 0
+        }
+      },
+      {
+        "label": "browser-debug",
+        "defined": 192,
+        "counts": {
+          "passed": 191,
+          "skipped": 1,
+          "failed": 0
+        }
+      },
+      {
+        "label": "query-debug",
+        "defined": 92,
+        "counts": {
+          "passed": 92,
+          "skipped": 0,
+          "failed": 0
+        }
+      },
+      {
+        "label": "browser-tsan",
+        "defined": 192,
+        "counts": {
+          "passed": 191,
+          "skipped": 1,
+          "failed": 0
+        }
+      },
+      {
+        "label": "query-tsan",
+        "defined": 92,
+        "counts": {
+          "passed": 92,
+          "skipped": 0,
+          "failed": 0
+        }
+      }
+    ]
+  },
+  "rawEvidence": {
+    "path": "benchmarks/owner-export-storage-quiescence-raw-v1.zip",
+    "bytes": 6044171,
+    "sha256": "d617ca8dfd198ba787e5dc08490abc0c9c53789b0d4487675edafc1aaa3349ad",
+    "files": 143,
+    "credentialPatternHits": 0
+  },
+  "limits": "Controlled fixture isolation hazard demonstrated, not proof of historical failed account/cause. No product change, app rebuild, current-head hosted pass, latency/energy/ranking or completed-v0 claim. All83 feature statuses unchanged."
+}
