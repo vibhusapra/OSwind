@@ -579,30 +579,38 @@ do {
             try encoded(report)
         case "import-limitless":
             let activity=try store.mediaWriteLease();defer {activity.release()}
-            let snapshot=try LibrarySettingsSnapshot.capture(root:root);defer {snapshot.release()};let policy=snapshot.settings.privacy
+            let snapshot=try LibrarySettingsSnapshot.capture(root:root);defer {snapshot.release()}
+            let ingestionEmbedder:LocalEmbedder? = snapshot.settings.search.provider == .apple ? embedder:nil;let policy=snapshot.settings.privacy
             let pii=try importPIIConfiguration(snapshot.settings.piiImports)
             let json=args.contains("--json");args.removeAll {$0=="--json"};guard args.count==1 else {throw OSwindError.invalid("Use import-limitless PATH [--json]")}
             let path=URL(fileURLWithPath:args[0])
             let report=try await runAsyncCLI(cancellationMessage:"Stopping Limitless text import; identical source IDs are safe to retry if its result is unconfirmed.") {
                 try await withImportPII(pii) {scanner in
-                    if let scanner {return try await store.importLimitlessAPI(from:path,embedder:embedder,policy:policy,settingsSnapshot:snapshot,admission:activity,scanner:scanner)}
-                    return try store.importLimitlessAPI(from:path,embedder:embedder,policy:policy,settingsSnapshot:snapshot,admission:activity)
+                    if let scanner {return try await store.importLimitlessAPI(from:path,embedder:ingestionEmbedder,policy:policy,settingsSnapshot:snapshot,admission:activity,scanner:scanner)}
+                    return try store.importLimitlessAPI(from:path,embedder:ingestionEmbedder,policy:policy,settingsSnapshot:snapshot,admission:activity)
                 }
             }
             if json {try encoded(report)} else {print("Imported \(report.imported) Limitless text notes · \(report.excluded) excluded");if report.hasMorePages {FileHandle.standardError.write(Data("This response has another page. Import each saved page; this is not a complete-account export.\n".utf8))}}
+            if snapshot.settings.search.provider == .ollama {
+                FileHandle.standardError.write(Data("Text search is ready; selected-model semantic indexing is separate. Run reindex for this library.\n".utf8))
+            }
         case "import":
             let activity=try store.mediaWriteLease();defer {activity.release()}
             let snapshot=try LibrarySettingsSnapshot.capture(root:root);defer {snapshot.release()}
+            let ingestionEmbedder:LocalEmbedder? = snapshot.settings.search.provider == .apple ? embedder:nil
             let pii=try importPIIConfiguration(snapshot.settings.piiImports)
             let json=args.contains("--json");args.removeAll {$0=="--json"};guard args.count==1 else {throw OSwindError.invalid("Use import PATH [--json]")}
             let path=URL(fileURLWithPath:args[0])
             let report=try await runAsyncCLI(cancellationMessage:"Stopping JSON import; model and import work are joined before library cleanup.") {
                 try await withImportPII(pii) {scanner in
-                    if let scanner {return try await store.importJSONDetailed(from:path,embedder:embedder,policy:snapshot.settings.privacy,settingsSnapshot:snapshot,admission:activity,scanner:scanner)}
-                    return try store.importJSONDetailed(from:path,embedder:embedder,policy:snapshot.settings.privacy,settingsSnapshot:snapshot,admission:activity)
+                    if let scanner {return try await store.importJSONDetailed(from:path,embedder:ingestionEmbedder,policy:snapshot.settings.privacy,settingsSnapshot:snapshot,admission:activity,scanner:scanner)}
+                    return try store.importJSONDetailed(from:path,embedder:ingestionEmbedder,policy:snapshot.settings.privacy,settingsSnapshot:snapshot,admission:activity)
                 }
             }
             if json {try encoded(report)} else {print(report.imported);if report.excluded>0 || report.skippedLinkedRecaps>0 {FileHandle.standardError.write(Data("Import omitted \(report.excluded) excluded records and \(report.skippedLinkedRecaps) linked recaps with excluded, redacted or stale originals.\n".utf8))}}
+            if snapshot.settings.search.provider == .ollama {
+                FileHandle.standardError.write(Data("Text search is ready; selected-model semantic indexing is separate. Run reindex for this library.\n".utf8))
+            }
         case "capture-replay":
             guard let request=captureRequest,let seconds=request.seconds else {throw OSwindError.invalid("Use capture-replay --seconds 1..120 [--app-bundle ID]")}
             let controller=CaptureController(store:store,embedder:embedder,settings:AppSettings.load(root:root))

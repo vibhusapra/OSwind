@@ -1,5 +1,11 @@
 # OSwind delivery ledger
 
+## 2026-12-02 — import under the selected model; full current suite passes
+
+Runtime97c8572 avoids unused Apple embedding work for saved-Ollama JSON/Limitless imports; default Apple work remains eager. App catch-up/model progress stays separate, CLI reports pending semantic indexing, and a changed saved model refuses before publication. The corrected original control fails exactly two unused-load assertions; initial timestamp/provenance fixture mistakes remain retained.
+
+Full Debug3,230 /3,020passed /210explicit skips /0failed. Focused Debug/optimized/TSan each98passed/two skips/zero failures or races. Actual provider-pair Debug/normal imports preserve source fields/keyword order; normal selected Qwen indexing/semantic reads verify32 authored sources and unchanged payloads/settings. Every34-file normal app/ZIP/signature/canonical product check passes; test-enabled binaries remain separate. A first BLOB receipt collector mistake is retained, corrected before native indexing. All83 feature states/full-v0 gates remain unchanged. [Behavior and delivery](SELECTED-MODEL-IMPORTS.md) · [Qualification/raw archive](../benchmarks/selected-model-imports-v1.json).
+
 ## 2026-12-02 — complete independent technical question transfer
 
 Both unchanged6de profiles complete1,518 attempts on17,405 original documents/506 questions/1,395 labels, zero failures/warnings/fallback. Keyword/Apple hybrid/Qwen hybrid nDCG@10 is0.314124/0.196199/0.438893; Qwen improves172 queries, regresses30 and ties304. All506 keyword orders match. Independent readers verify303,284 full returned bodies and37,326 stored vectors, native originals, long-source coverage and every score. Six altered receipts reject/two positives pass. No model/prompt/fusion/default tuning or competitor/desktop-answer/power ranking claim.

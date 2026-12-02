@@ -1,0 +1,1402 @@
+{
+  "format": "OSwind saved-model JSON/Limitless imports v1",
+  "checkedDate": "2026-12-02",
+  "runtimeSourceCommit": "97c8572c070bbf13737908e9f8cf0a3c6ca1320b",
+  "fullDebug": {
+    "command": [
+      "swift",
+      "test",
+      "--jobs",
+      "2"
+    ],
+    "exitCode": 0,
+    "seconds": 1133.06199604203,
+    "counts": {
+      "passed": 3020,
+      "skipped": 210,
+      "failed": 0
+    },
+    "sourceUnchanged": true,
+    "logSHA256": "279dffb348cce3d323dd53e7d2e1d3f7b4162fc44109a14fd3b1332a65f73e54",
+    "threadSanitizerReports": 0,
+    "complete": true,
+    "scope": "Actual full Debug suite at97c8572; native live opt-ins remain gated, all skips and failures retained. Normal package and optimized/TSan selections remain separate evidence."
+  },
+  "focused": {
+    "debug": {
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--filter",
+        "SelectedModelImportTests|ImportLifecycleModelTests|LimitlessImportModelTests|PIIImportModelTests|RecapModelTests|SourceWriteLifecycleTests|SearchIndexLifecycleTests|ImportPreparationTests|LimitlessImportTests"
+      ],
+      "exitCode": 0,
+      "seconds": 27.327731291996315,
+      "logSHA256": "23eeb2a3341ebbe54bf348e95ee64c3343c27094a4c36f7434f334f8be4fbcff",
+      "scope": "Corrected saved-provider JSON/Limitless import path with original privacy, atomicity, source, cancellation and index lifecycle controls.",
+      "counts": {
+        "passed": 98,
+        "skipped": 2,
+        "failed": 0
+      },
+      "threadSanitizerReports": 0
+    },
+    "optimized": {
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "-c",
+        "release",
+        "--filter",
+        "SelectedModelImportTests|ImportLifecycleModelTests|LimitlessImportModelTests|PIIImportModelTests|RecapModelTests|SourceWriteLifecycleTests|SearchIndexLifecycleTests|ImportPreparationTests|LimitlessImportTests"
+      ],
+      "exitCode": 0,
+      "seconds": 125.79586520907469,
+      "logSHA256": "ac1336b74d48c59e28fc128b7e00a0a933ac8f16c479032a631269cb4104ca7a",
+      "counts": {
+        "passed": 98,
+        "skipped": 2,
+        "failed": 0
+      },
+      "threadSanitizerReports": 0
+    },
+    "tsan": {
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--sanitize=thread",
+        "--filter",
+        "SelectedModelImportTests|ImportLifecycleModelTests|LimitlessImportModelTests|PIIImportModelTests|RecapModelTests|SourceWriteLifecycleTests|SearchIndexLifecycleTests|ImportPreparationTests|LimitlessImportTests"
+      ],
+      "exitCode": 0,
+      "seconds": 140.78706354112364,
+      "logSHA256": "e79f73a1d42ef09d4cf7e23f6ab7fb516a9e2590a528699e768072b157b713bc",
+      "counts": {
+        "passed": 98,
+        "skipped": 2,
+        "failed": 0
+      },
+      "threadSanitizerReports": 0
+    }
+  },
+  "originalControl": {
+    "v1": {
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--filter",
+        "SelectedModelImportTests"
+      ],
+      "exitCode": 1,
+      "seconds": 98.3508246249985,
+      "logSHA256": "29556bcc3b235f948f54c707865f6119debf77ffd6f947560f18e885ee31be43",
+      "scope": "Constructor injection only; original eager Apple JSON/Limitless import behavior unchanged. New actual import control should expose unused model loading."
+    },
+    "v2": {
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--filter",
+        "SelectedModelImportTests"
+      ],
+      "exitCode": 1,
+      "seconds": 5.309819750022143,
+      "logSHA256": "b1d150c8e7baed08608019461453112c6fb1eb75d4e0089917ecf9981811afb5",
+      "scope": "Constructor injection only; original eager Apple JSON/Limitless import behavior unchanged. New actual import control should expose unused model loading."
+    },
+    "qualifiedV3": {
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--filter",
+        "SelectedModelImportTests"
+      ],
+      "exitCode": 1,
+      "seconds": 5.2357752081006765,
+      "logSHA256": "d8257527a0a652edb8a1c19ce7f671bacaa4c8728d09d9ca027cd07577279c5f",
+      "scope": "Constructor injection only; original eager Apple JSON/Limitless import behavior unchanged. New actual import control should expose unused model loading."
+    },
+    "v3FailedMethods": 1,
+    "v3ExpectedUnusedAppleAssertions": 2,
+    "retainedFixtureMistakes": "Missing endTime, then expected provenance; corrected before using the control as qualification."
+  },
+  "nativeDebugProviderPairs": {
+    "state": "completed-native-provider-pair-imports",
+    "cases": {
+      "apple-json": {
+        "exactOriginalFieldsAndKeywordOrderEqual": true,
+        "beforeAppleVectors": 16,
+        "afterAppleVectors": 16,
+        "sources": 16,
+        "selectedOllamaVectorsBeforeAndAfter": 0
+      },
+      "apple-limitless": {
+        "exactOriginalFieldsAndKeywordOrderEqual": true,
+        "beforeAppleVectors": 16,
+        "afterAppleVectors": 16,
+        "sources": 16,
+        "selectedOllamaVectorsBeforeAndAfter": 0
+      },
+      "ollama-json": {
+        "exactOriginalFieldsAndKeywordOrderEqual": true,
+        "beforeAppleVectors": 16,
+        "afterAppleVectors": 0,
+        "sources": 16,
+        "selectedOllamaVectorsBeforeAndAfter": 0
+      },
+      "ollama-limitless": {
+        "exactOriginalFieldsAndKeywordOrderEqual": true,
+        "beforeAppleVectors": 16,
+        "afterAppleVectors": 0,
+        "sources": 16,
+        "selectedOllamaVectorsBeforeAndAfter": 0
+      }
+    },
+    "processes": [
+      {
+        "label": "apple-json-before-config",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/control-v3-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-json-before",
+          "config"
+        ],
+        "exitCode": 0,
+        "seconds": 0.5652490421198308,
+        "stdoutSHA256": "95e01b9b337657e51eb06f6c28057481c21e85b1f3c44f11de665b266aec0961",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-json-before-import",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/control-v3-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-json-before",
+          "import",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/input.json",
+          "--json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.15726891695521772,
+        "stdoutSHA256": "f3f6e452459930578ba1201490fd234d094077eb1a5c651813a8eab546a3ff2f",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-json-before-export",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/control-v3-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-json-before",
+          "export",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-json-before-sources.json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.028435750165954232,
+        "stdoutSHA256": "5536d1057905f067dc47149596065640e5a55942178f97b83e08246fa190eb87",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-json-before-keyword",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/control-v3-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-json-before",
+          "search",
+          "--mode",
+          "keyword",
+          "SkylarkToken"
+        ],
+        "exitCode": 0,
+        "seconds": 0.035402416018769145,
+        "stdoutSHA256": "670f2437e44ed37f465b8d96d36ea53bbb7a43f9b7a98c5980385673404d8a48",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-json-after-config",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/corrected-debug-v2-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-json-after",
+          "config"
+        ],
+        "exitCode": 0,
+        "seconds": 0.5347529579885304,
+        "stdoutSHA256": "95e01b9b337657e51eb06f6c28057481c21e85b1f3c44f11de665b266aec0961",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-json-after-import",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/corrected-debug-v2-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-json-after",
+          "import",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/input.json",
+          "--json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.17008554190397263,
+        "stdoutSHA256": "f3f6e452459930578ba1201490fd234d094077eb1a5c651813a8eab546a3ff2f",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-json-after-export",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/corrected-debug-v2-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-json-after",
+          "export",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-json-after-sources.json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.027861875016242266,
+        "stdoutSHA256": "5536d1057905f067dc47149596065640e5a55942178f97b83e08246fa190eb87",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-json-after-keyword",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/corrected-debug-v2-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-json-after",
+          "search",
+          "--mode",
+          "keyword",
+          "SkylarkToken"
+        ],
+        "exitCode": 0,
+        "seconds": 0.031994333025068045,
+        "stdoutSHA256": "670f2437e44ed37f465b8d96d36ea53bbb7a43f9b7a98c5980385673404d8a48",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-limitless-before-config",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/control-v3-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-limitless-before",
+          "config"
+        ],
+        "exitCode": 0,
+        "seconds": 0.04106833296827972,
+        "stdoutSHA256": "95e01b9b337657e51eb06f6c28057481c21e85b1f3c44f11de665b266aec0961",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-limitless-before-import",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/control-v3-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-limitless-before",
+          "import-limitless",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/limitless.json",
+          "--json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.35121558397077024,
+        "stdoutSHA256": "25e0add895362b8d5b486df560663ccd59b22c4f77183f3b47d444122050d0e5",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-limitless-before-export",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/control-v3-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-limitless-before",
+          "export",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-limitless-before-sources.json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.03340700012631714,
+        "stdoutSHA256": "5536d1057905f067dc47149596065640e5a55942178f97b83e08246fa190eb87",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-limitless-before-keyword",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/control-v3-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-limitless-before",
+          "search",
+          "--mode",
+          "keyword",
+          "SkylarkToken"
+        ],
+        "exitCode": 0,
+        "seconds": 0.038015541853383183,
+        "stdoutSHA256": "f61b781b990abe6059bd190eabf685b7387b58a2d73ad82828439528aa1882bb",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-limitless-after-config",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/corrected-debug-v2-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-limitless-after",
+          "config"
+        ],
+        "exitCode": 0,
+        "seconds": 0.04767291690222919,
+        "stdoutSHA256": "95e01b9b337657e51eb06f6c28057481c21e85b1f3c44f11de665b266aec0961",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-limitless-after-import",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/corrected-debug-v2-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-limitless-after",
+          "import-limitless",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/limitless.json",
+          "--json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.3605061669368297,
+        "stdoutSHA256": "25e0add895362b8d5b486df560663ccd59b22c4f77183f3b47d444122050d0e5",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-limitless-after-export",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/corrected-debug-v2-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-limitless-after",
+          "export",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-limitless-after-sources.json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.035164833068847656,
+        "stdoutSHA256": "5536d1057905f067dc47149596065640e5a55942178f97b83e08246fa190eb87",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-limitless-after-keyword",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/corrected-debug-v2-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/apple-limitless-after",
+          "search",
+          "--mode",
+          "keyword",
+          "SkylarkToken"
+        ],
+        "exitCode": 0,
+        "seconds": 0.04567412496544421,
+        "stdoutSHA256": "f61b781b990abe6059bd190eabf685b7387b58a2d73ad82828439528aa1882bb",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-json-before-config",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/control-v3-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-json-before",
+          "config"
+        ],
+        "exitCode": 0,
+        "seconds": 0.05772491614334285,
+        "stdoutSHA256": "95e01b9b337657e51eb06f6c28057481c21e85b1f3c44f11de665b266aec0961",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-json-before-import",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/control-v3-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-json-before",
+          "import",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/input.json",
+          "--json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.1890173340216279,
+        "stdoutSHA256": "f3f6e452459930578ba1201490fd234d094077eb1a5c651813a8eab546a3ff2f",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-json-before-export",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/control-v3-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-json-before",
+          "export",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-json-before-sources.json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.03537037502974272,
+        "stdoutSHA256": "5536d1057905f067dc47149596065640e5a55942178f97b83e08246fa190eb87",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-json-before-keyword",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/control-v3-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-json-before",
+          "search",
+          "--mode",
+          "keyword",
+          "SkylarkToken"
+        ],
+        "exitCode": 0,
+        "seconds": 0.041988124838098884,
+        "stdoutSHA256": "670f2437e44ed37f465b8d96d36ea53bbb7a43f9b7a98c5980385673404d8a48",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-json-after-config",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/corrected-debug-v2-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-json-after",
+          "config"
+        ],
+        "exitCode": 0,
+        "seconds": 0.05623829108662903,
+        "stdoutSHA256": "95e01b9b337657e51eb06f6c28057481c21e85b1f3c44f11de665b266aec0961",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-json-after-import",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/corrected-debug-v2-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-json-after",
+          "import",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/input.json",
+          "--json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.06177787482738495,
+        "stdoutSHA256": "f3f6e452459930578ba1201490fd234d094077eb1a5c651813a8eab546a3ff2f",
+        "stderrSHA256": "a4951d60b88eca11410dd5e298549b2e961c450312307957144b0bdbeffb0abd"
+      },
+      {
+        "label": "ollama-json-after-export",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/corrected-debug-v2-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-json-after",
+          "export",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-json-after-sources.json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.029188083950430155,
+        "stdoutSHA256": "5536d1057905f067dc47149596065640e5a55942178f97b83e08246fa190eb87",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-json-after-keyword",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/corrected-debug-v2-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-json-after",
+          "search",
+          "--mode",
+          "keyword",
+          "SkylarkToken"
+        ],
+        "exitCode": 0,
+        "seconds": 0.03634758316911757,
+        "stdoutSHA256": "802532c672d84541de876da3272a5122d40009fac49c4b9a188fea5de3ce1b09",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-limitless-before-config",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/control-v3-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-limitless-before",
+          "config"
+        ],
+        "exitCode": 0,
+        "seconds": 0.05602720798924565,
+        "stdoutSHA256": "95e01b9b337657e51eb06f6c28057481c21e85b1f3c44f11de665b266aec0961",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-limitless-before-import",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/control-v3-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-limitless-before",
+          "import-limitless",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/limitless.json",
+          "--json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.3360312080476433,
+        "stdoutSHA256": "25e0add895362b8d5b486df560663ccd59b22c4f77183f3b47d444122050d0e5",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-limitless-before-export",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/control-v3-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-limitless-before",
+          "export",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-limitless-before-sources.json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.03229995793662965,
+        "stdoutSHA256": "5536d1057905f067dc47149596065640e5a55942178f97b83e08246fa190eb87",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-limitless-before-keyword",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/control-v3-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-limitless-before",
+          "search",
+          "--mode",
+          "keyword",
+          "SkylarkToken"
+        ],
+        "exitCode": 0,
+        "seconds": 0.037532334215939045,
+        "stdoutSHA256": "f61b781b990abe6059bd190eabf685b7387b58a2d73ad82828439528aa1882bb",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-limitless-after-config",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/corrected-debug-v2-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-limitless-after",
+          "config"
+        ],
+        "exitCode": 0,
+        "seconds": 0.04555558320134878,
+        "stdoutSHA256": "95e01b9b337657e51eb06f6c28057481c21e85b1f3c44f11de665b266aec0961",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-limitless-after-import",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/corrected-debug-v2-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-limitless-after",
+          "import-limitless",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/limitless.json",
+          "--json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.06480741710402071,
+        "stdoutSHA256": "25e0add895362b8d5b486df560663ccd59b22c4f77183f3b47d444122050d0e5",
+        "stderrSHA256": "a4951d60b88eca11410dd5e298549b2e961c450312307957144b0bdbeffb0abd"
+      },
+      {
+        "label": "ollama-limitless-after-export",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/corrected-debug-v2-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-limitless-after",
+          "export",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-limitless-after-sources.json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.030058458913117647,
+        "stdoutSHA256": "5536d1057905f067dc47149596065640e5a55942178f97b83e08246fa190eb87",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-limitless-after-keyword",
+        "argv": [
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/corrected-debug-v2-engine/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/cli-functional-v1/ollama-limitless-after",
+          "search",
+          "--mode",
+          "keyword",
+          "SkylarkToken"
+        ],
+        "exitCode": 0,
+        "seconds": 0.03567212517373264,
+        "stdoutSHA256": "6410d413b8cd2204b0d6f17ef03cb7f3821f5f9b14f15b70354af7b82afec08e",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "allFrozenEngineFilesUnchanged": true,
+    "scope": "Eight actual Debug CLI imports preserve all16 source fields/keyword orders per case. Only selected-Ollama imports stop generating Apple caches; neither version builds Qwen vectors during import. Actual selected-model completion is a separate gate. Timings are not a controlled performance, energy or whole-product result."
+  },
+  "normalProviderPairs": {
+    "state": "completed-native-provider-pair-imports",
+    "cases": {
+      "apple-json": {
+        "exactOriginalFieldsAndKeywordOrderEqual": true,
+        "beforeAppleVectors": 16,
+        "afterAppleVectors": 16,
+        "sources": 16,
+        "selectedOllamaVectorsBeforeAndAfter": 0
+      },
+      "apple-limitless": {
+        "exactOriginalFieldsAndKeywordOrderEqual": true,
+        "beforeAppleVectors": 16,
+        "afterAppleVectors": 16,
+        "sources": 16,
+        "selectedOllamaVectorsBeforeAndAfter": 0
+      },
+      "ollama-json": {
+        "exactOriginalFieldsAndKeywordOrderEqual": true,
+        "beforeAppleVectors": 16,
+        "afterAppleVectors": 0,
+        "sources": 16,
+        "selectedOllamaVectorsBeforeAndAfter": 0
+      },
+      "ollama-limitless": {
+        "exactOriginalFieldsAndKeywordOrderEqual": true,
+        "beforeAppleVectors": 16,
+        "afterAppleVectors": 0,
+        "sources": 16,
+        "selectedOllamaVectorsBeforeAndAfter": 0
+      }
+    },
+    "processes": [
+      {
+        "label": "apple-json-before-config",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-local-search-setup-6de51f7/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-json-before",
+          "config"
+        ],
+        "exitCode": 0,
+        "seconds": 0.04005041695199907,
+        "stdoutSHA256": "95e01b9b337657e51eb06f6c28057481c21e85b1f3c44f11de665b266aec0961",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-json-before-import",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-local-search-setup-6de51f7/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-json-before",
+          "import",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/input.json",
+          "--json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.12766549992375076,
+        "stdoutSHA256": "f3f6e452459930578ba1201490fd234d094077eb1a5c651813a8eab546a3ff2f",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-json-before-export",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-local-search-setup-6de51f7/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-json-before",
+          "export",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-json-before-sources.json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.023218750022351742,
+        "stdoutSHA256": "5536d1057905f067dc47149596065640e5a55942178f97b83e08246fa190eb87",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-json-before-keyword",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-local-search-setup-6de51f7/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-json-before",
+          "search",
+          "--mode",
+          "keyword",
+          "SkylarkToken"
+        ],
+        "exitCode": 0,
+        "seconds": 0.026529042050242424,
+        "stdoutSHA256": "670f2437e44ed37f465b8d96d36ea53bbb7a43f9b7a98c5980385673404d8a48",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-json-after-config",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-json-after",
+          "config"
+        ],
+        "exitCode": 0,
+        "seconds": 0.03514104103669524,
+        "stdoutSHA256": "95e01b9b337657e51eb06f6c28057481c21e85b1f3c44f11de665b266aec0961",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-json-after-import",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-json-after",
+          "import",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/input.json",
+          "--json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.12740295799449086,
+        "stdoutSHA256": "f3f6e452459930578ba1201490fd234d094077eb1a5c651813a8eab546a3ff2f",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-json-after-export",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-json-after",
+          "export",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-json-after-sources.json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.02333920798264444,
+        "stdoutSHA256": "5536d1057905f067dc47149596065640e5a55942178f97b83e08246fa190eb87",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-json-after-keyword",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-json-after",
+          "search",
+          "--mode",
+          "keyword",
+          "SkylarkToken"
+        ],
+        "exitCode": 0,
+        "seconds": 0.027313249884173274,
+        "stdoutSHA256": "670f2437e44ed37f465b8d96d36ea53bbb7a43f9b7a98c5980385673404d8a48",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-limitless-before-config",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-local-search-setup-6de51f7/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-limitless-before",
+          "config"
+        ],
+        "exitCode": 0,
+        "seconds": 0.034813832957297564,
+        "stdoutSHA256": "95e01b9b337657e51eb06f6c28057481c21e85b1f3c44f11de665b266aec0961",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-limitless-before-import",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-local-search-setup-6de51f7/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-limitless-before",
+          "import-limitless",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/limitless.json",
+          "--json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.25642708293162286,
+        "stdoutSHA256": "25e0add895362b8d5b486df560663ccd59b22c4f77183f3b47d444122050d0e5",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-limitless-before-export",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-local-search-setup-6de51f7/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-limitless-before",
+          "export",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-limitless-before-sources.json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.02351433294825256,
+        "stdoutSHA256": "5536d1057905f067dc47149596065640e5a55942178f97b83e08246fa190eb87",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-limitless-before-keyword",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-local-search-setup-6de51f7/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-limitless-before",
+          "search",
+          "--mode",
+          "keyword",
+          "SkylarkToken"
+        ],
+        "exitCode": 0,
+        "seconds": 0.02726541692391038,
+        "stdoutSHA256": "f61b781b990abe6059bd190eabf685b7387b58a2d73ad82828439528aa1882bb",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-limitless-after-config",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-limitless-after",
+          "config"
+        ],
+        "exitCode": 0,
+        "seconds": 0.03446912509389222,
+        "stdoutSHA256": "95e01b9b337657e51eb06f6c28057481c21e85b1f3c44f11de665b266aec0961",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-limitless-after-import",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-limitless-after",
+          "import-limitless",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/limitless.json",
+          "--json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.2599284159950912,
+        "stdoutSHA256": "25e0add895362b8d5b486df560663ccd59b22c4f77183f3b47d444122050d0e5",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-limitless-after-export",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-limitless-after",
+          "export",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-limitless-after-sources.json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.024012125097215176,
+        "stdoutSHA256": "5536d1057905f067dc47149596065640e5a55942178f97b83e08246fa190eb87",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "apple-limitless-after-keyword",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/apple-limitless-after",
+          "search",
+          "--mode",
+          "keyword",
+          "SkylarkToken"
+        ],
+        "exitCode": 0,
+        "seconds": 0.027021082816645503,
+        "stdoutSHA256": "f61b781b990abe6059bd190eabf685b7387b58a2d73ad82828439528aa1882bb",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-json-before-config",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-local-search-setup-6de51f7/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-json-before",
+          "config"
+        ],
+        "exitCode": 0,
+        "seconds": 0.03449783404357731,
+        "stdoutSHA256": "95e01b9b337657e51eb06f6c28057481c21e85b1f3c44f11de665b266aec0961",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-json-before-import",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-local-search-setup-6de51f7/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-json-before",
+          "import",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/input.json",
+          "--json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.12900933320634067,
+        "stdoutSHA256": "f3f6e452459930578ba1201490fd234d094077eb1a5c651813a8eab546a3ff2f",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-json-before-export",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-local-search-setup-6de51f7/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-json-before",
+          "export",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-json-before-sources.json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.02377733401954174,
+        "stdoutSHA256": "5536d1057905f067dc47149596065640e5a55942178f97b83e08246fa190eb87",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-json-before-keyword",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-local-search-setup-6de51f7/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-json-before",
+          "search",
+          "--mode",
+          "keyword",
+          "SkylarkToken"
+        ],
+        "exitCode": 0,
+        "seconds": 0.026989125180989504,
+        "stdoutSHA256": "670f2437e44ed37f465b8d96d36ea53bbb7a43f9b7a98c5980385673404d8a48",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-json-after-config",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-json-after",
+          "config"
+        ],
+        "exitCode": 0,
+        "seconds": 0.035033041844144464,
+        "stdoutSHA256": "95e01b9b337657e51eb06f6c28057481c21e85b1f3c44f11de665b266aec0961",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-json-after-import",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-json-after",
+          "import",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/input.json",
+          "--json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.04454374988563359,
+        "stdoutSHA256": "f3f6e452459930578ba1201490fd234d094077eb1a5c651813a8eab546a3ff2f",
+        "stderrSHA256": "a4951d60b88eca11410dd5e298549b2e961c450312307957144b0bdbeffb0abd"
+      },
+      {
+        "label": "ollama-json-after-export",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-json-after",
+          "export",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-json-after-sources.json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.022710417164489627,
+        "stdoutSHA256": "5536d1057905f067dc47149596065640e5a55942178f97b83e08246fa190eb87",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-json-after-keyword",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-json-after",
+          "search",
+          "--mode",
+          "keyword",
+          "SkylarkToken"
+        ],
+        "exitCode": 0,
+        "seconds": 0.02648049988783896,
+        "stdoutSHA256": "802532c672d84541de876da3272a5122d40009fac49c4b9a188fea5de3ce1b09",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-limitless-before-config",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-local-search-setup-6de51f7/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-limitless-before",
+          "config"
+        ],
+        "exitCode": 0,
+        "seconds": 0.034082792000845075,
+        "stdoutSHA256": "95e01b9b337657e51eb06f6c28057481c21e85b1f3c44f11de665b266aec0961",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-limitless-before-import",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-local-search-setup-6de51f7/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-limitless-before",
+          "import-limitless",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/limitless.json",
+          "--json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.2555445001926273,
+        "stdoutSHA256": "25e0add895362b8d5b486df560663ccd59b22c4f77183f3b47d444122050d0e5",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-limitless-before-export",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-local-search-setup-6de51f7/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-limitless-before",
+          "export",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-limitless-before-sources.json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.024229707894846797,
+        "stdoutSHA256": "5536d1057905f067dc47149596065640e5a55942178f97b83e08246fa190eb87",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-limitless-before-keyword",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-local-search-setup-6de51f7/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-limitless-before",
+          "search",
+          "--mode",
+          "keyword",
+          "SkylarkToken"
+        ],
+        "exitCode": 0,
+        "seconds": 0.02811787510290742,
+        "stdoutSHA256": "f61b781b990abe6059bd190eabf685b7387b58a2d73ad82828439528aa1882bb",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-limitless-after-config",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-limitless-after",
+          "config"
+        ],
+        "exitCode": 0,
+        "seconds": 0.0350278748665005,
+        "stdoutSHA256": "95e01b9b337657e51eb06f6c28057481c21e85b1f3c44f11de665b266aec0961",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-limitless-after-import",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-limitless-after",
+          "import-limitless",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/limitless.json",
+          "--json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.045128459110856056,
+        "stdoutSHA256": "25e0add895362b8d5b486df560663ccd59b22c4f77183f3b47d444122050d0e5",
+        "stderrSHA256": "a4951d60b88eca11410dd5e298549b2e961c450312307957144b0bdbeffb0abd"
+      },
+      {
+        "label": "ollama-limitless-after-export",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-limitless-after",
+          "export",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-limitless-after-sources.json"
+        ],
+        "exitCode": 0,
+        "seconds": 0.02363624982535839,
+        "stdoutSHA256": "5536d1057905f067dc47149596065640e5a55942178f97b83e08246fa190eb87",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "ollama-limitless-after-keyword",
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-limitless-after",
+          "search",
+          "--mode",
+          "keyword",
+          "SkylarkToken"
+        ],
+        "exitCode": 0,
+        "seconds": 0.027658459031954408,
+        "stdoutSHA256": "6410d413b8cd2204b0d6f17ef03cb7f3821f5f9b14f15b70354af7b82afec08e",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "allFrozenEngineFilesUnchanged": true,
+    "scope": "Eight actual normal-package CLI imports preserve all16 source fields/keyword orders per case. Only selected-Ollama imports stop generating Apple caches; neither version builds Qwen vectors during import. Actual selected-model completion is a separate gate. Timings are not a controlled performance, energy or whole-product result."
+  },
+  "normalSelectedIndex": {
+    "state": "completed-normal-package-selected-index",
+    "cases": [
+      {
+        "kind": "json",
+        "sources": 16,
+        "modelID": "ollama:qwen3-embedding:0.6b@ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d:desktop-v1:d1024",
+        "sourcePayloadHashUnchanged": "4097cbd902e9f1850558ff6f0b04b288e1c02cd79ff68059ff652c9d990ed598",
+        "vectors": 16,
+        "passageManifests": 16,
+        "preIndexExplicitMissingVectorWarning": true,
+        "postIndexSemanticHits": 3,
+        "postIndexWarnings": 0,
+        "savedSettingsUnchanged": true
+      },
+      {
+        "kind": "limitless",
+        "sources": 16,
+        "modelID": "ollama:qwen3-embedding:0.6b@ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d:desktop-v1:d1024",
+        "sourcePayloadHashUnchanged": "9879f540167a3d9326a8949b21216fd2043552af66167e7b1884a14f0e76ea1e",
+        "vectors": 16,
+        "passageManifests": 16,
+        "preIndexExplicitMissingVectorWarning": true,
+        "postIndexSemanticHits": 3,
+        "postIndexWarnings": 0,
+        "savedSettingsUnchanged": true
+      }
+    ],
+    "processes": [
+      {
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-json-after",
+          "search",
+          "--details",
+          "--literal",
+          "--mode",
+          "semantic",
+          "--limit",
+          "3",
+          "Amber SkylarkToken authored task"
+        ],
+        "exitCode": 0,
+        "seconds": 0.6245642080903053,
+        "stdoutSHA256": "c97d09e032f2ee884bb9b3c97a884d3c62189ac1a0ac90f76d296caef5bd9d73",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-json-after",
+          "reindex",
+          "--provider",
+          "ollama",
+          "--model",
+          "qwen3-embedding:0.6b"
+        ],
+        "exitCode": 0,
+        "seconds": 0.29026654083281755,
+        "stdoutSHA256": "15b0ebfb8f8c744467b31aa892089c664e699e9d50f9ff7cdc7d7add9d7f204d",
+        "stderrSHA256": "a40eda848e13a4efad41cfd432e32d78d541aaa286c8863f7d2b4d96fec9802d"
+      },
+      {
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-json-after",
+          "search",
+          "--details",
+          "--literal",
+          "--mode",
+          "semantic",
+          "--limit",
+          "3",
+          "Amber SkylarkToken authored task"
+        ],
+        "exitCode": 0,
+        "seconds": 0.08828775002621114,
+        "stdoutSHA256": "509c58f80506a4273c8a9960db32e1dc0cf362de19db2728696576f386fa194a",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-limitless-after",
+          "search",
+          "--details",
+          "--literal",
+          "--mode",
+          "semantic",
+          "--limit",
+          "3",
+          "Amber SkylarkToken authored task"
+        ],
+        "exitCode": 0,
+        "seconds": 0.08294754195958376,
+        "stdoutSHA256": "93636360010d2300d854c0c65f1c62694e1e78f9ae83dba5cd991859a04304af",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-limitless-after",
+          "reindex",
+          "--provider",
+          "ollama",
+          "--model",
+          "qwen3-embedding:0.6b"
+        ],
+        "exitCode": 0,
+        "seconds": 0.2991764999460429,
+        "stdoutSHA256": "15b0ebfb8f8c744467b31aa892089c664e699e9d50f9ff7cdc7d7add9d7f204d",
+        "stderrSHA256": "a40eda848e13a4efad41cfd432e32d78d541aaa286c8863f7d2b4d96fec9802d"
+      },
+      {
+        "argv": [
+          "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app/Contents/MacOS/oswindctl",
+          "--data",
+          "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/normal-cli-functional-v1/ollama-limitless-after",
+          "search",
+          "--details",
+          "--literal",
+          "--mode",
+          "semantic",
+          "--limit",
+          "3",
+          "Amber SkylarkToken authored task"
+        ],
+        "exitCode": 0,
+        "seconds": 0.06675054202787578,
+        "stdoutSHA256": "3159b54ac4efd196364c0d912fcfd78794b6ad213c53433dc724b73fe361dcc6",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "appFilesUnchanged": 34,
+    "scope": "Actual normal97c package imports, explicit selected Qwen indexing and semantic reads of32 authored sources. App model routing tests and package CLI are separate; no file-chooser UI, physical capture, energy, general answer quality or whole-product acceptance claim."
+  },
+  "package": {
+    "state": "qualified-development-package",
+    "sourceCommit": "97c8572c070bbf13737908e9f8cf0a3c6ca1320b",
+    "scope": "Normal release packaging, strict ad-hoc signing, all-file ZIP round trip, canonical executable text identity; earlier optimized test-engine executable bytes differ, authored-note CLI smoke. Not notarization, distribution or physical desktop/audio acceptance.",
+    "app": "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.app",
+    "zip": "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-selected-model-imports-97c8572/OSwind.zip",
+    "zipBytes": 25723828,
+    "zipSHA256": "ce2764feff224e34887eebd2b8bf5ee83aeb32bb76d46b2ddcdb7db205c718fa",
+    "appFiles": {
+      "Contents/Info.plist": "0e53a26dfc87f4c174737fb59c4420a5655b6f2fe922d1ec7f9b42320c609f5a",
+      "Contents/_CodeSignature/CodeResources": "6eea1d3c0fa8f3b11cf87c8df80279af303f4e0b6fa91e2d94445435d7a66090",
+      "Contents/MacOS/oswindctl": "1d95b067bb80e82e405464c0956ed1162010c431335f70713dff2218922be293",
+      "Contents/MacOS/oswind-preparation-guardian": "c158c5f79fc2fb60eefec889a07d0451e89646c3fc54427bf7035fc34b6cdebb",
+      "Contents/MacOS/OSwind": "5b5fc6fb8c33954710952254f83105719e1c4afa10d20e32e1b72a82791ce2ee",
+      "Contents/Resources/OSwind.icns": "98ce5909def3822e43ab45307b1f352cbdffd0e6429d830d1fe438b92cb49a48",
+      "Contents/Resources/swift-transformers_Hub.bundle/gpt2_tokenizer_config.json": "551e26ec611d8d0c8edc3ef72e518a38418cb71f40de1347dd486a595e1557d7",
+      "Contents/Resources/swift-transformers_Hub.bundle/t5_tokenizer_config.json": "e0aff0b1de9071e30d9a60a199303b6abe916a64a19932bd1c46992279b41a1f",
+      "Contents/Resources/swift-crypto_Crypto.bundle/PrivacyInfo.xcprivacy": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0",
+      "Contents/Resources/models/siglip2-source.json": "b6e3ef1f37968fe7fbe517f0e2ffcd8acb78bfbde1547be58e23d65fd2cd3b6a",
+      "Contents/Resources/scripts/convert-visual-model.py.lock": "4b0eceedb78b2cb7a9c152be0ee400c59583d326f51d18d485c0072f415489d0",
+      "Contents/Resources/scripts/convert-visual-model.py": "eb4ca0de71df7bf84789c1dd664171681fff36118258dc4f2e120dc69d90f250",
+      "Contents/Resources/ThirdParty/NOTICES.txt": "f537f9df915771143cae1084ffdfe375b7d839022ccd7ac23e14847a7c47b375",
+      "Contents/Resources/ThirdParty/Apache-2.0.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "Contents/Resources/ThirdParty/ONNXRuntime/LICENSE": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "Contents/Resources/ThirdParty/VisualRuntime/PINNED.txt": "fa811b1bad496d911bf315e69b5efe3ec38e418ba2f54b76a2a5fc4805a4acad",
+      "Contents/Resources/ThirdParty/VisualRuntime/Pillow-LICENSE": "17f240ae101143707e5e7303a5d800450d9ccc7475b463cedb555cefdb3c6ece",
+      "Contents/Resources/ThirdParty/VisualPreparation/UV-LICENSE-MIT.txt": "860e3d7a86b84e6a7012c7a635fc64df475cebc6cce34dfeb73a5982ec58176c",
+      "Contents/Resources/ThirdParty/FluidAudio/fastcluster-LICENSE.md": "67594dbe4a7477719c8160373e7767c2c319ef966a6042f76846a18af02cde0a",
+      "Contents/Resources/ThirdParty/FluidAudio/vbx-LICENSE.md": "08e57fdb5187c816e937916f1e176aadb400ca76f4b3b493d69730ec8f10dd80",
+      "Contents/Resources/ThirdParty/FluidAudio/KokoroAneSpanishFrenchG2P-LICENSE.md": "82b80894661fb61209fc39f91bb50b2ed5d0c8628f9d1460ccc853b8bcf12043",
+      "Contents/Resources/ThirdParty/FluidAudio/JapaneseG2P-LICENSE.md": "cb82031f608b056ffb378073d15fd840e070a1dd3063f8975556f9536d447103",
+      "Contents/Resources/ThirdParty/FluidAudio/NemoTextProcessing-LICENSE.md": "300a31d86c7c5d809f0adc00ef7d35259226acc7e412b9767cd3029a3395c50e",
+      "Contents/Resources/ThirdParty/FluidAudio/KokoroANE-v3/mattmireles-LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "Contents/Resources/ThirdParty/FluidAudio/KokoroANE-v3/NOTICE": "bd1d8a43ff19e060124063c53f9dcd315e4766a745157d87a51e67d9a0efd8e4",
+      "Contents/Resources/ThirdParty/FluidAudio/KokoroANE-v3/conversion-LICENSE": "f29080b0389b53eb15c81fd882c3c71dcbf92b99c5d94ea51df9d7d877fd9fe4",
+      "Contents/Resources/ThirdParty/VisualRuntime/swift-transformers/LICENSE": "648b81e6c6f9975c3b6cf6d630229b6c8d6f1ddaef55f5770f576adda19f3495",
+      "Contents/Resources/ThirdParty/VisualRuntime/eventsource/LICENSE.md": "2f9b695627d569a3ce452b2c03fdd34310df78c8ea94edfafd9ce38381e5b502",
+      "Contents/Resources/ThirdParty/VisualRuntime/yyjson/LICENSE": "45e384d3d52c73cba3a64d6e6c25d47cd738cd8a55c30629e3201046eda62947",
+      "Contents/Resources/ThirdParty/VisualRuntime/swift-jinja/LICENSE": "648b81e6c6f9975c3b6cf6d630229b6c8d6f1ddaef55f5770f576adda19f3495",
+      "Contents/Resources/ThirdParty/VisualRuntime/swift-crypto/LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "Contents/Resources/ThirdParty/VisualRuntime/swift-asn1/LICENSE.txt": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac",
+      "Contents/Resources/ThirdParty/VisualRuntime/swift-collections/LICENSE.txt": "770af8291f708538d8ff885a0bbc4e045cd700531741c4f99528d435c14d7f55",
+      "Contents/Resources/ThirdParty/VisualRuntime/swift-huggingface/LICENSE": "4d6ad72952a8329063a71de28329b493de96cf57459e2ac217110d1a6a5f84ae"
+    },
+    "allAppFilesVerified": 34,
+    "executables": {
+      "OSwind": {
+        "packagedSHA256": "5b5fc6fb8c33954710952254f83105719e1c4afa10d20e32e1b72a82791ce2ee",
+        "canonicalSHA256": "f458b552b0bfa83d022c9472deff2d6ee1739d8084cdbe8968a7412ab1940de2",
+        "qualifiedEngineSHA256": "a0293076e33079b7b09bc46291c6ef12d2be09e0cb53c881175757846472bbc3",
+        "textSection": {
+          "bytes": 18983724,
+          "sha256": "74fe72cfab8f012b20faccb259a2df5f58d41cd57fcd92c70eef9de8eeb43995"
+        },
+        "matchesOwnCanonicalBuild": true,
+        "matchesEarlierTestEngineText": false
+      },
+      "oswindctl": {
+        "packagedSHA256": "1d95b067bb80e82e405464c0956ed1162010c431335f70713dff2218922be293",
+        "canonicalSHA256": "3e18dd44fb1b87ffe2ce968f3dfe23146d1e1a99795fcead0677472b7b833f4e",
+        "qualifiedEngineSHA256": "9175b42f82299f264669d5e835a4f90c97f54b85a750a295ebc26f1b15c69478",
+        "textSection": {
+          "bytes": 16106892,
+          "sha256": "c70b01f2cbc37c31d752d561b84d628dcdcc12e642ad22ef22af6ad101211b8c"
+        },
+        "matchesOwnCanonicalBuild": true,
+        "matchesEarlierTestEngineText": false
+      },
+      "oswind-preparation-guardian": {
+        "packagedSHA256": "c158c5f79fc2fb60eefec889a07d0451e89646c3fc54427bf7035fc34b6cdebb",
+        "canonicalSHA256": "f97fd2774e0dd1f7bd0432c6a85d1ec16ca3a894e6a3e9d7002e6cf69ccbe4da",
+        "qualifiedEngineSHA256": "f97fd2774e0dd1f7bd0432c6a85d1ec16ca3a894e6a3e9d7002e6cf69ccbe4da",
+        "textSection": {
+          "bytes": 1196,
+          "sha256": "2d8bf06c64bf813e8e9dc736f22e0bc2dccca94af17e99b622b2f3f328844502"
+        },
+        "matchesOwnCanonicalBuild": true,
+        "matchesEarlierTestEngineText": true
+      }
+    },
+    "smoke": [
+      {
+        "label": "stats",
+        "exitCode": 0,
+        "seconds": 0.5853004159871489,
+        "stdoutSHA256": "9a3f03131cae0f931c2555df9e1d086b542466f63d520b03c23bf6ae03b8666b",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "note",
+        "exitCode": 0,
+        "seconds": 0.0807062080129981,
+        "stdoutSHA256": "796df715e2a17067fb63ece054fdcbc0cbbf3abf074e4938eaea5af3b4fa2f72",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "search",
+        "exitCode": 0,
+        "seconds": 0.02600583410821855,
+        "stdoutSHA256": "7995c3adc1466466f7f42bf8f88826ae3691da2b311a4b2b8ea105c420f96da2",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "allPriorEnginesAndSourceInputsUnchanged": true,
+    "testExecutableComparisonNote": "The normal package is compared with its own canonical build products. Test-enabled optimized engine digests/text comparisons remain separate; no same-executable qualification is claimed.",
+    "buildLogSHA256": "153047acb6f9550db8cbe771a2bba6427c9cf78ae9107e7dbc9666957c5e3098"
+  },
+  "archive": {
+    "path": "benchmarks/selected-model-imports-raw-v1.zip",
+    "bytes": 2160010,
+    "sha256": "802629fded2ed690f5c023e51b3d27c0270837ce476d222ad37b25411fe2ec51",
+    "files": 339,
+    "allEntryHashesAndCRCVerified": true,
+    "commonCredentialMarkerMatches": 0,
+    "executablesOmitted": true
+  },
+  "sourceAndTestTreesIdenticalAfterReportMerge": true,
+  "featureStatesChanged": false,
+  "signingIdentityInspection": {
+    "usableDeveloperIDApplicationIdentities": 0,
+    "identityNamesAndKeysNotPublished": true
+  },
+  "retainedCollectorFailure": "First native-index collector failed JSON serialization of BLOBs before any query; corrected raw-payload SHA collection passes without product change.",
+  "scope": "App/CLI JSON and Limitless saved-provider work, scoped input/source/privacy/atomicity/lease/cancellation/index checks. Separate normal package and test-enabled engines. No file-chooser UI, physical capture/audio, measured energy/speed percentage, notarized distribution, whole-product parity or competitor ranking claim."
+}
