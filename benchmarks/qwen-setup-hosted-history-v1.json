@@ -2378,7 +2378,7 @@
       "failure": "Initial whole suite passes3227 /3017passed /210skipped; subsequent owned vault stage80 methods /two skipped /one failed method with three assertions at audio-import detach, hdiutil16. Cause unobserved."
     }
   ],
-  "retryScope": "One actual native-only rerun after original7c job cancelled without runner/steps. First request rejected while workflow running; later accepted. No failing executed test retried.",
+  "retryScope": "One actual native-only rerun after original7c job cancelled without runner/steps. First request rejected while workflow running; later accepted. No failed executed job was explicitly rerun; descendant head validations are separate runs.",
   "rawArchive": {
     "path": "benchmarks/qwen-setup-hosted-history-raw-v1.zip",
     "bytes": 4534332,
