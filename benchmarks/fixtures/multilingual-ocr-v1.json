@@ -1,0 +1,524 @@
+{
+  "format": "OSwind authored multilingual OCR matrix v1",
+  "scope": "Authored clean text images only, not natural desktop OCR or proof of universal language coverage. Native language identifiers are retained literally; Arabic/Najdi and Norwegian/Bokmal aliases deliberately reuse text. Greek/Hindi/Hebrew are unsupported controls on this catalog. Languages and texts fixed before OCR observation.",
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "padding": 64,
+    "font": "Helvetica"
+  },
+  "styles": [
+    {
+      "id": "large-light",
+      "fontSize": 36,
+      "background": 1.0,
+      "foreground": 0.0
+    },
+    {
+      "id": "compact-light",
+      "fontSize": 20,
+      "background": 1.0,
+      "foreground": 0.0
+    },
+    {
+      "id": "medium-dark",
+      "fontSize": 24,
+      "background": 0.08,
+      "foreground": 0.95
+    }
+  ],
+  "items": [
+    {
+      "id": "en-US",
+      "name": "English",
+      "direction": "ltr",
+      "languages": [
+        "en-US"
+      ],
+      "lines": [
+        "Project review",
+        "The release is scheduled for Thursday.",
+        "Maya reviews the design at 14:30.",
+        "Approved budget: 42 units."
+      ]
+    },
+    {
+      "id": "fr-FR",
+      "name": "French",
+      "direction": "ltr",
+      "languages": [
+        "fr-FR"
+      ],
+      "lines": [
+        "Revue du projet",
+        "La publication est prévue pour jeudi.",
+        "Élodie vérifie le dessin à 14:30.",
+        "Budget approuvé : 42 unités."
+      ]
+    },
+    {
+      "id": "it-IT",
+      "name": "Italian",
+      "direction": "ltr",
+      "languages": [
+        "it-IT"
+      ],
+      "lines": [
+        "Revisione del progetto",
+        "Il rilascio è previsto per giovedì.",
+        "Marta controlla il disegno alle 14:30.",
+        "Budget approvato: 42 unità."
+      ]
+    },
+    {
+      "id": "de-DE",
+      "name": "German",
+      "direction": "ltr",
+      "languages": [
+        "de-DE"
+      ],
+      "lines": [
+        "Projektprüfung",
+        "Die Veröffentlichung ist für Donnerstag geplant.",
+        "Maya prüft den Entwurf um 14:30.",
+        "Genehmigtes Budget: 42 Einheiten."
+      ]
+    },
+    {
+      "id": "es-ES",
+      "name": "Spanish",
+      "direction": "ltr",
+      "languages": [
+        "es-ES"
+      ],
+      "lines": [
+        "Revisión del proyecto",
+        "La publicación está prevista para el jueves.",
+        "María revisa el diseño a las 14:30.",
+        "Presupuesto aprobado: 42 unidades."
+      ]
+    },
+    {
+      "id": "pt-BR",
+      "name": "Portuguese",
+      "direction": "ltr",
+      "languages": [
+        "pt-BR"
+      ],
+      "lines": [
+        "Revisão do projeto",
+        "O lançamento está previsto para quinta-feira.",
+        "Márcia revisa o desenho às 14:30.",
+        "Orçamento aprovado: 42 unidades."
+      ]
+    },
+    {
+      "id": "zh-Hans",
+      "name": "Simplified Chinese",
+      "direction": "ltr",
+      "languages": [
+        "zh-Hans"
+      ],
+      "lines": [
+        "项目审查",
+        "发布计划安排在星期四。",
+        "设计审查时间为14点30分。",
+        "已批准的预算为42个单位。"
+      ]
+    },
+    {
+      "id": "zh-Hant",
+      "name": "Traditional Chinese",
+      "direction": "ltr",
+      "languages": [
+        "zh-Hant"
+      ],
+      "lines": [
+        "專案審查",
+        "發布計畫安排在星期四。",
+        "設計審查時間為14點30分。",
+        "已核准的預算為42個單位。"
+      ]
+    },
+    {
+      "id": "yue-Hans",
+      "name": "Cantonese simplified",
+      "direction": "ltr",
+      "languages": [
+        "yue-Hans"
+      ],
+      "lines": [
+        "项目检视",
+        "新版本安排喺星期四推出。",
+        "设计检视时间系14点30分。",
+        "批咗嘅预算系42个单位。"
+      ]
+    },
+    {
+      "id": "yue-Hant",
+      "name": "Cantonese traditional",
+      "direction": "ltr",
+      "languages": [
+        "yue-Hant"
+      ],
+      "lines": [
+        "項目檢視",
+        "新版本安排喺星期四推出。",
+        "設計檢視時間係14點30分。",
+        "批咗嘅預算係42個單位。"
+      ]
+    },
+    {
+      "id": "ko-KR",
+      "name": "Korean",
+      "direction": "ltr",
+      "languages": [
+        "ko-KR"
+      ],
+      "lines": [
+        "프로젝트 검토",
+        "출시는 목요일로 예정되어 있습니다.",
+        "설계 검토 시간은 14시 30분입니다.",
+        "승인된 예산은 42 단위입니다."
+      ]
+    },
+    {
+      "id": "ja-JP",
+      "name": "Japanese",
+      "direction": "ltr",
+      "languages": [
+        "ja-JP"
+      ],
+      "lines": [
+        "プロジェクトの確認",
+        "公開は木曜日に予定されています。",
+        "設計の確認は14時30分です。",
+        "承認された予算は42単位です。"
+      ]
+    },
+    {
+      "id": "ru-RU",
+      "name": "Russian",
+      "direction": "ltr",
+      "languages": [
+        "ru-RU"
+      ],
+      "lines": [
+        "Обзор проекта",
+        "Выпуск запланирован на четверг.",
+        "Мария проверяет дизайн в 14:30.",
+        "Утверждённый бюджет: 42 единицы."
+      ]
+    },
+    {
+      "id": "uk-UA",
+      "name": "Ukrainian",
+      "direction": "ltr",
+      "languages": [
+        "uk-UA"
+      ],
+      "lines": [
+        "Огляд проєкту",
+        "Випуск заплановано на четвер.",
+        "Марія перевіряє дизайн о 14:30.",
+        "Затверджений бюджет: 42 одиниці."
+      ]
+    },
+    {
+      "id": "th-TH",
+      "name": "Thai",
+      "direction": "ltr",
+      "languages": [
+        "th-TH"
+      ],
+      "lines": [
+        "การทบทวนโครงการ",
+        "กำหนดเผยแพร่ในวันพฤหัสบดี",
+        "ตรวจสอบการออกแบบเวลา 14:30 น.",
+        "งบประมาณที่อนุมัติ 42 หน่วย"
+      ]
+    },
+    {
+      "id": "vi-VT",
+      "name": "Vietnamese",
+      "direction": "ltr",
+      "languages": [
+        "vi-VT"
+      ],
+      "lines": [
+        "Đánh giá dự án",
+        "Bản phát hành được lên lịch vào thứ Năm.",
+        "Mai xem lại thiết kế lúc 14:30.",
+        "Ngân sách đã duyệt: 42 đơn vị."
+      ]
+    },
+    {
+      "id": "ar-SA",
+      "name": "Arabic",
+      "direction": "rtl",
+      "languages": [
+        "ar-SA"
+      ],
+      "lines": [
+        "مراجعة المشروع",
+        "من المقرر إطلاق الإصدار يوم الخميس.",
+        "ستراجع مريم التصميم في الساعة 14:30.",
+        "الميزانية المعتمدة: 42 وحدة."
+      ]
+    },
+    {
+      "id": "ars-SA",
+      "name": "Najdi Arabic native identifier",
+      "direction": "rtl",
+      "languages": [
+        "ars-SA"
+      ],
+      "lines": [
+        "مراجعة المشروع",
+        "من المقرر إطلاق الإصدار يوم الخميس.",
+        "ستراجع مريم التصميم في الساعة 14:30.",
+        "الميزانية المعتمدة: 42 وحدة."
+      ]
+    },
+    {
+      "id": "tr-TR",
+      "name": "Turkish",
+      "direction": "ltr",
+      "languages": [
+        "tr-TR"
+      ],
+      "lines": [
+        "Proje incelemesi",
+        "Yayın perşembe günü için planlandı.",
+        "Çağla tasarımı saat 14:30 için inceliyor.",
+        "Onaylanan bütçe: 42 birim."
+      ]
+    },
+    {
+      "id": "id-ID",
+      "name": "Indonesian",
+      "direction": "ltr",
+      "languages": [
+        "id-ID"
+      ],
+      "lines": [
+        "Tinjauan proyek",
+        "Rilis dijadwalkan pada hari Kamis.",
+        "Maya meninjau desain pada pukul 14:30.",
+        "Anggaran disetujui: 42 unit."
+      ]
+    },
+    {
+      "id": "cs-CZ",
+      "name": "Czech",
+      "direction": "ltr",
+      "languages": [
+        "cs-CZ"
+      ],
+      "lines": [
+        "Kontrola projektu",
+        "Vydání je naplánováno na čtvrtek.",
+        "Mája kontroluje návrh ve 14:30.",
+        "Schválený rozpočet: 42 jednotek."
+      ]
+    },
+    {
+      "id": "da-DK",
+      "name": "Danish",
+      "direction": "ltr",
+      "languages": [
+        "da-DK"
+      ],
+      "lines": [
+        "Projektgennemgang",
+        "Udgivelsen er planlagt til torsdag.",
+        "Maja gennemgår designet klokken 14:30.",
+        "Godkendt budget: 42 enheder."
+      ]
+    },
+    {
+      "id": "nl-NL",
+      "name": "Dutch",
+      "direction": "ltr",
+      "languages": [
+        "nl-NL"
+      ],
+      "lines": [
+        "Projectbeoordeling",
+        "De uitgave staat gepland voor donderdag.",
+        "Maya bekijkt het ontwerp om 14:30.",
+        "Goedgekeurd budget: 42 eenheden."
+      ]
+    },
+    {
+      "id": "no-NO",
+      "name": "Norwegian native identifier",
+      "direction": "ltr",
+      "languages": [
+        "no-NO"
+      ],
+      "lines": [
+        "Prosjektgjennomgang",
+        "Utgivelsen er planlagt til torsdag.",
+        "Maja vurderer designet klokken 14:30.",
+        "Godkjent budsjett: 42 enheter."
+      ]
+    },
+    {
+      "id": "nn-NO",
+      "name": "Norwegian Nynorsk",
+      "direction": "ltr",
+      "languages": [
+        "nn-NO"
+      ],
+      "lines": [
+        "Prosjektgjennomgang",
+        "Utgjevinga er planlagd til torsdag.",
+        "Maja vurderer utforminga klokka 14:30.",
+        "Godkjent budsjett: 42 einingar."
+      ]
+    },
+    {
+      "id": "nb-NO",
+      "name": "Norwegian Bokmål",
+      "direction": "ltr",
+      "languages": [
+        "nb-NO"
+      ],
+      "lines": [
+        "Prosjektgjennomgang",
+        "Utgivelsen er planlagt til torsdag.",
+        "Maja vurderer designet klokken 14:30.",
+        "Godkjent budsjett: 42 enheter."
+      ]
+    },
+    {
+      "id": "ms-MY",
+      "name": "Malay",
+      "direction": "ltr",
+      "languages": [
+        "ms-MY"
+      ],
+      "lines": [
+        "Semakan projek",
+        "Keluaran dijadualkan pada hari Khamis.",
+        "Maya menyemak reka bentuk pada jam 14:30.",
+        "Belanjawan diluluskan: 42 unit."
+      ]
+    },
+    {
+      "id": "pl-PL",
+      "name": "Polish",
+      "direction": "ltr",
+      "languages": [
+        "pl-PL"
+      ],
+      "lines": [
+        "Przegląd projektu",
+        "Wydanie zaplanowano na czwartek.",
+        "Maja sprawdza projekt o godzinie 14:30.",
+        "Zatwierdzony budżet: 42 jednostki."
+      ]
+    },
+    {
+      "id": "ro-RO",
+      "name": "Romanian",
+      "direction": "ltr",
+      "languages": [
+        "ro-RO"
+      ],
+      "lines": [
+        "Revizuirea proiectului",
+        "Lansarea este programată pentru joi.",
+        "Maria verifică proiectul la ora 14:30.",
+        "Buget aprobat: 42 de unități."
+      ]
+    },
+    {
+      "id": "sv-SE",
+      "name": "Swedish",
+      "direction": "ltr",
+      "languages": [
+        "sv-SE"
+      ],
+      "lines": [
+        "Projektgranskning",
+        "Lanseringen är planerad till torsdag.",
+        "Maja granskar designen klockan 14:30.",
+        "Godkänd budget: 42 enheter."
+      ]
+    },
+    {
+      "id": "el-GR",
+      "name": "Greek unsupported control",
+      "direction": "ltr",
+      "languages": [
+        "el-GR"
+      ],
+      "lines": [
+        "Επισκόπηση έργου",
+        "Η έκδοση έχει προγραμματιστεί για την Πέμπτη.",
+        "Η Μαρία ελέγχει το σχέδιο στις 14:30.",
+        "Εγκεκριμένος προϋπολογισμός: 42 μονάδες."
+      ]
+    },
+    {
+      "id": "hi-IN",
+      "name": "Hindi unsupported control",
+      "direction": "ltr",
+      "languages": [
+        "hi-IN"
+      ],
+      "lines": [
+        "परियोजना की समीक्षा",
+        "नया संस्करण गुरुवार को जारी होगा।",
+        "माया 14:30 बजे डिज़ाइन की समीक्षा करेगी।",
+        "स्वीकृत बजट: 42 इकाइयाँ।"
+      ]
+    },
+    {
+      "id": "he-IL",
+      "name": "Hebrew unsupported control",
+      "direction": "rtl",
+      "languages": [
+        "he-IL"
+      ],
+      "lines": [
+        "סקירת הפרויקט",
+        "ההשקה מתוכננת ליום חמישי.",
+        "מאיה תבדוק את העיצוב בשעה 14:30.",
+        "התקציב שאושר: 42 יחידות."
+      ]
+    },
+    {
+      "id": "mixed-en-ja",
+      "name": "English and Japanese",
+      "direction": "ltr",
+      "languages": [
+        "en-US",
+        "ja-JP"
+      ],
+      "lines": [
+        "Project review",
+        "公開は木曜日に予定されています。",
+        "Maya reviews the design at 14:30.",
+        "承認された予算は42単位です。"
+      ]
+    },
+    {
+      "id": "mixed-en-ar",
+      "name": "English and Arabic",
+      "direction": "natural",
+      "languages": [
+        "en-US",
+        "ar-SA"
+      ],
+      "lines": [
+        "Project review",
+        "من المقرر إطلاق الإصدار يوم الخميس.",
+        "Maya reviews the design at 14:30.",
+        "الميزانية المعتمدة: 42 وحدة."
+      ]
+    }
+  ]
+}

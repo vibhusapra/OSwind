@@ -1,0 +1,82 @@
+{
+  "createdUTC": "2026-12-02T18:18:20.804762+00:00",
+  "fixtureSHA256": "3d01ac940172d64a88ea9857e727067f1c835fae54670211e915dbc0b8789909",
+  "sourceBase": "801cc35c287772bd4ae322dad2dfd9016c40c135",
+  "productOCRSources": {
+    "Sources/OSwindCore/VisualOCR.swift": "8204288e028c4ccf58940c3c51ac26b03064b05504c52bf4188ed26e62bc466f",
+    "Sources/OSwindCore/SnapshotCaptureSource.swift": "079b16df4f2e771e9b8d19c00413e6c81e898ebbb2cb0ba17d854590a40ccbb3"
+  },
+  "items": 35,
+  "styles": 3,
+  "cases": 105,
+  "nativeCatalog": {
+    "defaultAutomaticLanguageDetection": false,
+    "defaultRecognitionLanguages": [
+      "en_US"
+    ],
+    "defaultRevision": 3,
+    "modes": [
+      {
+        "languages": [
+          "en-US",
+          "fr-FR",
+          "it-IT",
+          "de-DE",
+          "es-ES",
+          "pt-BR",
+          "zh-Hans",
+          "zh-Hant",
+          "yue-Hans",
+          "yue-Hant",
+          "ko-KR",
+          "ja-JP",
+          "ru-RU",
+          "uk-UA",
+          "th-TH",
+          "vi-VT",
+          "ar-SA",
+          "ars-SA",
+          "tr-TR",
+          "id-ID",
+          "cs-CZ",
+          "da-DK",
+          "nl-NL",
+          "no-NO",
+          "nn-NO",
+          "nb-NO",
+          "ms-MY",
+          "pl-PL",
+          "ro-RO",
+          "sv-SE"
+        ],
+        "level": "accurate"
+      },
+      {
+        "languages": [
+          "en-US",
+          "fr-FR",
+          "it-IT",
+          "de-DE",
+          "es-ES",
+          "pt-BR"
+        ],
+        "level": "fast"
+      }
+    ],
+    "os": "Version 26.6.2 (Build 25G83)",
+    "requestRevision": 3,
+    "supportedRevisions": [
+      1,
+      2,
+      3
+    ]
+  },
+  "routes": [
+    "VisualOCR CGImage helper",
+    "SnapshotCaptureEnvironment native recognize closure"
+  ],
+  "diagnostic": "Additional language-known native Vision requests for supported fixture language identifiers, using the known languages and automatic detection. Oracle-language diagnostic, never a shipping-profile score.",
+  "scoring": "Primary NFC Unicode-codepoint Levenshtein over non-whitespace characters, preserving case/diacritics/punctuation; also report whitespace-collapsed NFC CER and exact text match. Fixed high-quality descriptive band CER<=0.05; no quality assertion or all-language pass inferred from test completion. All supported/unsupported/mixed cases retained, no corpus tuning. Glyph0, text-layout omissions and native call failures are separate admission failures.",
+  "limits": "Single host/OS and authored rendering/fonts; no capture/device/battery/competitor/model-training/answer claims. No product/default changes before baseline.",
+  "testSourceSHA256": "19743c6a29c8ed580c92e7f51879c8692d6a046bb6c88da2c1294ea6931517d1"
+}

@@ -20,6 +20,23 @@ jobs:
         run: python3 scripts/prepare-owned-index-probe.py "$RUNNER_TEMP/oswind-indexed-retrieval"
       - name: Build and test
         run: OSWIND_TEST_INDEXED_RETRIEVAL_OUTPUT="$RUNNER_TEMP/oswind-indexed-retrieval" OSWIND_TEST_NATIVE_MEDIA_RETAIN="$RUNNER_TEMP/oswind-media-migration" swift test
+      - name: Measure authored multilingual OCR and native layout paths
+        env:
+          OSWIND_TEST_MULTILINGUAL_OCR_FIXTURE: ${{ github.workspace }}/benchmarks/fixtures/multilingual-ocr-v1.json
+          OSWIND_TEST_MULTILINGUAL_OCR_OUTPUT: ${{ runner.temp }}/oswind-multilingual-ocr/matrix
+          OSWIND_TEST_OCR_LAYOUT_FIXTURE: ${{ github.workspace }}/benchmarks/fixtures/ocr-reading-layouts-v1.json
+          OSWIND_TEST_OCR_LAYOUT_OUTPUT: ${{ runner.temp }}/oswind-multilingual-ocr/layouts
+        run: |
+          swift test --filter 'MultilingualOCRFixtureTests|OCRReadingOrderNativeTests'
+          python3 scripts/review-multilingual-ocr.py --root "$RUNNER_TEMP/oswind-multilingual-ocr/matrix" --fixture benchmarks/fixtures/multilingual-ocr-v1.json --output "$RUNNER_TEMP/oswind-multilingual-ocr/quality.json"
+          python3 scripts/review-ocr-layouts.py --root "$RUNNER_TEMP/oswind-multilingual-ocr/layouts" --fixture benchmarks/fixtures/ocr-reading-layouts-v1.json --output "$RUNNER_TEMP/oswind-multilingual-ocr/layout-quality.json"
+      - name: Retain authored OCR outputs and independently scored quality
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: authored-multilingual-ocr
+          path: ${{ runner.temp }}/oswind-multilingual-ocr
+          if-no-files-found: ignore
       - name: Independently inspect retained native media migration crashes
         run: python3 scripts/review-native-media-migration.py --root "$RUNNER_TEMP/oswind-media-migration" --output "$RUNNER_TEMP/oswind-media-migration-review.json"
       - name: Retain native media migration diagnostics
@@ -363,6 +380,8 @@ jobs:
         run: python3 scripts/test-setup-models.py
       - name: Verify external retrieval relevance and complete-query denominators offline
         run: python3 scripts/test-external-retrieval.py
+      - name: Verify Unicode OCR scoring and complete authored corpus offline
+        run: python3 scripts/test-multilingual-ocr.py
       - name: Verify independent entity scorer and admission without corpus downloads
         run: |
           python3 scripts/entity_quality.py
