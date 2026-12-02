@@ -1,5 +1,10 @@
 # Benchmark protocol and results
 
+[Qwen retrieval profile comparison](qwen-retrieval-profile-v1.json): unchanged b239710 app, 5,183 original SciFact abstracts, all300 queries and900 attempts per Apple/Qwen profile. Qwen hybrid nDCG@10 0.706958 versus keyword0.679830 and Apple hybrid0.345740; 72 improvements,48 regressions,180 ties versus keyword. Independent raw/source/score checking and six altered-receipt controls; 42.8MB complete archive plus a portable extracted-archive reader. Scientific relevance only, not desktop answer quality, controlled latency/energy or competitor ranking. [Interactive all300-case comparison](../docs/qwen-retrieval-review.html).
+
+[Recommended local-search setup](qwen-search-setup-v1.json), source `6de51f7`: Debug48pass; optimized/TSan46pass with two opt-in skips each, zero race reports. Includes actual local-server12-note index and light/dark component/full-settings renders. Normal ad-hoc package verifies its own canonical executables and34-file ZIP round trip; earlier test executable differs. Retained failed collectors/launches/package guard and incomplete mouse-driven acceptance remain explicit. [Workflow and remaining gates](../docs/QWEN-SEARCH-SETUP.md).
+
+
 [Query-matched OCR regions](query-image-highlights-v1.json), runtime `751a717`: selected 85 methods pass in Debug/optimized/TSan with zero skips/failures/races. Actual Vision on authored pixels, three reviewed native sample modes, 135 bounded warm selection samples and fresh canonical/signature/CLI/ZIP package checks pass. No full-current-suite, drawing/capture/energy or competitor claim. [Scope](../docs/QUERY-IMAGE-HIGHLIGHTS.md).
 
 [Chrome-first private-window proof](browser-private-proof-v1.json), runtime `31b44d0`: whole Debug 2,979 passed / 203 skipped, focused 191 passed / one skipped each in three builds, zero failures/races. Current actual native Debug/TSan 3 passed / 3 skipped each: private/hidden/minimized and real-lock refusal pass; unlocked normal proof/capture remain unqualified. [Scope](../docs/BROWSER-PRIVATE-PROOF-WIP.md).
