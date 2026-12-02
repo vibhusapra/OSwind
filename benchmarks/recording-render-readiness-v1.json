@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "baseSource": "909647e1975e8bc7a69d96cf45f124a1b9132503",
+  "changedFile": "Tests/OSwindAppTests/RecordingNameRenderTests.swift",
+  "changedFileSHA256": "0ff5e5b038fd3f588a27cb68665038214ef9fe95fcc0f796f913d105512ed789",
+  "scope": "Test fixture readiness only. Same15-second deadline; existing name/source/draft/UI assertions retained. No product runtime change, no claimed historical cause or full-v0 acceptance.",
+  "hostedFailure": {
+    "head": "4e4ba104bf8f9874b16ea42049eb17f65ac9f496",
+    "run": 46851420791,
+    "job": 143356832079,
+    "log": ".artifacts/qwen-search-setup-v1/hosted-v1/old-head-guard.log",
+    "logBytes": 18696253,
+    "logSHA256": "bb467820567b803dd1b1322f7173bbc8180a7b4b0dbfde8cbbe1f85dd0e2ae2c",
+    "observedFailure": "RecordingNameRenderTests.testRenderNamesConflictsEditorsAndDraftRecoveryInBothAppearances at line48: selected names rows0 expected1 and loaded=false. One failed method, two assertions.",
+    "passingFollowingStages": [
+      "Browser Debug",
+      "Query Debug",
+      "Browser TSan",
+      "Query TSan"
+    ],
+    "cause": "Unobserved; fixture waits for no busy/loading/saving but does not require selected names loaded. Characterize readiness before attributing hosted cause.",
+    "sourceBefore": "909647e1975e8bc7a69d96cf45f124a1b9132503"
+  },
+  "originalPredicateControl": {
+    "command": [
+      "swift",
+      "test",
+      "--jobs",
+      "2",
+      "--filter",
+      "RecordingNameRenderTests.testReadinessWaitsForScheduledAppearanceAndSelectedNameLoad"
+    ],
+    "exitCode": 1,
+    "seconds": 92.48672708403319,
+    "methods": [
+      [
+        "OSwindAppTests.RecordingNameRenderTests testReadinessWaitsForScheduledAppearanceAndSelectedNameLoad",
+        "failed"
+      ]
+    ],
+    "logSHA256": "ce7e9851941f4434fb09136229381a4c61bc4ad2b63189be927551c24dc263d0",
+    "sourceUnchanged": true,
+    "scope": "Original no-busy readiness predicate with a controlled scheduled actual archive appearance and selected-name load. Not reproduction or attribution of the historical hosted timing."
+  },
+  "debug": {
+    "command": [
+      "swift",
+      "test",
+      "--jobs",
+      "2",
+      "--filter",
+      "RecordingNameRenderTests"
+    ],
+    "exitCode": 0,
+    "seconds": 14.071157208876684,
+    "methods": [
+      [
+        "OSwindAppTests.RecordingNameRenderTests testReadinessWaitsForScheduledAppearanceAndSelectedNameLoad",
+        "passed"
+      ],
+      [
+        "OSwindAppTests.RecordingNameRenderTests testRenderNamesConflictsEditorsAndDraftRecoveryInBothAppearances",
+        "passed"
+      ]
+    ],
+    "logSHA256": "8ded4d2deabaab15ba1d1f37728e40da78af6115f95db78d77b3fc7be99ab57b",
+    "sourceUnchanged": true,
+    "scope": "Selected-name loaded readiness with unchanged15-second budget. Both new deferred actual activation control and original complete14-image renderer, owned sources only. Does not attribute historical hosted failure."
+  },
+  "optimized": {
+    "command": [
+      "swift",
+      "test",
+      "--jobs",
+      "2",
+      "-c",
+      "release",
+      "--filter",
+      "RecordingNameRenderTests"
+    ],
+    "exitCode": 0,
+    "seconds": 337.3495269580744,
+    "methods": [
+      [
+        "OSwindAppTests.RecordingNameRenderTests testReadinessWaitsForScheduledAppearanceAndSelectedNameLoad",
+        "passed"
+      ],
+      [
+        "OSwindAppTests.RecordingNameRenderTests testRenderNamesConflictsEditorsAndDraftRecoveryInBothAppearances",
+        "passed"
+      ]
+    ],
+    "logSHA256": "cd2f3be67e2a6a321d9b3ad23ace93133a787d7cb87296990dfcb3568c33da50",
+    "sourceUnchanged": true,
+    "threadSanitizerReports": 0,
+    "rasters": 14,
+    "scope": "Actual controlled delayed archive appearance plus unchanged complete14-image renderer; same15-second readiness deadline and source/name/draft invariants. Fixture-only selected-name loaded predicate. Historical hosted cause remains unassigned.",
+    "qualified": true
+  },
+  "tsan": {
+    "command": [
+      "swift",
+      "test",
+      "--jobs",
+      "2",
+      "--sanitize=thread",
+      "--filter",
+      "RecordingNameRenderTests"
+    ],
+    "exitCode": 0,
+    "seconds": 236.32653645798564,
+    "methods": [
+      [
+        "OSwindAppTests.RecordingNameRenderTests testReadinessWaitsForScheduledAppearanceAndSelectedNameLoad",
+        "passed"
+      ],
+      [
+        "OSwindAppTests.RecordingNameRenderTests testRenderNamesConflictsEditorsAndDraftRecoveryInBothAppearances",
+        "passed"
+      ]
+    ],
+    "logSHA256": "bde1bc4236d524ff1c07a38002d98f768dfc3c735f0c735861c92d5164bd5a75",
+    "sourceUnchanged": true,
+    "threadSanitizerReports": 0,
+    "rasters": 14,
+    "scope": "Actual controlled delayed archive appearance plus unchanged complete14-image renderer; same15-second readiness deadline and source/name/draft invariants. Fixture-only selected-name loaded predicate. Historical hosted cause remains unassigned.",
+    "qualified": true
+  },
+  "renderChecks": {
+    "eachStage": 14,
+    "total": 42,
+    "all14DebugImagesVisuallyInspected": true,
+    "all28OptimizedAndTSanImagesPixelIdenticalToDebug": true
+  },
+  "rawArchive": {
+    "path": "benchmarks/recording-render-readiness-raw-v1.zip",
+    "bytes": 6668378,
+    "sha256": "c027e9a951e760f6b290233970d5ffcf732922e457c0357243cad8682c75f4ff",
+    "files": 72,
+    "allEntryHashesAndCRCVerified": true,
+    "credentialPatternHits": 0
+  },
+  "unresolvedOtherFailures": [
+    "Earlier4e full native EntityMemoryModelTests navigation caught media-admission open POSIX2; no root cause assigned.",
+    "7c native single retry after unacquired cancellation passed initial whole suite but failed owned audio-import vault detach with hdiutil16. No root cause assigned.",
+    "909 descendant all three jobs pass on identical committed runtime/test trees; does not erase either failure or qualify this new fixture change."
+  ]
+}
