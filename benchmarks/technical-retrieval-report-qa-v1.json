@@ -1,0 +1,76 @@
+{
+  "reportSHA256": "815d6fe2cfa71a78bcc7b98900a9d64c3802dd1898578e9e8ad18557d1d6d5c1",
+  "results": [
+    {
+      "name": "desktop",
+      "width": 1600,
+      "height": 1000,
+      "caseCount": 506,
+      "filters": true,
+      "search": true,
+      "sort": true,
+      "zeroResults": true,
+      "sourceBodyAndOriginalLink": true,
+      "pageOverflow": false,
+      "errors": [],
+      "network": []
+    },
+    {
+      "name": "narrow",
+      "width": 390,
+      "height": 844,
+      "caseCount": 506,
+      "filters": true,
+      "search": true,
+      "sort": true,
+      "zeroResults": true,
+      "sourceBodyAndOriginalLink": true,
+      "pageOverflow": false,
+      "errors": [],
+      "network": []
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "desktop-source.png",
+      "sha256": "3a28ae42f43599bea17b218e1fe2dfa26ba2c14a166aaa2511d1926fc2c7551e"
+    },
+    {
+      "path": "desktop-summary.png",
+      "sha256": "ac3b4449cc7085ce13e40f19e638481ba273bc72fa766f1a003e6cf6dfec90d8"
+    },
+    {
+      "path": "narrow-source.png",
+      "sha256": "ec2339b2c2e6b4412f5cc40aa5147bc7e396dde7883126156e5ecb1c6ccc159f"
+    },
+    {
+      "path": "narrow-summary.png",
+      "sha256": "dbd889fe8ee75aa511bdfba7a5f61f8be8ea684e1135f7d4f0743adc6f957f2c"
+    }
+  ],
+  "scope": "Actual standalone desktop/narrow report interactions. Source body and linked original ID checked, all filters/counts and sorts validated. Images require separate visual inspection; no competitor or native app UI claim.",
+  "localRevision": 2,
+  "visuallyInspected": [
+    "desktop-summary.png",
+    "desktop-source.png",
+    "narrow-summary.png",
+    "narrow-source.png"
+  ],
+  "originalImageByteComparison": {
+    "desktop-source.png": true,
+    "narrow-source.png": false,
+    "narrow-summary.png": true,
+    "desktop-summary.png": true
+  },
+  "visualResult": "All four final samples separately inspected: readable hierarchy, controls, comparison/source body and internal scrolling; no clipping or page overflow. Three images match initial bytes; no identity assumption for the fourth.",
+  "reproduction": {
+    "byteIdenticalLiveAndFreshArchive": true,
+    "differentPythonHashSeeds": [
+      1,
+      2
+    ],
+    "reportSHA256": "815d6fe2cfa71a78bcc7b98900a9d64c3802dd1898578e9e8ad18557d1d6d5c1",
+    "scope": "Final renderer sorts source IDs and resolves retained archive metadata; no corpus, score, ranking or displayed-content change. Original renderer is preserved in raw archivev1."
+  },
+  "originalRendererAndQARetainedInRawArchiveV1": true
+}

@@ -1,0 +1,4097 @@
+{
+  "format": "OSwind complete technical retrieval transfer v1",
+  "checkedDate": "2026-12-02",
+  "runtimeSourceCommit": "6de51f71a72dd08d971dfede688c94ab22f6b93a",
+  "cliSHA256": "d15d2b6365e7ee975f68857d4694592ce6f49624002b646416ba28f212396f4b",
+  "corpus": 17405,
+  "queries": 506,
+  "relevancePairs": 1395,
+  "attemptsPerProfile": 1518,
+  "allKeywordOrdersIdentical": 506,
+  "changeCounts": {
+    "improved": 172,
+    "regressed": 30,
+    "tied": 304
+  },
+  "macro": {
+    "apple": {
+      "keyword": {
+        "nDCG@1": 0.2509881422924901,
+        "Recall@1": 0.21018781820744772,
+        "Precision@1": 0.2509881422924901,
+        "MRR@1": 0.2509881422924901,
+        "nDCG@5": 0.2964853288510358,
+        "Recall@5": 0.33621604748709477,
+        "Precision@5": 0.08735177865612649,
+        "MRR@5": 0.3052042160737813,
+        "nDCG@10": 0.3141241398377023,
+        "Recall@10": 0.3912046111966543,
+        "Precision@10": 0.053952569169960475,
+        "MRR@10": 0.31387477257042473,
+        "nDCG@20": 0.33022910429204344,
+        "Recall@20": 0.4531844516517437,
+        "Precision@20": 0.03320158102766799,
+        "MRR@20": 0.3182498471953801,
+        "nDCG@100": 0.3595060576211849,
+        "Recall@100": 0.5877186997734664,
+        "Precision@100": 0.010770750988142293,
+        "MRR@100": 0.32117822261628615
+      },
+      "hybrid": {
+        "nDCG@1": 0.08498023715415019,
+        "Recall@1": 0.06479705398656249,
+        "Precision@1": 0.08498023715415019,
+        "MRR@1": 0.08498023715415019,
+        "nDCG@5": 0.16539775588960975,
+        "Recall@5": 0.23749871627405986,
+        "Precision@5": 0.06205533596837945,
+        "MRR@5": 0.15655467720685112,
+        "nDCG@10": 0.19619851984739792,
+        "Recall@10": 0.3304403613754403,
+        "Precision@10": 0.044664031620553366,
+        "MRR@10": 0.17150150574063616,
+        "nDCG@20": 0.21288723677501994,
+        "Recall@20": 0.39614169392631304,
+        "Precision@20": 0.027964426877470357,
+        "MRR@20": 0.17644121745807093,
+        "nDCG@100": 0.24382150796028437,
+        "Recall@100": 0.5441678139528341,
+        "Precision@100": 0.009229249011857708,
+        "MRR@100": 0.17974840720193921
+      },
+      "semantic": {
+        "nDCG@1": 0.011857707509881422,
+        "Recall@1": 0.005629358890228455,
+        "Precision@1": 0.011857707509881422,
+        "MRR@1": 0.011857707509881422,
+        "nDCG@5": 0.01682078798715083,
+        "Recall@5": 0.02290918051787617,
+        "Precision@5": 0.007114624505928854,
+        "MRR@5": 0.019960474308300395,
+        "nDCG@10": 0.020325624037602658,
+        "Recall@10": 0.03490805121239904,
+        "Precision@10": 0.005138339920948616,
+        "MRR@10": 0.021820691385908777,
+        "nDCG@20": 0.023461527739406553,
+        "Recall@20": 0.048466075639988684,
+        "Precision@20": 0.003458498023715415,
+        "MRR@20": 0.022747558561598134,
+        "nDCG@100": 0.030174099935172127,
+        "Recall@100": 0.0821754578873411,
+        "Precision@100": 0.0015019762845849803,
+        "MRR@100": 0.023762158719312282
+      }
+    },
+    "qwen": {
+      "keyword": {
+        "nDCG@1": 0.2509881422924901,
+        "Recall@1": 0.21018781820744772,
+        "Precision@1": 0.2509881422924901,
+        "MRR@1": 0.2509881422924901,
+        "nDCG@5": 0.2964853288510358,
+        "Recall@5": 0.33621604748709477,
+        "Precision@5": 0.08735177865612649,
+        "MRR@5": 0.3052042160737813,
+        "nDCG@10": 0.3141241398377023,
+        "Recall@10": 0.3912046111966543,
+        "Precision@10": 0.053952569169960475,
+        "MRR@10": 0.31387477257042473,
+        "nDCG@20": 0.33022910429204344,
+        "Recall@20": 0.4531844516517437,
+        "Precision@20": 0.03320158102766799,
+        "MRR@20": 0.3182498471953801,
+        "nDCG@100": 0.3595060576211849,
+        "Recall@100": 0.5877186997734664,
+        "Precision@100": 0.010770750988142293,
+        "MRR@100": 0.32117822261628615
+      },
+      "hybrid": {
+        "nDCG@1": 0.3557312252964427,
+        "Recall@1": 0.2961038747520487,
+        "Precision@1": 0.3557312252964427,
+        "MRR@1": 0.3557312252964427,
+        "nDCG@5": 0.418789749865372,
+        "Recall@5": 0.47152298681511995,
+        "Precision@5": 0.12885375494071147,
+        "MRR@5": 0.42476943346508567,
+        "nDCG@10": 0.4388927359320294,
+        "Recall@10": 0.5310656380406956,
+        "Precision@10": 0.07964426877470357,
+        "MRR@10": 0.4331262939958592,
+        "nDCG@20": 0.45960992815551566,
+        "Recall@20": 0.6067551216220566,
+        "Precision@20": 0.050889328063241104,
+        "MRR@20": 0.43847163171532355,
+        "nDCG@100": 0.4970049431936155,
+        "Recall@100": 0.7871586868243013,
+        "Precision@100": 0.016541501976284588,
+        "MRR@100": 0.44258225667077583
+      },
+      "semantic": {
+        "nDCG@1": 0.33201581027667987,
+        "Recall@1": 0.2787941317879881,
+        "Precision@1": 0.33201581027667987,
+        "MRR@1": 0.33201581027667987,
+        "nDCG@5": 0.4058968135602524,
+        "Recall@5": 0.4608760229232712,
+        "Precision@5": 0.12845849802371542,
+        "MRR@5": 0.4088932806324111,
+        "nDCG@10": 0.4283186511990885,
+        "Recall@10": 0.5275086149444431,
+        "Precision@10": 0.08102766798418973,
+        "MRR@10": 0.41713250517598344,
+        "nDCG@20": 0.44813989041051816,
+        "Recall@20": 0.603828092771325,
+        "Precision@20": 0.05039525691699605,
+        "MRR@20": 0.4226521679982625,
+        "nDCG@100": 0.48642851892558875,
+        "Recall@100": 0.7871586868243013,
+        "Precision@100": 0.016541501976284588,
+        "MRR@100": 0.42700294918651965
+      }
+    }
+  },
+  "perQueryChange": [
+    {
+      "query": "18",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "45",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "216",
+      "keyword": 0.38685280723454163,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.2440769463369159,
+      "change": "improved"
+    },
+    {
+      "query": "274",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "310",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "335",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "533",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "593",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "803",
+      "keyword": 0.3333333333333333,
+      "qwenHybrid": 1.0,
+      "difference": 0.6666666666666667,
+      "change": "improved"
+    },
+    {
+      "query": "848",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "971",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "1115",
+      "keyword": 0.3010299956639812,
+      "qwenHybrid": 1.0,
+      "difference": 0.6989700043360187,
+      "change": "improved"
+    },
+    {
+      "query": "1208",
+      "keyword": 0.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.6309297535714575,
+      "change": "improved"
+    },
+    {
+      "query": "1318",
+      "keyword": 0.3010299956639812,
+      "qwenHybrid": 1.0,
+      "difference": 0.6989700043360187,
+      "change": "improved"
+    },
+    {
+      "query": "1355",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "1449",
+      "keyword": 0.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.6309297535714575,
+      "change": "improved"
+    },
+    {
+      "query": "1766",
+      "keyword": 0.14126697285982898,
+      "qwenHybrid": 0.38268031849431083,
+      "difference": 0.24141334563448186,
+      "change": "improved"
+    },
+    {
+      "query": "2272",
+      "keyword": 0.0,
+      "qwenHybrid": 0.3333333333333333,
+      "difference": 0.3333333333333333,
+      "change": "improved"
+    },
+    {
+      "query": "2448",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "2726",
+      "keyword": 0.7227265726449519,
+      "qwenHybrid": 0.8687949224876582,
+      "difference": 0.14606834984270634,
+      "change": "improved"
+    },
+    {
+      "query": "2793",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "2822",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "2823",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "3242",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "3320",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "3496",
+      "keyword": 0.27487633291429087,
+      "qwenHybrid": 0.27487633291429087,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "3770",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "3932",
+      "keyword": 0.2890648263178879,
+      "qwenHybrid": 0.31546487678572877,
+      "difference": 0.026400050467840885,
+      "change": "improved"
+    },
+    {
+      "query": "3952",
+      "keyword": 0.6131471927654584,
+      "qwenHybrid": 0.6131471927654584,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "4166",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "4269",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "4424",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "4473",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "4596",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "4780",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "5007",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "5265",
+      "keyword": 0.0,
+      "qwenHybrid": 1.0,
+      "difference": 1.0,
+      "change": "improved"
+    },
+    {
+      "query": "5269",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "5385",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "5550",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "5653",
+      "keyword": 0.6601396023754075,
+      "qwenHybrid": 0.8248239677678634,
+      "difference": 0.1646843653924559,
+      "change": "improved"
+    },
+    {
+      "query": "5662",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "5845",
+      "keyword": 0.18457569677956817,
+      "qwenHybrid": 0.23719771276929622,
+      "difference": 0.052622015989728044,
+      "change": "improved"
+    },
+    {
+      "query": "5852",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "6185",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "6519",
+      "keyword": 0.7653606369886217,
+      "qwenHybrid": 0.7653606369886217,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "6556",
+      "keyword": 0.38685280723454163,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.2440769463369159,
+      "change": "improved"
+    },
+    {
+      "query": "6602",
+      "keyword": 0.5,
+      "qwenHybrid": 0.43067655807339306,
+      "difference": -0.06932344192660694,
+      "change": "regressed"
+    },
+    {
+      "query": "6790",
+      "keyword": 0.2863459897524692,
+      "qwenHybrid": 0.6212166613240645,
+      "difference": 0.3348706715715953,
+      "change": "improved"
+    },
+    {
+      "query": "6791",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "6796",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "6890",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "7136",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "7209",
+      "keyword": 0.5,
+      "qwenHybrid": 1.0,
+      "difference": 0.5,
+      "change": "improved"
+    },
+    {
+      "query": "7299",
+      "keyword": 0.09803928583135704,
+      "qwenHybrid": 0.4703652827859579,
+      "difference": 0.3723259969546009,
+      "change": "improved"
+    },
+    {
+      "query": "7377",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "7383",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "7424",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "7451",
+      "keyword": 0.0,
+      "qwenHybrid": 0.6131471927654584,
+      "difference": 0.6131471927654584,
+      "change": "improved"
+    },
+    {
+      "query": "7484",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "7864",
+      "keyword": 0.3333333333333333,
+      "qwenHybrid": 1.0,
+      "difference": 0.6666666666666667,
+      "change": "improved"
+    },
+    {
+      "query": "7889",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "8001",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "8206",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "8273",
+      "keyword": 0.6131471927654584,
+      "qwenHybrid": 0.8503449055347546,
+      "difference": 0.23719771276929624,
+      "change": "improved"
+    },
+    {
+      "query": "8354",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "8501",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "8536",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "8710",
+      "keyword": 0.8248239677678634,
+      "qwenHybrid": 0.7227265726449519,
+      "difference": -0.1020973951229115,
+      "change": "regressed"
+    },
+    {
+      "query": "8798",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "8836",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "8861",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "9118",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "9347",
+      "keyword": 0.5706417189553201,
+      "qwenHybrid": 0.6509209298071326,
+      "difference": 0.08027921085181244,
+      "change": "improved"
+    },
+    {
+      "query": "9540",
+      "keyword": 0.8315546295836225,
+      "qwenHybrid": 0.6131471927654584,
+      "difference": -0.2184074368181641,
+      "change": "regressed"
+    },
+    {
+      "query": "9543",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "9572",
+      "keyword": 0.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.6309297535714575,
+      "change": "improved"
+    },
+    {
+      "query": "9739",
+      "keyword": 0.0,
+      "qwenHybrid": 0.5,
+      "difference": 0.5,
+      "change": "improved"
+    },
+    {
+      "query": "9777",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "9848",
+      "keyword": 0.0,
+      "qwenHybrid": 0.38685280723454163,
+      "difference": 0.38685280723454163,
+      "change": "improved"
+    },
+    {
+      "query": "9897",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "9943",
+      "keyword": 0.38685280723454163,
+      "qwenHybrid": 1.0,
+      "difference": 0.6131471927654584,
+      "change": "improved"
+    },
+    {
+      "query": "9947",
+      "keyword": 0.46927872602275644,
+      "qwenHybrid": 0.7653606369886217,
+      "difference": 0.2960819109658652,
+      "change": "improved"
+    },
+    {
+      "query": "9968",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "10012",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "10104",
+      "keyword": 0.23719771276929622,
+      "qwenHybrid": 0.2640681225725909,
+      "difference": 0.026870409803294665,
+      "change": "improved"
+    },
+    {
+      "query": "10177",
+      "keyword": 0.38685280723454163,
+      "qwenHybrid": 0.6131471927654584,
+      "difference": 0.22629438553091674,
+      "change": "improved"
+    },
+    {
+      "query": "10242",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "10473",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "10626",
+      "keyword": 0.6131471927654584,
+      "qwenHybrid": 0.6131471927654584,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "10756",
+      "keyword": 0.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.6309297535714575,
+      "change": "improved"
+    },
+    {
+      "query": "10838",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "10886",
+      "keyword": 0.6177639991612475,
+      "qwenHybrid": 1.0,
+      "difference": 0.38223600083875253,
+      "change": "improved"
+    },
+    {
+      "query": "10993",
+      "keyword": 0.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.6309297535714575,
+      "change": "improved"
+    },
+    {
+      "query": "11256",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "11262",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "11383",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "11413",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "11457",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "11492",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "11544",
+      "keyword": 0.20904936749052636,
+      "qwenHybrid": 0.718342412090308,
+      "difference": 0.5092930445997816,
+      "change": "improved"
+    },
+    {
+      "query": "11560",
+      "keyword": 0.6131471927654584,
+      "qwenHybrid": 0.6509209298071326,
+      "difference": 0.037773737041674194,
+      "change": "improved"
+    },
+    {
+      "query": "11637",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "11663",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "12228",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "12333",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "12583",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "12690",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "12759",
+      "keyword": 0.0,
+      "qwenHybrid": 0.38685280723454163,
+      "difference": 0.38685280723454163,
+      "change": "improved"
+    },
+    {
+      "query": "12911",
+      "keyword": 0.0,
+      "qwenHybrid": 1.0,
+      "difference": 1.0,
+      "change": "improved"
+    },
+    {
+      "query": "12960",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "12974",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "13056",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "13170",
+      "keyword": 0.0,
+      "qwenHybrid": 0.38685280723454163,
+      "difference": 0.38685280723454163,
+      "change": "improved"
+    },
+    {
+      "query": "13510",
+      "keyword": 0.224322946018989,
+      "qwenHybrid": 0.6877116218800605,
+      "difference": 0.4633886758610715,
+      "change": "improved"
+    },
+    {
+      "query": "13850",
+      "keyword": 0.5,
+      "qwenHybrid": 1.0,
+      "difference": 0.5,
+      "change": "improved"
+    },
+    {
+      "query": "13920",
+      "keyword": 0.0,
+      "qwenHybrid": 0.43067655807339306,
+      "difference": 0.43067655807339306,
+      "change": "improved"
+    },
+    {
+      "query": "13959",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "14174",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "14390",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "14457",
+      "keyword": 0.0,
+      "qwenHybrid": 1.0,
+      "difference": 1.0,
+      "change": "improved"
+    },
+    {
+      "query": "14473",
+      "keyword": 0.9709286432396581,
+      "qwenHybrid": 0.8318724637288826,
+      "difference": -0.13905617951077553,
+      "change": "regressed"
+    },
+    {
+      "query": "14543",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "14546",
+      "keyword": 0.3065735963827292,
+      "qwenHybrid": 1.0,
+      "difference": 0.6934264036172708,
+      "change": "improved"
+    },
+    {
+      "query": "14644",
+      "keyword": 0.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.6309297535714575,
+      "change": "improved"
+    },
+    {
+      "query": "14669",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "14818",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "15137",
+      "keyword": 0.0,
+      "qwenHybrid": 0.3562071871080222,
+      "difference": 0.3562071871080222,
+      "change": "improved"
+    },
+    {
+      "query": "15361",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 0.43067655807339306,
+      "difference": -0.20025319549806447,
+      "change": "regressed"
+    },
+    {
+      "query": "15362",
+      "keyword": 0.0,
+      "qwenHybrid": 0.3562071871080222,
+      "difference": 0.3562071871080222,
+      "change": "improved"
+    },
+    {
+      "query": "15422",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "15578",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "15834",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "15871",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "15878",
+      "keyword": 0.2934556883974402,
+      "qwenHybrid": 0.4959389204699465,
+      "difference": 0.2024832320725063,
+      "change": "improved"
+    },
+    {
+      "query": "16067",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "16170",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "16186",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "16299",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "16390",
+      "keyword": 0.6509209298071326,
+      "qwenHybrid": 1.0,
+      "difference": 0.34907907019286744,
+      "change": "improved"
+    },
+    {
+      "query": "16396",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "16398",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "16420",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "16437",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "16614",
+      "keyword": 0.3333333333333333,
+      "qwenHybrid": 0.5,
+      "difference": 0.16666666666666669,
+      "change": "improved"
+    },
+    {
+      "query": "16769",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "16799",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "16999",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "17080",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "17124",
+      "keyword": 0.1480409554829326,
+      "qwenHybrid": 0.5249161118977291,
+      "difference": 0.3768751564147965,
+      "change": "improved"
+    },
+    {
+      "query": "17162",
+      "keyword": 0.0,
+      "qwenHybrid": 0.6052602440527057,
+      "difference": 0.6052602440527057,
+      "change": "improved"
+    },
+    {
+      "query": "17281",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "17314",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "17724",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "17914",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "18011",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "18050",
+      "keyword": 0.2640681225725909,
+      "qwenHybrid": 0.8065735963827293,
+      "difference": 0.5425054738101385,
+      "change": "improved"
+    },
+    {
+      "query": "18185",
+      "keyword": 0.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.6309297535714575,
+      "change": "improved"
+    },
+    {
+      "query": "18395",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "18607",
+      "keyword": 0.8899603164338973,
+      "qwenHybrid": 0.7486761295186739,
+      "difference": -0.14128418691522338,
+      "change": "regressed"
+    },
+    {
+      "query": "18763",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "18978",
+      "keyword": 0.6131471927654584,
+      "qwenHybrid": 0.6131471927654584,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "19134",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "19168",
+      "keyword": 0.31546487678572877,
+      "qwenHybrid": 0.3333333333333333,
+      "difference": 0.01786845654760455,
+      "change": "improved"
+    },
+    {
+      "query": "19176",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 0.43067655807339306,
+      "difference": -0.20025319549806447,
+      "change": "regressed"
+    },
+    {
+      "query": "19275",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "19362",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "19406",
+      "keyword": 0.0,
+      "qwenHybrid": 0.3026024134988135,
+      "difference": 0.3026024134988135,
+      "change": "improved"
+    },
+    {
+      "query": "19517",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "19559",
+      "keyword": 0.0,
+      "qwenHybrid": 0.3562071871080222,
+      "difference": 0.3562071871080222,
+      "change": "improved"
+    },
+    {
+      "query": "19576",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "19637",
+      "keyword": 0.0,
+      "qwenHybrid": 0.5,
+      "difference": 0.5,
+      "change": "improved"
+    },
+    {
+      "query": "19714",
+      "keyword": 0.13886244387355454,
+      "qwenHybrid": 0.6929852696575346,
+      "difference": 0.5541228257839801,
+      "change": "improved"
+    },
+    {
+      "query": "19742",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "19813",
+      "keyword": 0.0,
+      "qwenHybrid": 0.39806284658828084,
+      "difference": 0.39806284658828084,
+      "change": "improved"
+    },
+    {
+      "query": "19906",
+      "keyword": 0.5,
+      "qwenHybrid": 0.31546487678572877,
+      "difference": -0.18453512321427123,
+      "change": "regressed"
+    },
+    {
+      "query": "19978",
+      "keyword": 0.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.6309297535714575,
+      "change": "improved"
+    },
+    {
+      "query": "20078",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "20093",
+      "keyword": 0.3065735963827292,
+      "qwenHybrid": 0.6131471927654584,
+      "difference": 0.3065735963827292,
+      "change": "improved"
+    },
+    {
+      "query": "20143",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "20161",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "20252",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "20257",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "20424",
+      "keyword": 0.0,
+      "qwenHybrid": 0.5,
+      "difference": 0.5,
+      "change": "improved"
+    },
+    {
+      "query": "20827",
+      "keyword": 0.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.6309297535714575,
+      "change": "improved"
+    },
+    {
+      "query": "20933",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "20992",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "21110",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "21183",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "21377",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "21423",
+      "keyword": 0.0,
+      "qwenHybrid": 0.15101961822780524,
+      "difference": 0.15101961822780524,
+      "change": "improved"
+    },
+    {
+      "query": "21427",
+      "keyword": 0.0,
+      "qwenHybrid": 0.5109559939712153,
+      "difference": 0.5109559939712153,
+      "change": "improved"
+    },
+    {
+      "query": "21633",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "21636",
+      "keyword": 0.0,
+      "qwenHybrid": 0.43067655807339306,
+      "difference": 0.43067655807339306,
+      "change": "improved"
+    },
+    {
+      "query": "21768",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "22301",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "22392",
+      "keyword": 0.0,
+      "qwenHybrid": 1.0,
+      "difference": 1.0,
+      "change": "improved"
+    },
+    {
+      "query": "22483",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "22495",
+      "keyword": 0.43067655807339306,
+      "qwenHybrid": 1.0,
+      "difference": 0.5693234419266069,
+      "change": "improved"
+    },
+    {
+      "query": "22618",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "22658",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "22684",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "22877",
+      "keyword": 0.22009176629808017,
+      "qwenHybrid": 0.3785988060390612,
+      "difference": 0.15850703974098104,
+      "change": "improved"
+    },
+    {
+      "query": "23382",
+      "keyword": 0.2640681225725909,
+      "qwenHybrid": 0.0,
+      "difference": -0.2640681225725909,
+      "change": "regressed"
+    },
+    {
+      "query": "23532",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "23546",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "23954",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "23993",
+      "keyword": 0.0,
+      "qwenHybrid": 0.3562071871080222,
+      "difference": 0.3562071871080222,
+      "change": "improved"
+    },
+    {
+      "query": "24083",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "24298",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "24427",
+      "keyword": 0.2640681225725909,
+      "qwenHybrid": 0.8315546295836225,
+      "difference": 0.5674865070110315,
+      "change": "improved"
+    },
+    {
+      "query": "24550",
+      "keyword": 0.6867151830982591,
+      "qwenHybrid": 0.7670273914429263,
+      "difference": 0.08031220834466724,
+      "change": "improved"
+    },
+    {
+      "query": "24749",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "24888",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "24997",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "25062",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "25189",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "25315",
+      "keyword": 0.5,
+      "qwenHybrid": 1.0,
+      "difference": 0.5,
+      "change": "improved"
+    },
+    {
+      "query": "25434",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "25470",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "25752",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "25869",
+      "keyword": 0.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.6309297535714575,
+      "change": "improved"
+    },
+    {
+      "query": "26060",
+      "keyword": 0.31546487678572877,
+      "qwenHybrid": 1.0,
+      "difference": 0.6845351232142712,
+      "change": "improved"
+    },
+    {
+      "query": "26080",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "26132",
+      "keyword": 0.0,
+      "qwenHybrid": 0.5,
+      "difference": 0.5,
+      "change": "improved"
+    },
+    {
+      "query": "26181",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "26206",
+      "keyword": 0.0,
+      "qwenHybrid": 0.5,
+      "difference": 0.5,
+      "change": "improved"
+    },
+    {
+      "query": "26240",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "26361",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "26386",
+      "keyword": 0.3562071871080222,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.27472256646343535,
+      "change": "improved"
+    },
+    {
+      "query": "26573",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "26849",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "27087",
+      "keyword": 0.5,
+      "qwenHybrid": 0.5,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "27237",
+      "keyword": 0.23386470445736623,
+      "qwenHybrid": 0.4599715079731103,
+      "difference": 0.22610680351574408,
+      "change": "improved"
+    },
+    {
+      "query": "27520",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "27720",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "27802",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "27860",
+      "keyword": 0.0,
+      "qwenHybrid": 0.43067655807339306,
+      "difference": 0.43067655807339306,
+      "change": "improved"
+    },
+    {
+      "query": "28094",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "28144",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "28205",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "28266",
+      "keyword": 0.0,
+      "qwenHybrid": 0.1478294909154526,
+      "difference": 0.1478294909154526,
+      "change": "improved"
+    },
+    {
+      "query": "28367",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "28653",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "28757",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "28825",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "28961",
+      "keyword": 0.0,
+      "qwenHybrid": 0.38685280723454163,
+      "difference": 0.38685280723454163,
+      "change": "improved"
+    },
+    {
+      "query": "28978",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "28994",
+      "keyword": 0.3010299956639812,
+      "qwenHybrid": 1.0,
+      "difference": 0.6989700043360187,
+      "change": "improved"
+    },
+    {
+      "query": "29030",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "29238",
+      "keyword": 0.31546487678572877,
+      "qwenHybrid": 0.0,
+      "difference": -0.31546487678572877,
+      "change": "regressed"
+    },
+    {
+      "query": "29762",
+      "keyword": 0.370291336443826,
+      "qwenHybrid": 0.9325210919548239,
+      "difference": 0.5622297555109979,
+      "change": "improved"
+    },
+    {
+      "query": "29766",
+      "keyword": 0.0,
+      "qwenHybrid": 0.14126697285982898,
+      "difference": 0.14126697285982898,
+      "change": "improved"
+    },
+    {
+      "query": "29800",
+      "keyword": 0.5,
+      "qwenHybrid": 0.31546487678572877,
+      "difference": -0.18453512321427123,
+      "change": "regressed"
+    },
+    {
+      "query": "29829",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "30213",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "30214",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "30379",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "30412",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "30548",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "30685",
+      "keyword": 0.43067655807339306,
+      "qwenHybrid": 0.3333333333333333,
+      "difference": -0.09734322474005974,
+      "change": "regressed"
+    },
+    {
+      "query": "30705",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "30776",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "30908",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "30938",
+      "keyword": 0.43067655807339306,
+      "qwenHybrid": 1.0,
+      "difference": 0.5693234419266069,
+      "change": "improved"
+    },
+    {
+      "query": "31008",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "31056",
+      "keyword": 0.0,
+      "qwenHybrid": 0.31546487678572877,
+      "difference": 0.31546487678572877,
+      "change": "improved"
+    },
+    {
+      "query": "31089",
+      "keyword": 0.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.6309297535714575,
+      "change": "improved"
+    },
+    {
+      "query": "31203",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "31354",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "31629",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "31724",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "32276",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "32347",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "32352",
+      "keyword": 0.18154179253735267,
+      "qwenHybrid": 0.18154179253735267,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "32360",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "32459",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "32519",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "32659",
+      "keyword": 0.3562071871080222,
+      "qwenHybrid": 0.0,
+      "difference": -0.3562071871080222,
+      "change": "regressed"
+    },
+    {
+      "query": "32703",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "33178",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "33415",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "33561",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "33627",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "34173",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "34375",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "34481",
+      "keyword": 0.0,
+      "qwenHybrid": 0.09785159463516042,
+      "difference": 0.09785159463516042,
+      "change": "improved"
+    },
+    {
+      "query": "34492",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "34510",
+      "keyword": 0.6131471927654584,
+      "qwenHybrid": 1.0,
+      "difference": 0.38685280723454163,
+      "change": "improved"
+    },
+    {
+      "query": "34525",
+      "keyword": 0.3333333333333333,
+      "qwenHybrid": 0.38685280723454163,
+      "difference": 0.053519473901208314,
+      "change": "improved"
+    },
+    {
+      "query": "34605",
+      "keyword": 0.0,
+      "qwenHybrid": 0.3333333333333333,
+      "difference": 0.3333333333333333,
+      "change": "improved"
+    },
+    {
+      "query": "34810",
+      "keyword": 0.16958010263680806,
+      "qwenHybrid": 0.21515079688078367,
+      "difference": 0.04557069424397561,
+      "change": "improved"
+    },
+    {
+      "query": "34871",
+      "keyword": 0.0,
+      "qwenHybrid": 0.20210734650054757,
+      "difference": 0.20210734650054757,
+      "change": "improved"
+    },
+    {
+      "query": "34882",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "34903",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "34986",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "35073",
+      "keyword": 0.6131471927654584,
+      "qwenHybrid": 0.6131471927654584,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "35212",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "35272",
+      "keyword": 0.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.6309297535714575,
+      "change": "improved"
+    },
+    {
+      "query": "35768",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "35933",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "35939",
+      "keyword": 0.5009732673492617,
+      "qwenHybrid": 0.3589542101716347,
+      "difference": -0.14201905717762703,
+      "change": "regressed"
+    },
+    {
+      "query": "36278",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "36434",
+      "keyword": 0.0,
+      "qwenHybrid": 1.0,
+      "difference": 1.0,
+      "change": "improved"
+    },
+    {
+      "query": "37723",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "37727",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "38014",
+      "keyword": 0.0,
+      "qwenHybrid": 0.31546487678572877,
+      "difference": 0.31546487678572877,
+      "change": "improved"
+    },
+    {
+      "query": "38139",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "38155",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "38562",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "38693",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "38838",
+      "keyword": 0.8175295903539445,
+      "qwenHybrid": 0.8315546295836225,
+      "difference": 0.014025039229678016,
+      "change": "improved"
+    },
+    {
+      "query": "38994",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "39092",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "39250",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "41035",
+      "keyword": 1.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": -0.36907024642854247,
+      "change": "regressed"
+    },
+    {
+      "query": "41061",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "41118",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "42190",
+      "keyword": 0.0,
+      "qwenHybrid": 0.38685280723454163,
+      "difference": 0.38685280723454163,
+      "change": "improved"
+    },
+    {
+      "query": "42564",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "42576",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "42860",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "42884",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "43228",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "43468",
+      "keyword": 0.0,
+      "qwenHybrid": 0.5,
+      "difference": 0.5,
+      "change": "improved"
+    },
+    {
+      "query": "43494",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "44049",
+      "keyword": 0.5,
+      "qwenHybrid": 0.38685280723454163,
+      "difference": -0.11314719276545837,
+      "change": "regressed"
+    },
+    {
+      "query": "44070",
+      "keyword": 0.3562071871080222,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.27472256646343535,
+      "change": "improved"
+    },
+    {
+      "query": "44071",
+      "keyword": 0.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.6309297535714575,
+      "change": "improved"
+    },
+    {
+      "query": "44240",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "44420",
+      "keyword": 0.0,
+      "qwenHybrid": 0.5256940434743352,
+      "difference": 0.5256940434743352,
+      "change": "improved"
+    },
+    {
+      "query": "44440",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "44629",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "44782",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "44798",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "44936",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "45147",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "45395",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "45402",
+      "keyword": 0.0,
+      "qwenHybrid": 0.15457433957839825,
+      "difference": 0.15457433957839825,
+      "change": "improved"
+    },
+    {
+      "query": "45465",
+      "keyword": 0.5,
+      "qwenHybrid": 0.0,
+      "difference": -0.5,
+      "change": "regressed"
+    },
+    {
+      "query": "47031",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "47040",
+      "keyword": 0.43067655807339306,
+      "qwenHybrid": 1.0,
+      "difference": 0.5693234419266069,
+      "change": "improved"
+    },
+    {
+      "query": "47071",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "47083",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "47088",
+      "keyword": 0.3562071871080222,
+      "qwenHybrid": 0.0,
+      "difference": -0.3562071871080222,
+      "change": "regressed"
+    },
+    {
+      "query": "47270",
+      "keyword": 0.07336392209936005,
+      "qwenHybrid": 0.07839826897867533,
+      "difference": 0.005034346879315282,
+      "change": "improved"
+    },
+    {
+      "query": "47342",
+      "keyword": 0.3065735963827292,
+      "qwenHybrid": 0.3065735963827292,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "47349",
+      "keyword": 1.0,
+      "qwenHybrid": 0.43067655807339306,
+      "difference": -0.5693234419266069,
+      "change": "regressed"
+    },
+    {
+      "query": "47577",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "47771",
+      "keyword": 0.2890648263178879,
+      "qwenHybrid": 0.0,
+      "difference": -0.2890648263178879,
+      "change": "regressed"
+    },
+    {
+      "query": "47772",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "47811",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "47931",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "47970",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "48094",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "48136",
+      "keyword": 0.19342640361727081,
+      "qwenHybrid": 0.3065735963827292,
+      "difference": 0.11314719276545837,
+      "change": "improved"
+    },
+    {
+      "query": "48200",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "48366",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "48692",
+      "keyword": 0.0,
+      "qwenHybrid": 0.20438239758848611,
+      "difference": 0.20438239758848611,
+      "change": "improved"
+    },
+    {
+      "query": "48699",
+      "keyword": 0.46927872602275644,
+      "qwenHybrid": 0.6364391809889587,
+      "difference": 0.16716045496620224,
+      "change": "improved"
+    },
+    {
+      "query": "48716",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "49067",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "49088",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "49400",
+      "keyword": 0.0,
+      "qwenHybrid": 1.0,
+      "difference": 1.0,
+      "change": "improved"
+    },
+    {
+      "query": "49618",
+      "keyword": 0.0,
+      "qwenHybrid": 0.19342640361727081,
+      "difference": 0.19342640361727081,
+      "change": "improved"
+    },
+    {
+      "query": "49736",
+      "keyword": 0.3562071871080222,
+      "qwenHybrid": 1.0,
+      "difference": 0.6437928128919779,
+      "change": "improved"
+    },
+    {
+      "query": "49751",
+      "keyword": 0.3010299956639812,
+      "qwenHybrid": 0.0,
+      "difference": -0.3010299956639812,
+      "change": "regressed"
+    },
+    {
+      "query": "49781",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "49794",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "50224",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "50234",
+      "keyword": 0.0,
+      "qwenHybrid": 0.2890648263178879,
+      "difference": 0.2890648263178879,
+      "change": "improved"
+    },
+    {
+      "query": "50415",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "50428",
+      "keyword": 0.14126697285982898,
+      "qwenHybrid": 0.5307212739772434,
+      "difference": 0.38945430111741447,
+      "change": "improved"
+    },
+    {
+      "query": "50475",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "50664",
+      "keyword": 0.0,
+      "qwenHybrid": 1.0,
+      "difference": 1.0,
+      "change": "improved"
+    },
+    {
+      "query": "50839",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "50974",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "51011",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "51099",
+      "keyword": 1.0,
+      "qwenHybrid": 0.38685280723454163,
+      "difference": -0.6131471927654584,
+      "change": "regressed"
+    },
+    {
+      "query": "51152",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "51198",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "51304",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "51528",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "51652",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "51674",
+      "keyword": 0.0,
+      "qwenHybrid": 0.15642624200758548,
+      "difference": 0.15642624200758548,
+      "change": "improved"
+    },
+    {
+      "query": "51823",
+      "keyword": 0.0,
+      "qwenHybrid": 0.06625422345438903,
+      "difference": 0.06625422345438903,
+      "change": "improved"
+    },
+    {
+      "query": "51902",
+      "keyword": 0.0,
+      "qwenHybrid": 0.5,
+      "difference": 0.5,
+      "change": "improved"
+    },
+    {
+      "query": "52172",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "52307",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "52395",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "52624",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "52642",
+      "keyword": 0.0,
+      "qwenHybrid": 0.31546487678572877,
+      "difference": 0.31546487678572877,
+      "change": "improved"
+    },
+    {
+      "query": "52683",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "52812",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "53076",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "53156",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "53305",
+      "keyword": 0.0,
+      "qwenHybrid": 0.18457569677956817,
+      "difference": 0.18457569677956817,
+      "change": "improved"
+    },
+    {
+      "query": "53405",
+      "keyword": 0.43067655807339306,
+      "qwenHybrid": 0.5,
+      "difference": 0.06932344192660694,
+      "change": "improved"
+    },
+    {
+      "query": "53438",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "53468",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 0.5,
+      "difference": -0.13092975357145753,
+      "change": "regressed"
+    },
+    {
+      "query": "53486",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "53626",
+      "keyword": 0.0,
+      "qwenHybrid": 0.16812753627111746,
+      "difference": 0.16812753627111746,
+      "change": "improved"
+    },
+    {
+      "query": "53713",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "53714",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "53891",
+      "keyword": 0.24630238874073,
+      "qwenHybrid": 0.36331756126716835,
+      "difference": 0.11701517252643837,
+      "change": "improved"
+    },
+    {
+      "query": "54038",
+      "keyword": 0.37800210039683896,
+      "qwenHybrid": 0.0,
+      "difference": -0.37800210039683896,
+      "change": "regressed"
+    },
+    {
+      "query": "54138",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "54261",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "54378",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "54423",
+      "keyword": 0.0,
+      "qwenHybrid": 0.38685280723454163,
+      "difference": 0.38685280723454163,
+      "change": "improved"
+    },
+    {
+      "query": "54834",
+      "keyword": 0.23719771276929622,
+      "qwenHybrid": 0.38685280723454163,
+      "difference": 0.14965509446524541,
+      "change": "improved"
+    },
+    {
+      "query": "54851",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "54970",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "55000",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "55220",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "55225",
+      "keyword": 0.31546487678572877,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.31546487678572877,
+      "change": "improved"
+    },
+    {
+      "query": "55228",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "55265",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 0.43067655807339306,
+      "difference": -0.20025319549806447,
+      "change": "regressed"
+    },
+    {
+      "query": "55279",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "55334",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "55501",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "55509",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "55780",
+      "keyword": 0.0,
+      "qwenHybrid": 0.3333333333333333,
+      "difference": 0.3333333333333333,
+      "change": "improved"
+    },
+    {
+      "query": "55898",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "55945",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "56018",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "56074",
+      "keyword": 0.0,
+      "qwenHybrid": 0.43067655807339306,
+      "difference": 0.43067655807339306,
+      "change": "improved"
+    },
+    {
+      "query": "56101",
+      "keyword": 0.0,
+      "qwenHybrid": 0.06943122193677727,
+      "difference": 0.06943122193677727,
+      "change": "improved"
+    },
+    {
+      "query": "56160",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "56418",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "56600",
+      "keyword": 0.38685280723454163,
+      "qwenHybrid": 1.0,
+      "difference": 0.6131471927654584,
+      "change": "improved"
+    },
+    {
+      "query": "56655",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "56712",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "56754",
+      "keyword": 1.0,
+      "qwenHybrid": 0.5,
+      "difference": -0.5,
+      "change": "regressed"
+    },
+    {
+      "query": "56765",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "56820",
+      "keyword": 0.13012668333070054,
+      "qwenHybrid": 0.0,
+      "difference": -0.13012668333070054,
+      "change": "regressed"
+    },
+    {
+      "query": "56853",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "56919",
+      "keyword": 0.5,
+      "qwenHybrid": 0.5,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "57028",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "57073",
+      "keyword": 0.5,
+      "qwenHybrid": 0.5,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "57085",
+      "keyword": 0.15130120674940675,
+      "qwenHybrid": 0.41670506517877265,
+      "difference": 0.26540385842936587,
+      "change": "improved"
+    },
+    {
+      "query": "57102",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "57273",
+      "keyword": 0.6131471927654584,
+      "qwenHybrid": 1.0,
+      "difference": 0.38685280723454163,
+      "change": "improved"
+    },
+    {
+      "query": "57582",
+      "keyword": 1.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": -0.36907024642854247,
+      "change": "regressed"
+    },
+    {
+      "query": "57768",
+      "keyword": 0.0,
+      "qwenHybrid": 1.0,
+      "difference": 1.0,
+      "change": "improved"
+    },
+    {
+      "query": "57880",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "57886",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "57894",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "57933",
+      "keyword": 0.5,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.13092975357145753,
+      "change": "improved"
+    },
+    {
+      "query": "58185",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "58280",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "58382",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "58535",
+      "keyword": 0.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.6309297535714575,
+      "change": "improved"
+    },
+    {
+      "query": "58576",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "58703",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "58888",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "59029",
+      "keyword": 0.21840743681816419,
+      "qwenHybrid": 0.2640681225725909,
+      "difference": 0.045660685754426694,
+      "change": "improved"
+    },
+    {
+      "query": "59293",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "59326",
+      "keyword": 0.0,
+      "qwenHybrid": 0.5,
+      "difference": 0.5,
+      "change": "improved"
+    },
+    {
+      "query": "59568",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "59697",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "59788",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "59891",
+      "keyword": 0.33013764944712026,
+      "qwenHybrid": 0.680450372435079,
+      "difference": 0.35031272298795874,
+      "change": "improved"
+    },
+    {
+      "query": "59898",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "60423",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "60617",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "61080",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "61084",
+      "keyword": 0.0,
+      "qwenHybrid": 0.3562071871080222,
+      "difference": 0.3562071871080222,
+      "change": "improved"
+    },
+    {
+      "query": "61201",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "61272",
+      "keyword": 0.0,
+      "qwenHybrid": 1.0,
+      "difference": 1.0,
+      "change": "improved"
+    },
+    {
+      "query": "61375",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "61507",
+      "keyword": 0.20438239758848611,
+      "qwenHybrid": 0.6240505200038379,
+      "difference": 0.4196681224153518,
+      "change": "improved"
+    },
+    {
+      "query": "61737",
+      "keyword": 0.0,
+      "qwenHybrid": 0.5,
+      "difference": 0.5,
+      "change": "improved"
+    },
+    {
+      "query": "61798",
+      "keyword": 0.38685280723454163,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.2440769463369159,
+      "change": "improved"
+    },
+    {
+      "query": "62996",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "63070",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "63152",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "63489",
+      "keyword": 0.0,
+      "qwenHybrid": 0.43067655807339306,
+      "difference": 0.43067655807339306,
+      "change": "improved"
+    },
+    {
+      "query": "63508",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "63582",
+      "keyword": 0.0,
+      "qwenHybrid": 1.0,
+      "difference": 1.0,
+      "change": "improved"
+    },
+    {
+      "query": "63591",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "64632",
+      "keyword": 0.0,
+      "qwenHybrid": 0.13565197343244778,
+      "difference": 0.13565197343244778,
+      "change": "improved"
+    },
+    {
+      "query": "64708",
+      "keyword": 1.0,
+      "qwenHybrid": 1.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "64858",
+      "keyword": 0.0,
+      "qwenHybrid": 1.0,
+      "difference": 1.0,
+      "change": "improved"
+    },
+    {
+      "query": "64907",
+      "keyword": 0.6309297535714575,
+      "qwenHybrid": 1.0,
+      "difference": 0.36907024642854247,
+      "change": "improved"
+    },
+    {
+      "query": "64909",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "64944",
+      "keyword": 0.38685280723454163,
+      "qwenHybrid": 0.38685280723454163,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "64967",
+      "keyword": 0.0,
+      "qwenHybrid": 0.3333333333333333,
+      "difference": 0.3333333333333333,
+      "change": "improved"
+    },
+    {
+      "query": "65130",
+      "keyword": 0.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.6309297535714575,
+      "change": "improved"
+    },
+    {
+      "query": "65395",
+      "keyword": 0.0,
+      "qwenHybrid": 0.5,
+      "difference": 0.5,
+      "change": "improved"
+    },
+    {
+      "query": "65733",
+      "keyword": 1.0,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": -0.36907024642854247,
+      "change": "regressed"
+    },
+    {
+      "query": "65804",
+      "keyword": 0.46927872602275644,
+      "qwenHybrid": 0.9010126104210695,
+      "difference": 0.43173388439831306,
+      "change": "improved"
+    },
+    {
+      "query": "66976",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "66979",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "67085",
+      "keyword": 0.0,
+      "qwenHybrid": 0.3333333333333333,
+      "difference": 0.3333333333333333,
+      "change": "improved"
+    },
+    {
+      "query": "67155",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "67266",
+      "keyword": 0.0,
+      "qwenHybrid": 0.2890648263178879,
+      "difference": 0.2890648263178879,
+      "change": "improved"
+    },
+    {
+      "query": "67512",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "67720",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "67970",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "68063",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "68094",
+      "keyword": 0.19519002499605084,
+      "qwenHybrid": 0.0,
+      "difference": -0.19519002499605084,
+      "change": "regressed"
+    },
+    {
+      "query": "68299",
+      "keyword": 0.5,
+      "qwenHybrid": 0.6309297535714575,
+      "difference": 0.13092975357145753,
+      "change": "improved"
+    },
+    {
+      "query": "68349",
+      "keyword": 0.0,
+      "qwenHybrid": 1.0,
+      "difference": 1.0,
+      "change": "improved"
+    },
+    {
+      "query": "68455",
+      "keyword": 0.0,
+      "qwenHybrid": 0.0,
+      "difference": 0.0,
+      "change": "tied"
+    },
+    {
+      "query": "68635",
+      "keyword": 0.31546487678572877,
+      "qwenHybrid": 1.0,
+      "difference": 0.6845351232142712,
+      "change": "improved"
+    }
+  ],
+  "appleIndependentReview": {
+    "inspectedAttempts": 1518,
+    "exactReturnedSourceBodies": 151642,
+    "independentSQLiteOriginals": 17405,
+    "queries": 506,
+    "relevancePairs": 1395,
+    "failedProcesses": 0,
+    "macro": {
+      "keyword": {
+        "nDCG@1": 0.2509881422924901,
+        "Recall@1": 0.21018781820744772,
+        "Precision@1": 0.2509881422924901,
+        "MRR@1": 0.2509881422924901,
+        "nDCG@5": 0.2964853288510358,
+        "Recall@5": 0.33621604748709477,
+        "Precision@5": 0.08735177865612649,
+        "MRR@5": 0.3052042160737813,
+        "nDCG@10": 0.3141241398377023,
+        "Recall@10": 0.3912046111966543,
+        "Precision@10": 0.053952569169960475,
+        "MRR@10": 0.31387477257042473,
+        "nDCG@20": 0.33022910429204344,
+        "Recall@20": 0.4531844516517437,
+        "Precision@20": 0.03320158102766799,
+        "MRR@20": 0.3182498471953801,
+        "nDCG@100": 0.3595060576211849,
+        "Recall@100": 0.5877186997734664,
+        "Precision@100": 0.010770750988142293,
+        "MRR@100": 0.32117822261628615
+      },
+      "hybrid": {
+        "nDCG@1": 0.08498023715415019,
+        "Recall@1": 0.06479705398656249,
+        "Precision@1": 0.08498023715415019,
+        "MRR@1": 0.08498023715415019,
+        "nDCG@5": 0.16539775588960975,
+        "Recall@5": 0.23749871627405986,
+        "Precision@5": 0.06205533596837945,
+        "MRR@5": 0.15655467720685112,
+        "nDCG@10": 0.19619851984739792,
+        "Recall@10": 0.3304403613754403,
+        "Precision@10": 0.044664031620553366,
+        "MRR@10": 0.17150150574063616,
+        "nDCG@20": 0.21288723677501994,
+        "Recall@20": 0.39614169392631304,
+        "Precision@20": 0.027964426877470357,
+        "MRR@20": 0.17644121745807093,
+        "nDCG@100": 0.24382150796028437,
+        "Recall@100": 0.5441678139528341,
+        "Precision@100": 0.009229249011857708,
+        "MRR@100": 0.17974840720193921
+      },
+      "semantic": {
+        "nDCG@1": 0.011857707509881422,
+        "Recall@1": 0.005629358890228455,
+        "Precision@1": 0.011857707509881422,
+        "MRR@1": 0.011857707509881422,
+        "nDCG@5": 0.01682078798715083,
+        "Recall@5": 0.02290918051787617,
+        "Precision@5": 0.007114624505928854,
+        "MRR@5": 0.019960474308300395,
+        "nDCG@10": 0.020325624037602658,
+        "Recall@10": 0.03490805121239904,
+        "Precision@10": 0.005138339920948616,
+        "MRR@10": 0.021820691385908777,
+        "nDCG@20": 0.023461527739406553,
+        "Recall@20": 0.048466075639988684,
+        "Precision@20": 0.003458498023715415,
+        "MRR@20": 0.022747558561598134,
+        "nDCG@100": 0.030174099935172127,
+        "Recall@100": 0.0821754578873411,
+        "Precision@100": 0.0015019762845849803,
+        "MRR@100": 0.023762158719312282
+      }
+    },
+    "rawResultSHA256": "4e10b5a152b6d84c2187aa36a09cc2ffef18ec03c3e5abccd265a2ab59b74040",
+    "scope": "Read-only actual stdout/stderr/argument and native SQLite audit, with independently recomputed label ranks and all-query denominators. No answer, desktop, timing, power or competitor ranking."
+  },
+  "qwenIndependentReview": {
+    "inspectedAttempts": 1518,
+    "independentSQLiteOriginals": 17405,
+    "returnedOriginalBodiesVerified": 151642,
+    "macro": {
+      "keyword": {
+        "nDCG@1": 0.2509881422924901,
+        "Recall@1": 0.21018781820744772,
+        "Precision@1": 0.2509881422924901,
+        "MRR@1": 0.2509881422924901,
+        "nDCG@5": 0.2964853288510358,
+        "Recall@5": 0.33621604748709477,
+        "Precision@5": 0.08735177865612649,
+        "MRR@5": 0.3052042160737813,
+        "nDCG@10": 0.3141241398377023,
+        "Recall@10": 0.3912046111966543,
+        "Precision@10": 0.053952569169960475,
+        "MRR@10": 0.31387477257042473,
+        "nDCG@20": 0.33022910429204344,
+        "Recall@20": 0.4531844516517437,
+        "Precision@20": 0.03320158102766799,
+        "MRR@20": 0.3182498471953801,
+        "nDCG@100": 0.3595060576211849,
+        "Recall@100": 0.5877186997734664,
+        "Precision@100": 0.010770750988142293,
+        "MRR@100": 0.32117822261628615
+      },
+      "hybrid": {
+        "nDCG@1": 0.3557312252964427,
+        "Recall@1": 0.2961038747520487,
+        "Precision@1": 0.3557312252964427,
+        "MRR@1": 0.3557312252964427,
+        "nDCG@5": 0.418789749865372,
+        "Recall@5": 0.47152298681511995,
+        "Precision@5": 0.12885375494071147,
+        "MRR@5": 0.42476943346508567,
+        "nDCG@10": 0.4388927359320294,
+        "Recall@10": 0.5310656380406956,
+        "Precision@10": 0.07964426877470357,
+        "MRR@10": 0.4331262939958592,
+        "nDCG@20": 0.45960992815551566,
+        "Recall@20": 0.6067551216220566,
+        "Precision@20": 0.050889328063241104,
+        "MRR@20": 0.43847163171532355,
+        "nDCG@100": 0.4970049431936155,
+        "Recall@100": 0.7871586868243013,
+        "Precision@100": 0.016541501976284588,
+        "MRR@100": 0.44258225667077583
+      },
+      "semantic": {
+        "nDCG@1": 0.33201581027667987,
+        "Recall@1": 0.2787941317879881,
+        "Precision@1": 0.33201581027667987,
+        "MRR@1": 0.33201581027667987,
+        "nDCG@5": 0.4058968135602524,
+        "Recall@5": 0.4608760229232712,
+        "Precision@5": 0.12845849802371542,
+        "MRR@5": 0.4088932806324111,
+        "nDCG@10": 0.4283186511990885,
+        "Recall@10": 0.5275086149444431,
+        "Precision@10": 0.08102766798418973,
+        "MRR@10": 0.41713250517598344,
+        "nDCG@20": 0.44813989041051816,
+        "Recall@20": 0.603828092771325,
+        "Precision@20": 0.05039525691699605,
+        "MRR@20": 0.4226521679982625,
+        "nDCG@100": 0.48642851892558875,
+        "Recall@100": 0.7871586868243013,
+        "Precision@100": 0.016541501976284588,
+        "MRR@100": 0.42700294918651965
+      }
+    },
+    "rawResultSHA256": "f511ae4d0c41d4dcdd67fc3a8778b10b1e242a22d148edbf621ee65744d6913b",
+    "allQueryAndMacroMetricsRecomputed": true,
+    "keywordOrdersIdenticalToAppleBaseline": 506,
+    "keywordComparisons": 506,
+    "failedProcesses": 0,
+    "scope": "Separate reader imports no candidate runner/scorer. All raw replies/arguments, full returned source bodies, supplied labels, model identity, native source rows and all-query denominators verified; metrics independently recomputed. No answer/capture/controlled timing/power or product ranking."
+  },
+  "vectors": {
+    "apple": {
+      "modelID": "apple-nl-sentence-en-v1",
+      "dimension": 512,
+      "originalSources": 17405,
+      "sourceVectors": 17405,
+      "passageManifests": 292,
+      "longSourcesRequiringManifests": 292,
+      "passageVectors": 1258,
+      "allStoredVectorsFiniteNormalized": 18663,
+      "minimumSquaredNorm": 0.9999997373165944,
+      "maximumSquaredNorm": 1.000000274441887,
+      "allStoredContentHashesMatchOriginals": true,
+      "longSourceRangesCoverFullOriginalUTF16WithoutGaps": true,
+      "scope": "Immutable SQLite read, exact original strings/content hashes, all vector values/norms, manifest ownership/counts/version and valid UTF16/full-source coverage. Does not independently reconstruct grapheme partition choices or rerun inference/energy/answer tests."
+    },
+    "qwen": {
+      "modelID": "ollama:qwen3-embedding:0.6b@ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d:desktop-v1:d1024",
+      "dimension": 1024,
+      "originalSources": 17405,
+      "sourceVectors": 17405,
+      "passageManifests": 17405,
+      "longSourcesRequiringManifests": 292,
+      "passageVectors": 1258,
+      "allStoredVectorsFiniteNormalized": 18663,
+      "minimumSquaredNorm": 0.9999998091748891,
+      "maximumSquaredNorm": 1.0000002806973636,
+      "allStoredContentHashesMatchOriginals": true,
+      "longSourceRangesCoverFullOriginalUTF16WithoutGaps": true,
+      "scope": "Immutable SQLite read, exact original strings/content hashes, all vector values/norms, manifest ownership/counts/version and valid UTF16/full-source coverage. Does not independently reconstruct grapheme partition choices or rerun inference/energy/answer tests."
+    }
+  },
+  "negativeControls": {
+    "controls": [
+      {
+        "name": "unmodified-copy",
+        "exitCode": 0,
+        "expectedAccepted": true,
+        "accepted": true,
+        "stdoutSHA256": "3d7a5f1aaab99aeb8b245192b42cdde7d8c46c5c32b789bb818b6c9f1cc23d2e",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "aggregate",
+        "exitCode": 1,
+        "expectedAccepted": false,
+        "accepted": false,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "851dc2d35c365a35a20bbb17d65e93469223098b852fdc65e700dd51e044a276"
+      },
+      {
+        "name": "missing-reply",
+        "exitCode": 1,
+        "expectedAccepted": false,
+        "accepted": false,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "acb6f4a1812926fae9979771975064454faf316b0ed6f48e699c2f32230fb793"
+      },
+      {
+        "name": "executed-question",
+        "exitCode": 1,
+        "expectedAccepted": false,
+        "accepted": false,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "457549b84b43d720bbc5740560bd198a5280c6dec45df92f243011c6adad9b65"
+      },
+      {
+        "name": "model-identity",
+        "exitCode": 1,
+        "expectedAccepted": false,
+        "accepted": false,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "1c4cf031ff4a0f75210d2d709e7bd504925e4b79869ea9436b73029e3d20f545"
+      },
+      {
+        "name": "returned-body",
+        "exitCode": 1,
+        "expectedAccepted": false,
+        "accepted": false,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "5659c0fdae9b35e6830841c68a91977db062b5ffe41b6a125886a6992a47478f"
+      },
+      {
+        "name": "native-extra-source",
+        "exitCode": 1,
+        "expectedAccepted": false,
+        "accepted": false,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "3c358876cf6dc8dc048eb64db5687c03f2be786e91f7bb176f7dc1442e89d384"
+      },
+      {
+        "name": "original-after-controls",
+        "exitCode": 0,
+        "expectedAccepted": true,
+        "accepted": true,
+        "stdoutSHA256": "3d7a5f1aaab99aeb8b245192b42cdde7d8c46c5c32b789bb818b6c9f1cc23d2e",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "rejected": 6,
+    "positiveCopiedReviews": 2,
+    "originalRawResponseHashesAndResultUnchanged": true,
+    "originalSQLiteUnchanged": true,
+    "originalPinnedFiles": 4564,
+    "scope": "Independent native/raw-reader admission controls only. No inference rerun or original source/history mutation. Semantic controls update their receipt hashes before reader rejection; extra source uses an actual packaged CLI on a separate SQLite-backup copy."
+  },
+  "archive": {
+    "archiveSHA256": "60ab23486dd93147eecd1bef8721b2a25345a2c347ad3e7876767c6bd8f332cc",
+    "archiveBytes": 211690184,
+    "archivedFiles": 9248,
+    "allEntryHashesRecorded": true,
+    "commonCredentialMarkerMatches": 0,
+    "compressionSeconds": 107.17725941701792,
+    "parts": [
+      {
+        "path": "benchmarks/technical-retrieval-raw-v1.tar.xz.part01",
+        "bytes": 47185920,
+        "sha256": "98cefa66ef3043c41c0e19d58e1b8e23715084e310687c4ca0d6d53e0b26da74"
+      },
+      {
+        "path": "benchmarks/technical-retrieval-raw-v1.tar.xz.part02",
+        "bytes": 47185920,
+        "sha256": "e21d8a63821dea8d1a966da206912a11a6f5e07cb13d3ce9feae148f6e85f1d2"
+      },
+      {
+        "path": "benchmarks/technical-retrieval-raw-v1.tar.xz.part03",
+        "bytes": 47185920,
+        "sha256": "b56e3aed2823fb1673a6d0d73f8e63ad8e4ed42a67c03207af3b706a23d9eba8"
+      },
+      {
+        "path": "benchmarks/technical-retrieval-raw-v1.tar.xz.part04",
+        "bytes": 47185920,
+        "sha256": "5fb090d0d60f3502902063ac3b10bb890efea07f4d2839c3fd8f36c66f6fa015"
+      },
+      {
+        "path": "benchmarks/technical-retrieval-raw-v1.tar.xz.part05",
+        "bytes": 22946504,
+        "sha256": "17f857d8fadf8c84d3457d9cce653fa66436b1fd3d1962e6da528c92b20183f5"
+      }
+    ],
+    "actualPublicPartsJoinedAndHashVerified": true,
+    "allEntryHashesVerifiedAfterFreshExtraction": true,
+    "freshOfflineReaderPassed": true,
+    "freshReaderDoesNotClaimActualAppVerification": true,
+    "format": "OSwind complete technical retrieval archive v1",
+    "checkedDate": "2026-12-02",
+    "joinInstructions": "Concatenate numbered part files in order to technical-retrieval-raw-v1.tar.xz; verify archiveSHA256, extract to a new directory, then run python3 source-programs/review-technical-retrieval-archive.py --root .",
+    "reader": "scripts/review-technical-retrieval-archive.py",
+    "scope": "Complete replies/native public snapshots/selected original inputs and observed process/model metadata. Duplicate seed/backup data, binaries, unused query metadata and normal history omitted. No model starts, full-source-archive MD5, controlled energy/speed, answers or product ranking claim."
+  },
+  "selection": {
+    "createdUTC": "2026-12-02T15:56:43.940676+00:00",
+    "purpose": "Broaden the existing Apple/Qwen retrieval-profile comparison before changing hybrid fusion on previously observed SciFact results.",
+    "selectedDomain": "BEIR CQADupStack webmasters, complete published corpus/test labels.",
+    "reason": "Smaller complete technical support domain, unlike scientific abstracts. Domain selected before downloading/opening target questions or relevance labels. No model-weight training, prompt/fusion/default changes.",
+    "heldOutPolicy": "This first unchanged-profile transfer run is validation evidence. If used to choose future fusion/model changes, label it development and reserve a different untouched domain for final confirmation.",
+    "profiles": [
+      "Existing Apple default hybrid/keyword/semantic",
+      "Existing Qwen3 Embedding0.6B hybrid/keyword/semantic with desktop instruction"
+    ],
+    "limits": "Duplicate technical-question retrieval is not personal desktop history or generated-answer faithfulness. No controlled performance, battery or competitor rank."
+  },
+  "sourceRetrieval": {
+    "downloadUTC": "2026-12-02T16:00:35.084987+00:00",
+    "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/cqadupstack.zip",
+    "archiveBeforeAndAfter": {
+      "bytes": 5343728040,
+      "etag": "\"607ee440-13e82d1a8\"",
+      "lastModified": "Tue, 20 Apr 2021 14:25:04 GMT",
+      "acceptRanges": "bytes"
+    },
+    "method": "Standard zipfile reader over bounded conditional HTTP Range requests; complete selected-member CRC and hashes verified.",
+    "fullArchiveMD5NotVerified": true,
+    "publishedFullArchiveMD5": "4e41456d7df8ee7760a7f866133bda78",
+    "publishedMD5Source": "https://github.com/beir-cellar/beir/wiki/Datasets-available",
+    "files": [
+      {
+        "member": "cqadupstack/webmasters/qrels/test.tsv",
+        "path": "downloaded-v3/webmasters/qrels/test.tsv",
+        "bytes": 20452,
+        "sha256": "6b56b9ff5ee60346934d12453dab985648c01ad2b2c67abec1d225e08ecc28de",
+        "zipCRC32": "eee2b494"
+      },
+      {
+        "member": "cqadupstack/webmasters/corpus.jsonl",
+        "path": "downloaded-v3/webmasters/corpus.jsonl",
+        "bytes": 14080720,
+        "sha256": "b9c00bb5ce58c648442e80f2d05d619b63567bf2cafede2979dba3282446abb5",
+        "zipCRC32": "4a238a78"
+      },
+      {
+        "member": "cqadupstack/webmasters/queries.jsonl",
+        "path": "downloaded-v3/webmasters/queries.jsonl",
+        "bytes": 176865650,
+        "sha256": "564199829cfa1c41525817c65ef888d136d626a2b53c6b35f27e008376740833",
+        "zipCRC32": "4ffadc40"
+      }
+    ],
+    "wireBytes": 66835235,
+    "rangeRequests": 13,
+    "rangeEventsSHA256": "bde8f05c3dc3bb35eb2a116d8966901f72e3c0dab7b62d9bc8b906f7e7fd551f",
+    "selectedMemberGuardFailure": "The first range attempt correctly refused the original176,865,650-byte query member at its64MiB decoded bound. Its partial selected members/range log are retained; no full qualification claimed. New bound256MiB is explicit.",
+    "initialFailure": "Initial complete download exceeded the predeclared512MiB cap. Original partial retained, never accepted or extracted. Official archive HEAD is5,343,728,040bytes; selected-member retrieval avoids downloading unselected domains.",
+    "selectionProtocolSHA256": "6c7fab2b46a6ecde24db7dd110b9df49544188b5929362bbdbaf52e16a92ab1c",
+    "licenseMetadata": "CC BY-SA4.0 stated by BEIR dataset card; dataset attribution separate from app license.",
+    "licenseSource": "https://huggingface.co/datasets/BeIR/cqadupstack/blob/main/README.md",
+    "seconds": 17.21810633293353,
+    "scope": "Complete published webmasters domain only. Other domain question/label bodies not extracted or inspected. No whole-archive checksum assertion."
+  },
+  "queryProjection": {
+    "source": ".artifacts/cqadupstack-transfer-v1/downloaded-v3/webmasters/queries.jsonl",
+    "sourceSHA256": "564199829cfa1c41525817c65ef888d136d626a2b53c6b35f27e008376740833",
+    "derived": ".artifacts/cqadupstack-transfer-v1/selected-inputs-v2/queries.jsonl",
+    "derivedSHA256": "c7a08263eac66843e99a7e84f400d843971b271a98275dfd6f647e5949c43d9e",
+    "rows": 506,
+    "bytes": 47480,
+    "nativeQueryFields": [
+      "original _id",
+      "original text",
+      "original title if present, otherwise empty"
+    ],
+    "omitted": "Unused metadata field only; no query text, ID, row or test label omitted or rewritten. Original176,865,650-byte source remains retained unchanged.",
+    "sourceFirstMetadataType": "dict"
+  },
+  "report": {
+    "path": "docs/technical-retrieval-review.html",
+    "sha256": "815d6fe2cfa71a78bcc7b98900a9d64c3802dd1898578e9e8ad18557d1d6d5c1",
+    "source": "scripts/render-technical-retrieval.py",
+    "sourceSHA256": "3feba224677a1423b8a47d1f66c8d5cbddb330d8a3824f1a84b3fc1aee9b1058",
+    "reproduction": {
+      "byteIdenticalLiveAndFreshArchive": true,
+      "differentPythonHashSeeds": [
+        1,
+        2
+      ],
+      "reportSHA256": "815d6fe2cfa71a78bcc7b98900a9d64c3802dd1898578e9e8ad18557d1d6d5c1",
+      "scope": "Final renderer sorts source IDs and resolves retained archive metadata; no corpus, score, ranking or displayed-content change. Original renderer is preserved in raw archivev1."
+    }
+  },
+  "scope": "Unchanged shipping profiles on a preselected complete technical duplicate-question domain. No prompt/fusion/default tuning. Not isolated model-weight causality, natural desktop/answer quality, controlled speed/power, training-data decontamination or competitor/product ranking.",
+  "featureStatesChanged": false,
+  "newerRuntimeSeparate": "The97c selected-model import fix is qualified separately; this comparison uses the same frozen6de normal app on both profiles. The native retrieval core is unchanged by that import entry-point fix."
+}
