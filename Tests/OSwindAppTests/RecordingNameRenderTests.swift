@@ -23,12 +23,34 @@ import SwiftUI
         while archive.busy || archive.names.loading || archive.names.saving || !archive.names.loaded,SuspendingClock.now<end {try await Task.sleep(for:.milliseconds(5))}
         XCTAssertFalse(archive.busy);XCTAssertFalse(archive.names.loading);XCTAssertFalse(archive.names.saving)
     }
-    private func render<Content:View>(_ content:Content,size:NSSize,dark:Bool,to path:URL,ready:()async throws->Void)async throws {
-        let view=NSHostingView(rootView:content.frame(width:size.width,height:size.height).background(Color(nsColor:.windowBackgroundColor)).preferredColorScheme(dark ? .dark:.light))
+    @MainActor private final class HostedAppearance {var mounted=false}
+    private struct HostedContent<Content:View>:View {
+        let content:Content,delay:Duration?,appeared:()->Void
+        @State private var mounted=false
+        var body:some View {
+            Group {
+                if delay==nil || mounted {content.onAppear(perform:appeared)}else {Color.clear}
+            }.task {
+                guard let delay else {return}
+                do {try await Task.sleep(for:delay);mounted=true}catch {}
+            }
+        }
+    }
+    private enum RenderWaitError:Error {case appearanceTimedOut}
+    private func render<Content:View>(_ content:Content,size:NSSize,dark:Bool,to path:URL,appearanceDelay:Duration?=nil,ready:()async throws->Void)async throws {
+        let appearance=HostedAppearance()
+        let hosted=HostedContent(content:content,delay:appearanceDelay,appeared:{appearance.mounted=true})
+        let view=NSHostingView(rootView:hosted.frame(width:size.width,height:size.height).background(Color(nsColor:.windowBackgroundColor)).preferredColorScheme(dark ? .dark:.light))
         let window=NSWindow(contentRect:.init(origin:.zero,size:size),styleMask:[.titled],backing:.buffered,defer:false)
         window.isReleasedWhenClosed=false;window.contentView=view
         defer {window.contentView=nil;window.close()}
-        view.layoutSubtreeIfNeeded();window.displayIfNeeded();try await ready()
+        view.layoutSubtreeIfNeeded();window.displayIfNeeded()
+        // The model may already be loaded by another owner. Wait for this
+        // particular hosted content to appear before reading its readiness.
+        let end=SuspendingClock.now.advanced(by:.seconds(15))
+        while !appearance.mounted,SuspendingClock.now<end {try await Task.sleep(for:.milliseconds(5))}
+        guard appearance.mounted else {XCTFail("Hosted content did not appear before render readiness");throw RenderWaitError.appearanceTimedOut}
+        try await ready()
         try await Task.sleep(for:.milliseconds(250));view.layoutSubtreeIfNeeded();window.displayIfNeeded()
         let bitmap=try XCTUnwrap(view.bitmapImageRepForCachingDisplay(in:view.bounds))
         view.cacheDisplay(in:view.bounds,to:bitmap)
@@ -52,6 +74,26 @@ import SwiftUI
         archive.deactivate()
         XCTAssertEqual(try app.store.get(original.id)?.text,original.text)
     }
+    func testRenderWaitsForActualHostedAppearanceBeforeReadiness()async throws {
+        guard let path=ProcessInfo.processInfo.environment["OSWIND_RECORDING_NAMES_UI_QA_DIR"] else {throw XCTSkip("Explicit owned recording-name component output required")}
+        let output=URL(fileURLWithPath:path).appendingPathComponent("appearance-control");try Paths.ensure(output)
+        var original=Memory(id:"owned-hosted-appearance",kind:.audio,app:"Owned meeting",title:"Authored hosted lifecycle",text:"Authored fixture; no audio or desktop capture.")
+        original.audioSessionID="owned-hosted-session";try app.store.insert(original)
+        let source=try XCTUnwrap(app.store.recordedMeetingPage().sources.first)
+        _=try app.store.saveRecordedMeetingName("Hosted lifecycle name",for:source)
+        let archive=app.recordedMeetings
+        archive.activate();try await settle(archive)
+        XCTAssertTrue(archive.names.loaded)
+        var actualAppearance=false
+        let content=RecordedMeetingsView(model:archive).environmentObject(app).onAppear {actualAppearance=true}
+        try await render(content,size:.init(width:1120,height:800),dark:false,to:output.appendingPathComponent("deferred-host.png"),appearanceDelay:.milliseconds(50)) {
+            XCTAssertTrue(actualAppearance,"A preloaded model is not this hosted view's appearance")
+            try await self.settle(archive)
+            XCTAssertTrue(archive.names.loaded);XCTAssertEqual(archive.names.rows.count,1)
+        }
+        archive.deactivate()
+        XCTAssertEqual(try app.store.get(original.id),original)
+    }
     func testRenderNamesConflictsEditorsAndDraftRecoveryInBothAppearances()async throws {
         guard let path=ProcessInfo.processInfo.environment["OSWIND_RECORDING_NAMES_UI_QA_DIR"] else {throw XCTSkip("Explicit owned recording-name component output required")}
         let output=URL(fileURLWithPath:path);try Paths.ensure(output)
@@ -62,7 +104,6 @@ import SwiftUI
         let archive=app.recordedMeetings
         func workspace(_ state:String,_ expected:Int)async throws {
             for dark in [false,true] {for (suffix,size) in [("regular",NSSize(width:1120,height:800)),("compact",NSSize(width:900,height:660))] {
-                archive.activate()
                 try await render(RecordedMeetingsView(model:archive).environmentObject(app),size:size,dark:dark,to:output.appendingPathComponent(state+"-"+suffix+(dark ? "-dark.png":"-light.png"))) {
                     try await self.settle(archive);XCTAssertEqual(archive.names.rows.count,expected);XCTAssertTrue(archive.names.loaded)
                     let session=try XCTUnwrap(archive.sessions.first)
