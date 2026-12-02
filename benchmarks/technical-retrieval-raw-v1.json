@@ -1,0 +1,44 @@
+{
+  "archiveSHA256": "60ab23486dd93147eecd1bef8721b2a25345a2c347ad3e7876767c6bd8f332cc",
+  "archiveBytes": 211690184,
+  "archivedFiles": 9248,
+  "allEntryHashesRecorded": true,
+  "commonCredentialMarkerMatches": 0,
+  "compressionSeconds": 107.17725941701792,
+  "parts": [
+    {
+      "path": "benchmarks/technical-retrieval-raw-v1.tar.xz.part01",
+      "bytes": 47185920,
+      "sha256": "98cefa66ef3043c41c0e19d58e1b8e23715084e310687c4ca0d6d53e0b26da74"
+    },
+    {
+      "path": "benchmarks/technical-retrieval-raw-v1.tar.xz.part02",
+      "bytes": 47185920,
+      "sha256": "e21d8a63821dea8d1a966da206912a11a6f5e07cb13d3ce9feae148f6e85f1d2"
+    },
+    {
+      "path": "benchmarks/technical-retrieval-raw-v1.tar.xz.part03",
+      "bytes": 47185920,
+      "sha256": "b56e3aed2823fb1673a6d0d73f8e63ad8e4ed42a67c03207af3b706a23d9eba8"
+    },
+    {
+      "path": "benchmarks/technical-retrieval-raw-v1.tar.xz.part04",
+      "bytes": 47185920,
+      "sha256": "5fb090d0d60f3502902063ac3b10bb890efea07f4d2839c3fd8f36c66f6fa015"
+    },
+    {
+      "path": "benchmarks/technical-retrieval-raw-v1.tar.xz.part05",
+      "bytes": 22946504,
+      "sha256": "17f857d8fadf8c84d3457d9cce653fa66436b1fd3d1962e6da528c92b20183f5"
+    }
+  ],
+  "actualPublicPartsJoinedAndHashVerified": true,
+  "allEntryHashesVerifiedAfterFreshExtraction": true,
+  "freshOfflineReaderPassed": true,
+  "freshReaderDoesNotClaimActualAppVerification": true,
+  "format": "OSwind complete technical retrieval archive v1",
+  "checkedDate": "2026-12-02",
+  "joinInstructions": "Concatenate numbered part files in order to technical-retrieval-raw-v1.tar.xz; verify archiveSHA256, extract to a new directory, then run python3 source-programs/review-technical-retrieval-archive.py --root .",
+  "reader": "scripts/review-technical-retrieval-archive.py",
+  "scope": "Complete replies/native public snapshots/selected original inputs and observed process/model metadata. Duplicate seed/backup data, binaries, unused query metadata and normal history omitted. No model starts, full-source-archive MD5, controlled energy/speed, answers or product ranking claim."
+}
