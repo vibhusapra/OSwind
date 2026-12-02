@@ -1,0 +1,128 @@
+{
+  "format": "OSwind separate OCR layout validation v1",
+  "scope": "Five fixed authored layouts, two styles, before any successful native layout execution. The staggered-column counterexample tests whether disjoint vertical boxes alone justify changing native column order. Flow cases expect original paragraph order; column cases preserve native order. CVPixelBuffer is synthetic BGRA conversion, not physical capture.",
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "padding": 64
+  },
+  "styles": [
+    {
+      "id": "large-light",
+      "fontSize": 32,
+      "background": 1.0,
+      "foreground": 0.0
+    },
+    {
+      "id": "medium-dark",
+      "fontSize": 24,
+      "background": 0.08,
+      "foreground": 0.95
+    }
+  ],
+  "items": [
+    {
+      "id": "new-mixed-en-ar",
+      "columns": [
+        {
+          "direction": "natural",
+          "lines": [
+            "Delivery planning",
+            "موعد المراجعة يوم الثلاثاء.",
+            "Lina checks the archive at 09:15.",
+            "الموعد النهائي هو 28 ديسمبر."
+          ]
+        }
+      ],
+      "expectedFlow": true
+    },
+    {
+      "id": "new-mixed-en-ja",
+      "columns": [
+        {
+          "direction": "natural",
+          "lines": [
+            "Archive planning",
+            "火曜日に記録を確認します。",
+            "Lina checks the design at 09:15.",
+            "公開日は12月28日です。"
+          ]
+        }
+      ],
+      "expectedFlow": true
+    },
+    {
+      "id": "two-english-columns",
+      "columns": [
+        {
+          "direction": "ltr",
+          "lines": [
+            "North project",
+            "Lina reviews the archive.",
+            "Review time: 09:15.",
+            "Release day: Tuesday."
+          ]
+        },
+        {
+          "direction": "ltr",
+          "lines": [
+            "South project",
+            "Omar reviews the design.",
+            "Review time: 16:45.",
+            "Release day: Friday."
+          ]
+        }
+      ],
+      "expectedFlow": false
+    },
+    {
+      "id": "english-arabic-columns",
+      "columns": [
+        {
+          "direction": "ltr",
+          "lines": [
+            "North project",
+            "Lina reviews the archive.",
+            "Review time: 09:15.",
+            "Release day: Tuesday."
+          ]
+        },
+        {
+          "direction": "rtl",
+          "lines": [
+            "مراجعة المشروع",
+            "سيراجع عمر التصميم يوم الجمعة.",
+            "موعد المراجعة هو 16:45.",
+            "تاريخ الإصدار هو 28 ديسمبر."
+          ]
+        }
+      ],
+      "expectedFlow": false
+    },
+    {
+      "id": "staggered-two-english-columns",
+      "columns": [
+        {
+          "direction": "ltr",
+          "lines": [
+            "North project",
+            "Lina reviews the archive.",
+            "Review time: 09:15.",
+            "Release day: Tuesday."
+          ]
+        },
+        {
+          "direction": "ltr",
+          "topOffset": 36.5,
+          "lines": [
+            "South project",
+            "Omar reviews the design.",
+            "Review time: 16:45.",
+            "Release day: Friday."
+          ]
+        }
+      ],
+      "expectedFlow": false
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "state": "passed",
+  "records": [
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "allCaseSelectorsChecked": 105,
+      "filters": {
+        "all": 105,
+        "over": 15,
+        "exact": 86,
+        "mixed": 6,
+        "unsupported": 9
+      },
+      "sourceSize": true,
+      "overlayToggle": true,
+      "ownedClipboardStub": true,
+      "unsupportedAndSupportedDiagnostics": true,
+      "emptyState": true,
+      "worstSort": true,
+      "overflow": false,
+      "errors": [],
+      "remoteRequests": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "allCaseSelectorsChecked": 105,
+      "filters": {
+        "all": 105,
+        "over": 15,
+        "exact": 86,
+        "mixed": 6,
+        "unsupported": 9
+      },
+      "sourceSize": true,
+      "overlayToggle": true,
+      "ownedClipboardStub": true,
+      "unsupportedAndSupportedDiagnostics": true,
+      "emptyState": true,
+      "worstSort": true,
+      "overflow": false,
+      "errors": [],
+      "remoteRequests": []
+    }
+  ],
+  "screenshots": {
+    "desktop-mixed-image.png": {
+      "bytes": 79716,
+      "sha256": "42135f545c8c67f726900de2dedcdadca04d39c5cc7bcde963903b4772dd8e79"
+    },
+    "desktop-mixed-text.png": {
+      "bytes": 86392,
+      "sha256": "6c22acfdc68e808b79ecde43e9ef2d21f41a4956d675d04f7f1ae2f6a753d3dc"
+    },
+    "desktop-overview.png": {
+      "bytes": 168807,
+      "sha256": "a6221da1f97e54e9204819c8bcc3df8e6acb74c5567dfc145885f6265464d305"
+    },
+    "desktop-rejected-proposal.png": {
+      "bytes": 165049,
+      "sha256": "b0566fb6640d693839717800620c90855d8dc9739ec25bf980e5a67674d0af94"
+    },
+    "narrow-compact-arabic.png": {
+      "bytes": 62961,
+      "sha256": "aa7a0c7d15b1006a7ecdcf0657ccc1810e0090b3af365d2cadabb17fd2462fcc"
+    },
+    "narrow-mixed-image.png": {
+      "bytes": 58898,
+      "sha256": "3c98cf435d1de884dc86d2c4956e1db4405b85686cb9661bc38339d7527e0b43"
+    },
+    "narrow-mixed-text.png": {
+      "bytes": 59741,
+      "sha256": "bab23c15ed5a1936fa899cc4c9f4c7b78c58791c7944a6a433080a12bf41f8a0"
+    },
+    "narrow-overview.png": {
+      "bytes": 87619,
+      "sha256": "2febdaac1b7e037e1ab0e344b5d5d9efc0929c5805243feb8b4e56c41d67bf19"
+    }
+  },
+  "visualReview": {
+    "inspectedImages": [
+      "desktop-mixed-image.png",
+      "desktop-mixed-text.png",
+      "desktop-overview.png",
+      "desktop-rejected-proposal.png",
+      "narrow-compact-arabic.png",
+      "narrow-mixed-image.png",
+      "narrow-mixed-text.png",
+      "narrow-overview.png"
+    ],
+    "finalImagesByteIdenticalToInspectedRevision2": true,
+    "scope": "All eight were opened and visually inspected. Final paragraph/pilot data addition leaves these sampled views byte-identical. All105selectors and controls were rerun against the final HTML."
+  },
+  "reportSHA256": "4506733a7cc1d7c6177899655c83ca9f49faabfd44054ad293e61c073cedf656"
+}

@@ -1,6 +1,6 @@
 {
   "html": "docs/desktop-memory-landscape-2026-12-02.html",
-  "sha256": "bc3a368e5e50ed55560430e1d95aee5271d8637b01050fd0303b3055fb1b6d26",
+  "sha256": "99b954a5eb9e67e936273ae7127e8b402f0d07e61cf19fe825baf7725af6d7a0",
   "sourceSHA256": "edfe859e220c2d7027cb59627dbe4859fedd2febe94e8159cf55a35fe5a15888",
   "results": [
     {
@@ -21,7 +21,7 @@
         },
         {
           "path": "docs/assets/landscape-december/desktop-requirement.png",
-          "sha256": "75c02c52a5faa56ddc34613927c26188b76802bf0f2bddd0d4178b533b5ff55b"
+          "sha256": "77c8d6c4ae7e12ae6eba13bb0a126d5da3962732eeb4595bcaee9f39f4868c79"
         }
       ],
       "errors": [],
@@ -42,11 +42,11 @@
         },
         {
           "path": "docs/assets/landscape-december/narrow-plan.png",
-          "sha256": "f2d6469ceed8a6a674c11f44b328f2bcfc03ce80bc5309289105dbe1cb6bc2ce"
+          "sha256": "c6cd4c74e62ed2d39051c4aee188b452ebf3283d40b457dc895f6f51d4e1d156"
         },
         {
           "path": "docs/assets/landscape-december/narrow-requirement.png",
-          "sha256": "f088f8be6cfd6c3914ff70401f9e4480bb601ee5045b0256f2e1eee64664d8ee"
+          "sha256": "7ccd3b9aa91ca245e6d87dc1e42e42be4e16ce627e466f5b3298544084a033fb"
         }
       ],
       "errors": [],
@@ -56,12 +56,18 @@
   ],
   "scope": "Standalone report two-layout/filter/source-text/empty-state/requirement-expansion checks. Source research is documentation, not competitor execution or price checkout.",
   "currentEvidenceRefresh": {
-    "newExpandedRequirement": "F071",
-    "newRequirementSamplesVisuallyInspected": [
+    "expandedRequirement": "F006",
+    "visuallyInspectedFinalSamples": [
       "desktop-requirement.png",
-      "narrow-requirement.png"
+      "narrow-requirement.png",
+      "narrow-plan.png"
     ],
-    "fourOverviewPlanImagesByteIdenticalToPreviouslyInspectedSamples": true,
-    "featureStatesChanged": false
+    "priorSampleByteEquality": {
+      "desktop-overview.png": true,
+      "desktop-plan.png": true,
+      "narrow-overview.png": true,
+      "narrow-plan.png": false
+    },
+    "all83FeatureStatesUnchanged": true
   }
 }

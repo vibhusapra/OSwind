@@ -1,0 +1,835 @@
+{
+  "format": "OSwind complete authored multilingual OCR qualification v1",
+  "checkedDate": "2026-12-02",
+  "preparationCommit": "be655515d4f65751ba2b301b5a2f14a32bf600d0",
+  "runtimeSourceUnchanged": "97c8572c070bbf13737908e9f8cf0a3c6ca1320b",
+  "cases": 105,
+  "uniqueRenderedImageHashes": 99,
+  "layouts": 10,
+  "initialBaseline": {
+    "command": [
+      "swift",
+      "test",
+      "--jobs",
+      "2",
+      "--filter",
+      "MultilingualOCRFixtureTests"
+    ],
+    "exitCode": 0,
+    "seconds": 116.64505970804021,
+    "sourceUnchanged": true,
+    "logSHA256": "6aa8cfcded271d16cab050090f60b42d785ab9372e57a7db6f99842b66f6f129"
+  },
+  "rejectedProposal": {
+    "command": [
+      "swift",
+      "test",
+      "--jobs",
+      "2",
+      "--filter",
+      "MultilingualOCRFixtureTests|OCRReadingOrderTests|OCRReadingOrderNativeTests"
+    ],
+    "exitCode": 1,
+    "seconds": 40.70376370893791,
+    "sourceUnchanged": true,
+    "logSHA256": "47b9eff575bdc9c8147a711f81e67615aa930b9d32532c1be7d5d7c596256bf7",
+    "methods": [
+      [
+        "OSwindCoreTests.MultilingualOCRFixtureTests testMeasureEveryAuthoredLanguageAndStyleThroughActualNativeOCRPaths",
+        "passed"
+      ],
+      [
+        "OSwindCoreTests.OCRReadingOrderNativeTests testSeparateNewFlowsColumnsAndPixelBufferThroughNativeOCR",
+        "failed"
+      ],
+      [
+        "OSwindCoreTests.OCRReadingOrderTests testAlignedColumnsPreserveNativeColumnOrder",
+        "passed"
+      ],
+      [
+        "OSwindCoreTests.OCRReadingOrderTests testAnyPartialVerticalOverlapPreservesWholeNativeOrder",
+        "passed"
+      ],
+      [
+        "OSwindCoreTests.OCRReadingOrderTests testEqualRowsAndEmptyOrSingleCollectionsKeepNativeOrder",
+        "passed"
+      ],
+      [
+        "OSwindCoreTests.OCRReadingOrderTests testInvalidOrUnboundedGeometryNeverAcquiresNewReadingOrder",
+        "passed"
+      ],
+      [
+        "OSwindCoreTests.OCRReadingOrderTests testManyDisjointRowsKeepEveryOriginalRegionExactlyOnce",
+        "passed"
+      ],
+      [
+        "OSwindCoreTests.OCRReadingOrderTests testSeparateMixedDirectionParagraphsUsePageOrderWithoutChangingTextOrBoxes",
+        "passed"
+      ],
+      [
+        "OSwindCoreTests.OCRReadingOrderTests testTouchingVerticalEdgesRemainASeparateStack",
+        "passed"
+      ]
+    ],
+    "threadSanitizerReports": 0
+  },
+  "finalRuns": {
+    "final-debug-v1": {
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--filter",
+        "MultilingualOCRFixtureTests|OCRReadingOrderTests|OCRReadingOrderNativeTests"
+      ],
+      "exitCode": 0,
+      "seconds": 69.2504239580594,
+      "sourceUnchanged": true,
+      "logSHA256": "3970b86ae3a331ed224642d28d35a2af22b14a43bd5d87530e2dd82bd309b881",
+      "methods": [
+        [
+          "OSwindCoreTests.MultilingualOCRFixtureTests testMeasureEveryAuthoredLanguageAndStyleThroughActualNativeOCRPaths",
+          "passed"
+        ],
+        [
+          "OSwindCoreTests.OCRReadingOrderNativeTests testSeparateNewFlowsColumnsAndPixelBufferThroughNativeOCR",
+          "passed"
+        ]
+      ],
+      "threadSanitizerReports": 0
+    },
+    "final-optimized-v1": {
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "-c",
+        "release",
+        "--filter",
+        "MultilingualOCRFixtureTests|OCRReadingOrderTests|OCRReadingOrderNativeTests"
+      ],
+      "exitCode": 0,
+      "seconds": 196.9506214999128,
+      "sourceUnchanged": true,
+      "logSHA256": "fea7c80ead7db52c17b976f0c9c0e46bd6512e795cb775e0bb1ffa0ae1a5688c",
+      "methods": [
+        [
+          "OSwindCoreTests.MultilingualOCRFixtureTests testMeasureEveryAuthoredLanguageAndStyleThroughActualNativeOCRPaths",
+          "passed"
+        ],
+        [
+          "OSwindCoreTests.OCRReadingOrderNativeTests testSeparateNewFlowsColumnsAndPixelBufferThroughNativeOCR",
+          "passed"
+        ]
+      ],
+      "threadSanitizerReports": 0
+    },
+    "final-tsan-v1": {
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--sanitize=thread",
+        "--filter",
+        "MultilingualOCRFixtureTests|OCRReadingOrderTests|OCRReadingOrderNativeTests"
+      ],
+      "exitCode": 0,
+      "seconds": 146.2587152090855,
+      "sourceUnchanged": true,
+      "logSHA256": "c5aa52c670e89bde823a57b819db97f1c1d2bd632e034734ff8c284ee75233b5",
+      "methods": [
+        [
+          "OSwindCoreTests.MultilingualOCRFixtureTests testMeasureEveryAuthoredLanguageAndStyleThroughActualNativeOCRPaths",
+          "passed"
+        ],
+        [
+          "OSwindCoreTests.OCRReadingOrderNativeTests testSeparateNewFlowsColumnsAndPixelBufferThroughNativeOCR",
+          "passed"
+        ]
+      ],
+      "threadSanitizerReports": 0
+    }
+  },
+  "groups": {
+    "all": {
+      "visual": {
+        "cases": 105,
+        "macroVisibleCER": 0.10626849146639909,
+        "microVisibleCER": 0.11417765511601759,
+        "macroSpaceCollapsedCER": 0.10019451246243007,
+        "visibleExact": 86,
+        "spaceCollapsedExact": 85,
+        "exactUTF8": 85,
+        "withinFixedFivePercentBand": 90
+      },
+      "snapshot": {
+        "cases": 105,
+        "macroVisibleCER": 0.10626849146639909,
+        "microVisibleCER": 0.11417765511601759,
+        "macroSpaceCollapsedCER": 0.10019451246243007,
+        "visibleExact": 86,
+        "spaceCollapsedExact": 85,
+        "exactUTF8": 85,
+        "withinFixedFivePercentBand": 90
+      },
+      "oracleLanguageDiagnostic": {
+        "cases": 96,
+        "macroVisibleCER": 0.02474275790322925,
+        "microVisibleCER": 0.02603990530943524,
+        "macroSpaceCollapsedCER": 0.02356985397239267,
+        "visibleExact": 86,
+        "spaceCollapsedExact": 85,
+        "exactUTF8": 85,
+        "withinFixedFivePercentBand": 90
+      }
+    },
+    "supportedMonolingual": {
+      "visual": {
+        "cases": 90,
+        "macroVisibleCER": 0.00694783065233342,
+        "microVisibleCER": 0.007529580494801004,
+        "macroSpaceCollapsedCER": 0.0062621215233545436,
+        "visibleExact": 83,
+        "spaceCollapsedExact": 82,
+        "exactUTF8": 82,
+        "withinFixedFivePercentBand": 87
+      },
+      "snapshot": {
+        "cases": 90,
+        "macroVisibleCER": 0.00694783065233342,
+        "microVisibleCER": 0.007529580494801004,
+        "macroSpaceCollapsedCER": 0.0062621215233545436,
+        "visibleExact": 83,
+        "spaceCollapsedExact": 82,
+        "exactUTF8": 82,
+        "withinFixedFivePercentBand": 87
+      },
+      "oracleLanguageDiagnostic": {
+        "cases": 90,
+        "macroVisibleCER": 0.00694783065233342,
+        "microVisibleCER": 0.007529580494801004,
+        "macroSpaceCollapsedCER": 0.0062621215233545436,
+        "visibleExact": 83,
+        "spaceCollapsedExact": 82,
+        "exactUTF8": 82,
+        "withinFixedFivePercentBand": 87
+      }
+    },
+    "unsupported": {
+      "visual": {
+        "cases": 9,
+        "macroVisibleCER": 0.9758763161402106,
+        "microVisibleCER": 0.9714912280701754,
+        "macroSpaceCollapsedCER": 0.917524203022829,
+        "visibleExact": 0,
+        "spaceCollapsedExact": 0,
+        "exactUTF8": 0,
+        "withinFixedFivePercentBand": 0
+      },
+      "snapshot": {
+        "cases": 9,
+        "macroVisibleCER": 0.9758763161402106,
+        "microVisibleCER": 0.9714912280701754,
+        "macroSpaceCollapsedCER": 0.917524203022829,
+        "visibleExact": 0,
+        "spaceCollapsedExact": 0,
+        "exactUTF8": 0,
+        "withinFixedFivePercentBand": 0
+      }
+    },
+    "mixed": {
+      "visual": {
+        "cases": 6,
+        "macroVisibleCER": 0.2916666666666667,
+        "microVisibleCER": 0.3333333333333333,
+        "macroSpaceCollapsedCER": 0.2831858407079646,
+        "visibleExact": 3,
+        "spaceCollapsedExact": 3,
+        "exactUTF8": 3,
+        "withinFixedFivePercentBand": 3
+      },
+      "snapshot": {
+        "cases": 6,
+        "macroVisibleCER": 0.2916666666666667,
+        "microVisibleCER": 0.3333333333333333,
+        "macroSpaceCollapsedCER": 0.2831858407079646,
+        "visibleExact": 3,
+        "spaceCollapsedExact": 3,
+        "exactUTF8": 3,
+        "withinFixedFivePercentBand": 3
+      },
+      "oracleLanguageDiagnostic": {
+        "cases": 6,
+        "macroVisibleCER": 0.2916666666666667,
+        "microVisibleCER": 0.3333333333333333,
+        "macroSpaceCollapsedCER": 0.2831858407079646,
+        "visibleExact": 3,
+        "spaceCollapsedExact": 3,
+        "exactUTF8": 3,
+        "withinFixedFivePercentBand": 3
+      }
+    }
+  },
+  "runtimeRestored": {
+    "runtimeBase": "97c8572c070bbf13737908e9f8cf0a3c6ca1320b",
+    "allProductionSourcePackageVendorAndModelInputsUnchangedFrom801": true,
+    "originalOCRSourceHashesReverified": {
+      "Sources/OSwindCore/VisualOCR.swift": "8204288e028c4ccf58940c3c51ac26b03064b05504c52bf4188ed26e62bc466f",
+      "Sources/OSwindCore/SnapshotCaptureSource.swift": "079b16df4f2e771e9b8d19c00413e6c81e898ebbb2cb0ba17d854590a40ccbb3"
+    },
+    "rejectedProposalShipped": false
+  },
+  "initialVsRestored": {
+    "cases": 105,
+    "restoredTextPairsIdentical": 105,
+    "restoredRegionPairsIdentical": 105,
+    "renderedImagesByteIdentical": 105,
+    "runtimeRestoredExactly": true,
+    "scope": "Initial frozen default baseline versus restored final Debug. The rejected proposal is separate and does not enter this equivalence."
+  },
+  "frozenEngines": {
+    "engines": 5,
+    "actualFiles": 50,
+    "allHashesMatch": true,
+    "names": [
+      "baseline-debug-v1",
+      "ordering-proposal-debug-v2",
+      "final-debug-v1",
+      "final-optimized-v1",
+      "final-tsan-v1"
+    ]
+  },
+  "readerControls": {
+    "positiveOverlaysPassed": 1,
+    "alteredEvidenceRejected": 5,
+    "originalFilesUnchanged": true,
+    "cases": [
+      {
+        "case": "positive",
+        "expectedPass": true,
+        "exitCode": 0
+      },
+      {
+        "case": "missing-case",
+        "expectedPass": false,
+        "exitCode": 1
+      },
+      {
+        "case": "changed-original",
+        "expectedPass": false,
+        "exitCode": 1
+      },
+      {
+        "case": "wrong-image",
+        "expectedPass": false,
+        "exitCode": 1
+      },
+      {
+        "case": "forged-support-category",
+        "expectedPass": false,
+        "exitCode": 1
+      },
+      {
+        "case": "invalid-native-box",
+        "expectedPass": false,
+        "exitCode": 1
+      }
+    ],
+    "scope": "Collection/schema/source/geometry/hash admission checks on retained evidence; no authentication against a fully rewritten archive or verification of neural inference by hashes."
+  },
+  "layoutReview": {
+    "state": "independently-reviewed-fixed-layouts",
+    "cases": 10,
+    "perCase": [
+      {
+        "id": "new-mixed-en-ar-large-light",
+        "expectedFlow": true,
+        "metrics": {
+          "visible": {
+            "referenceCodepoints": 92,
+            "observedCodepoints": 92,
+            "edits": 48,
+            "CER": 0.5217391304347826,
+            "exact": false
+          },
+          "spaceCollapsed": {
+            "referenceCodepoints": 108,
+            "observedCodepoints": 108,
+            "edits": 56,
+            "CER": 0.5185185185185185,
+            "exact": false
+          },
+          "exactUTF8": false
+        },
+        "imageSHA256": "6568834fbd95e852328b222674672afa8d44b82b3e506b34ec82cf4d97b0ce5c",
+        "rawOutputSHA256": "4a9b8838e7ee3b04d617e817471f5a791baf8db1dc753912b3c85100a0d71c17",
+        "nativeTextOrderRetainedByEveryProductPath": true,
+        "unshippedProposal": {
+          "changedOrder": true,
+          "visibleCER": 0.0
+        }
+      },
+      {
+        "id": "new-mixed-en-ar-medium-dark",
+        "expectedFlow": true,
+        "metrics": {
+          "visible": {
+            "referenceCodepoints": 92,
+            "observedCodepoints": 92,
+            "edits": 48,
+            "CER": 0.5217391304347826,
+            "exact": false
+          },
+          "spaceCollapsed": {
+            "referenceCodepoints": 108,
+            "observedCodepoints": 108,
+            "edits": 56,
+            "CER": 0.5185185185185185,
+            "exact": false
+          },
+          "exactUTF8": false
+        },
+        "imageSHA256": "34443fef47eab80214d1b5baba350153f1ca0d683ac0d4acabaefd3d05299c9a",
+        "rawOutputSHA256": "e9a288a8f1ceefb5bd7b8a1fc925c243d1cbab1d0827bebab632d1a362885817",
+        "nativeTextOrderRetainedByEveryProductPath": true,
+        "unshippedProposal": {
+          "changedOrder": true,
+          "visibleCER": 0.0
+        }
+      },
+      {
+        "id": "new-mixed-en-ja-large-light",
+        "expectedFlow": true,
+        "metrics": {
+          "visible": {
+            "referenceCodepoints": 68,
+            "observedCodepoints": 59,
+            "edits": 9,
+            "CER": 0.1323529411764706,
+            "exact": false
+          },
+          "spaceCollapsed": {
+            "referenceCodepoints": 77,
+            "observedCodepoints": 73,
+            "edits": 9,
+            "CER": 0.11688311688311688,
+            "exact": false
+          },
+          "exactUTF8": false
+        },
+        "imageSHA256": "876a18bf17ea811e921c27ddb8e0ff90c7f3145426e76b25a7f2c1cca4cc9666",
+        "rawOutputSHA256": "999a289035cec86e29db8864a4ed201f3de810e0d6694b209d353bbba9fec602",
+        "nativeTextOrderRetainedByEveryProductPath": true,
+        "unshippedProposal": {
+          "changedOrder": false,
+          "visibleCER": 0.1323529411764706
+        }
+      },
+      {
+        "id": "new-mixed-en-ja-medium-dark",
+        "expectedFlow": true,
+        "metrics": {
+          "visible": {
+            "referenceCodepoints": 68,
+            "observedCodepoints": 59,
+            "edits": 9,
+            "CER": 0.1323529411764706,
+            "exact": false
+          },
+          "spaceCollapsed": {
+            "referenceCodepoints": 77,
+            "observedCodepoints": 73,
+            "edits": 9,
+            "CER": 0.11688311688311688,
+            "exact": false
+          },
+          "exactUTF8": false
+        },
+        "imageSHA256": "d6738259c6678acfe52b090a3d1d569f0ad31c163932329395c0c7675f485687",
+        "rawOutputSHA256": "8b72ecfc422f44342c0798344e33245395170fbf0324f008c8423507a2d0d281",
+        "nativeTextOrderRetainedByEveryProductPath": true,
+        "unshippedProposal": {
+          "changedOrder": false,
+          "visibleCER": 0.1323529411764706
+        }
+      },
+      {
+        "id": "two-english-columns-large-light",
+        "expectedFlow": false,
+        "metrics": {
+          "visible": {
+            "referenceCodepoints": 138,
+            "observedCodepoints": 138,
+            "edits": 0,
+            "CER": 0.0,
+            "exact": true
+          },
+          "spaceCollapsed": {
+            "referenceCodepoints": 161,
+            "observedCodepoints": 161,
+            "edits": 0,
+            "CER": 0.0,
+            "exact": true
+          },
+          "exactUTF8": true
+        },
+        "imageSHA256": "18cb9dc2bdd349ad109c293c3cff383decad3c0dc6adecb8386793aa1b6bde3e",
+        "rawOutputSHA256": "8a29bb2cb005bdc520208281d3ab1da446ffb4b2f68f803a3da5ce0fcd86e63e",
+        "nativeTextOrderRetainedByEveryProductPath": true,
+        "unshippedProposal": {
+          "changedOrder": false,
+          "visibleCER": 0.0
+        }
+      },
+      {
+        "id": "two-english-columns-medium-dark",
+        "expectedFlow": false,
+        "metrics": {
+          "visible": {
+            "referenceCodepoints": 138,
+            "observedCodepoints": 138,
+            "edits": 0,
+            "CER": 0.0,
+            "exact": true
+          },
+          "spaceCollapsed": {
+            "referenceCodepoints": 161,
+            "observedCodepoints": 161,
+            "edits": 0,
+            "CER": 0.0,
+            "exact": true
+          },
+          "exactUTF8": true
+        },
+        "imageSHA256": "a714966c81fef485592c6a0f5187f5207eb9376f64f378da059607b753bb2d2f",
+        "rawOutputSHA256": "5fd3a040811fea4338d1dc388e9712b52b3e652e2ace9eb4b4c842e6c2d991c6",
+        "nativeTextOrderRetainedByEveryProductPath": true,
+        "unshippedProposal": {
+          "changedOrder": false,
+          "visibleCER": 0.0
+        }
+      },
+      {
+        "id": "english-arabic-columns-large-light",
+        "expectedFlow": false,
+        "metrics": {
+          "visible": {
+            "referenceCodepoints": 152,
+            "observedCodepoints": 152,
+            "edits": 0,
+            "CER": 0.0,
+            "exact": true
+          },
+          "spaceCollapsed": {
+            "referenceCodepoints": 179,
+            "observedCodepoints": 179,
+            "edits": 0,
+            "CER": 0.0,
+            "exact": true
+          },
+          "exactUTF8": true
+        },
+        "imageSHA256": "283ddb7f4e6df54a5f87d982845949fdad68255b6d575d2fc308b534457f0c8b",
+        "rawOutputSHA256": "b02b5f061d8f0c977d7686312db581009f3a7e70e326b5fe2d2be68b371541a0",
+        "nativeTextOrderRetainedByEveryProductPath": true,
+        "unshippedProposal": {
+          "changedOrder": false,
+          "visibleCER": 0.0
+        }
+      },
+      {
+        "id": "english-arabic-columns-medium-dark",
+        "expectedFlow": false,
+        "metrics": {
+          "visible": {
+            "referenceCodepoints": 152,
+            "observedCodepoints": 152,
+            "edits": 0,
+            "CER": 0.0,
+            "exact": true
+          },
+          "spaceCollapsed": {
+            "referenceCodepoints": 179,
+            "observedCodepoints": 179,
+            "edits": 0,
+            "CER": 0.0,
+            "exact": true
+          },
+          "exactUTF8": true
+        },
+        "imageSHA256": "da0d9f9b850094a9fcb7c314810239a9c93a4dfd05a7cdb6eb5b658f4f613ac2",
+        "rawOutputSHA256": "fc7a395245ef29c0d9db3553ae2a73cf4d50df6d71c1756377918fe2450314ff",
+        "nativeTextOrderRetainedByEveryProductPath": true,
+        "unshippedProposal": {
+          "changedOrder": false,
+          "visibleCER": 0.0
+        }
+      },
+      {
+        "id": "staggered-two-english-columns-large-light",
+        "expectedFlow": false,
+        "metrics": {
+          "visible": {
+            "referenceCodepoints": 138,
+            "observedCodepoints": 138,
+            "edits": 0,
+            "CER": 0.0,
+            "exact": true
+          },
+          "spaceCollapsed": {
+            "referenceCodepoints": 161,
+            "observedCodepoints": 161,
+            "edits": 0,
+            "CER": 0.0,
+            "exact": true
+          },
+          "exactUTF8": true
+        },
+        "imageSHA256": "d16dab95655d627c434a8c7384cbdbe53b1cc405eadcc4e2d79b95236d8e2b76",
+        "rawOutputSHA256": "c0c30d61c20b823732efbfd825508d64db25ed20fc0e066229e25a05b8b3e5bc",
+        "nativeTextOrderRetainedByEveryProductPath": true,
+        "unshippedProposal": {
+          "changedOrder": true,
+          "visibleCER": 0.5942028985507246
+        }
+      },
+      {
+        "id": "staggered-two-english-columns-medium-dark",
+        "expectedFlow": false,
+        "metrics": {
+          "visible": {
+            "referenceCodepoints": 138,
+            "observedCodepoints": 138,
+            "edits": 0,
+            "CER": 0.0,
+            "exact": true
+          },
+          "spaceCollapsed": {
+            "referenceCodepoints": 161,
+            "observedCodepoints": 161,
+            "edits": 0,
+            "CER": 0.0,
+            "exact": true
+          },
+          "exactUTF8": true
+        },
+        "imageSHA256": "9a79ef335d50ff97ad23ac9a19665f0082ba33a10157cd58e2b9f2a58c9855db",
+        "rawOutputSHA256": "4796e5a3db8a3a6364d12b6a010d22693b652e330658cb3b56ad17a884038fbe",
+        "nativeTextOrderRetainedByEveryProductPath": true,
+        "unshippedProposal": {
+          "changedOrder": false,
+          "visibleCER": 0.0
+        }
+      }
+    ],
+    "nativeTextOrderRetainedAcrossProductPaths": 10,
+    "proposalColumnRegressions": [
+      "staggered-two-english-columns-large-light"
+    ],
+    "proposalFlowGains": [
+      "new-mixed-en-ar-large-light",
+      "new-mixed-en-ar-medium-dark"
+    ],
+    "scope": "Independent original-text/shape/route and retained order/metric/image equivalence checks. Native control is an actual original-config Vision request, not the old app binary. Synthetic BGRA path is not physical capture. Passing collection does not imply all flow text orders are correct."
+  },
+  "modernDocumentPilot": {
+    "state": "exploratory-three-case-native-document-pilot",
+    "selection": {
+      "createdUTC": "2026-12-02T18:49:42.856061+00:00",
+      "scope": "Exploratory native macOS26 RecognizeDocumentsRequest pilot, explicitly selected from diagnosed mixed-order, staggered-column and unsupported-script cases. Not a complete benchmark or product implementation. No tuning after these outputs.",
+      "options": {
+        "automaticallyDetectLanguage": true,
+        "useLanguageCorrection": true,
+        "otherOptions": "native defaults"
+      },
+      "inputs": [
+        {
+          "id": "mixed-en-ar-large-light",
+          "image": "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/multilingual-ocr-v1/final-debug-v1/measurements/images/mixed-en-ar-large-light.png",
+          "sha256": "5790fd057f4679c53900189626cf2d2a00718d638b8323d05f4b2b3518d0f2f5"
+        },
+        {
+          "id": "staggered-two-english-columns-large-light",
+          "image": "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/multilingual-ocr-v1/final-debug-v1/layouts/staggered-two-english-columns-large-light.png",
+          "sha256": "d16dab95655d627c434a8c7384cbdbe53b1cc405eadcc4e2d79b95236d8e2b76"
+        },
+        {
+          "id": "hi-IN-large-light",
+          "image": "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/multilingual-ocr-v1/final-debug-v1/measurements/images/hi-IN-large-light.png",
+          "sha256": "9e387e7fa697ea992c521417648da2bb63083ec2bd604fc65db4ab9cacdce648"
+        }
+      ]
+    },
+    "catalog": {
+      "os": "Version 26.6.2 (Build 25G83)",
+      "revision": "revision1",
+      "supportedLanguages": [
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(en), script: nil, region: Optional(US)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(fr), script: nil, region: Optional(FR)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(it), script: nil, region: Optional(IT)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(de), script: nil, region: Optional(DE)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(es), script: nil, region: Optional(ES)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(pt), script: nil, region: Optional(BR)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(zh), script: Optional(Hans), region: nil))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(zh), script: Optional(Hant), region: nil))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(yue), script: Optional(Hans), region: nil))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(yue), script: Optional(Hant), region: nil))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(ko), script: nil, region: Optional(KR)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(ja), script: nil, region: Optional(JP)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(ru), script: nil, region: Optional(RU)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(uk), script: nil, region: Optional(UA)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(th), script: nil, region: Optional(TH)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(vi), script: nil, region: Optional(VT)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(ar), script: nil, region: Optional(SA)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(ars), script: nil, region: Optional(SA)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(tr), script: nil, region: Optional(TR)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(id), script: nil, region: Optional(ID)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(cs), script: nil, region: Optional(CZ)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(da), script: nil, region: Optional(DK)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(nl), script: nil, region: Optional(NL)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(no), script: nil, region: Optional(NO)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(nn), script: nil, region: Optional(NO)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(nb), script: nil, region: Optional(NO)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(ms), script: nil, region: Optional(MY)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(pl), script: nil, region: Optional(PL)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(ro), script: nil, region: Optional(RO)))",
+        "Language(components: Foundation.Locale.Language.Components(languageCode: Optional(sv), script: nil, region: Optional(SE)))"
+      ]
+    },
+    "options": {
+      "automaticallyDetectLanguage": true,
+      "customWords": [],
+      "keepResourcesLoaded": false,
+      "maximumCandidateCount": 3,
+      "minimumTextHeightFraction": 0.03125,
+      "recognitionLanguages": [
+        {
+          "components": {
+            "languageCode": "en",
+            "region": "US"
+          }
+        }
+      ],
+      "useLanguageCorrection": true
+    },
+    "cases": [
+      {
+        "id": "mixed-en-ar-large-light",
+        "metrics": {
+          "visible": {
+            "referenceCodepoints": 96,
+            "observedCodepoints": 96,
+            "edits": 56,
+            "CER": 0.5833333333333334,
+            "exact": false
+          },
+          "spaceCollapsed": {
+            "referenceCodepoints": 113,
+            "observedCodepoints": 113,
+            "edits": 64,
+            "CER": 0.5663716814159292,
+            "exact": false
+          },
+          "exactUTF8": false
+        },
+        "transcripts": [
+          "Project review\nMaya reviews the design at 14:30.\nمن المقرر إطلاق الإصدار يوم الخميس.\nالميزانية المعتمدة: 42 وحدة."
+        ],
+        "rawSHA256": "c747ea9baba9b372a99dda1396b31b15e53b7aa8b996a330a5b1b5f48ae95d57"
+      },
+      {
+        "id": "staggered-two-english-columns-large-light",
+        "metrics": {
+          "visible": {
+            "referenceCodepoints": 138,
+            "observedCodepoints": 138,
+            "edits": 0,
+            "CER": 0.0,
+            "exact": true
+          },
+          "spaceCollapsed": {
+            "referenceCodepoints": 161,
+            "observedCodepoints": 161,
+            "edits": 0,
+            "CER": 0.0,
+            "exact": true
+          },
+          "exactUTF8": true
+        },
+        "transcripts": [
+          "North project\nLina reviews the archive.\nReview time: 09:15.\nRelease day: Tuesday.\nSouth project\nOmar reviews the design.\nReview time: 16:45.\nRelease day: Friday."
+        ],
+        "rawSHA256": "c52c0d5f11bc6ff53d2b5fa1688fdd07e9ccfeeac8b9794016b97865b20fbdfc"
+      },
+      {
+        "id": "hi-IN-large-light",
+        "metrics": {
+          "visible": {
+            "referenceCodepoints": 100,
+            "observedCodepoints": 0,
+            "edits": 100,
+            "CER": 1.0,
+            "exact": false
+          },
+          "spaceCollapsed": {
+            "referenceCodepoints": 119,
+            "observedCodepoints": 0,
+            "edits": 119,
+            "CER": 1.0,
+            "exact": false
+          },
+          "exactUTF8": false
+        },
+        "transcripts": [
+          "     \n      \n   "
+        ],
+        "rawSHA256": "3199d28a66223b3d0a154ca29e56e9b65b60f023bf137e6ff4f212c2b1c72987"
+      }
+    ],
+    "scope": "Three diagnosed cases chosen after legacy baseline; no general comparison or shipping implementation. Native26 document request preserves the same mixed-language grouping, preserves native column order and returns whitespace for this Hindi input. No new model/default/provider adopted. Uncontrolled wall times are diagnostic only."
+  },
+  "offlineContracts": {
+    "tests": 8,
+    "passed": 8,
+    "failed": 0,
+    "stderrSHA256": "8e3c1413f96cc56b95dceb18b30bb38d912cf70e3e87b1721054bc5c3f0dcb5f"
+  },
+  "reportQA": "multilingual-ocr-report-qa-v1.json",
+  "publicQuality": "multilingual-ocr-quality-v1.json",
+  "protocol": "multilingual-ocr-protocol-v1.json",
+  "archive": {
+    "path": "benchmarks/multilingual-ocr-raw-v1.tar.xz",
+    "creation": {
+      "bytes": 11896928,
+      "sha256": "e6f1f94f8ccf296e696fcf33943477df922fa2dc4351a0e56e42bc49b7df7fa5",
+      "files": 1291,
+      "sourceBytes": 58762003,
+      "seconds": 2.946069834055379
+    },
+    "freshVerification": {
+      "archiveBytes": 11896928,
+      "archiveSHA256": "e6f1f94f8ccf296e696fcf33943477df922fa2dc4351a0e56e42bc49b7df7fa5",
+      "files": 1291,
+      "everyEntryHashAndSizeMatched": true,
+      "fiveNativeMatricesFreshlyScored": true,
+      "allThreeFinalMetricGroupsIdentical": true,
+      "nativeLayoutReaderPassed": true,
+      "rejectedColumnRegressionRetained": true,
+      "freshStandaloneReportByteIdentical": true,
+      "reportSHA256": "4506733a7cc1d7c6177899655c83ca9f49faabfd44054ad293e61c073cedf656",
+      "commonCredentialMarkerMatches": 0,
+      "scope": "Offline extracted original-text/image/geometry/metric/source consistency and exact report reproduction. Actual engine binaries are excluded; no native inference or model process rerun."
+    }
+  },
+  "sourcePrograms": {
+    "scripts/review-multilingual-ocr.py": "44eb9cb805c102b12e881f53f70cc05c87b3d41d700a97a4a3e0ae1f74a8a477",
+    "scripts/review-ocr-layouts.py": "4470ddd4d3746cc81547193bd0959b9d1635acb8f7f174fb36f108ebd9627e0b",
+    "scripts/render-multilingual-ocr.py": "6fb141fda1b6d3da87ba4032f96449e48d60e384b195c1dfcd03a4e5b472ee38",
+    "scripts/test-multilingual-ocr.py": "3d9de32b572404638e4586d70a4ed711804dd3cc42de8b65e7b9be27a3e13865"
+  },
+  "featureStatesChanged": false,
+  "scope": "Complete authored native collection and Unicode scoring, not natural desktop/whole-language/backend/GPU/power/competitor qualification. Native paths retain original behavior after rejecting an actual column regression. Collector success is distinct from quality success. Actual engines reverified locally; offline archive has manifests only. CI steps configured; hosted execution remains separate."
+}
