@@ -1,0 +1,24 @@
+{
+  "format": "OSwind OpenRecall component evidence archive v1",
+  "archiveBytes": 70978540,
+  "archiveSHA256": "0c2b086943fece7df3e22f3aff7330450bb2b9c899d05d130ddec9d6b4deeada",
+  "parts": [
+    {
+      "path": "benchmarks/openrecall-retrieval-raw-v1.tar.xz.part01",
+      "bytes": 47185920,
+      "sha256": "9ee5d8c9c58541855e9032ac2494ccbd8dbe824d9e03aa67a170f2938ee62043"
+    },
+    {
+      "path": "benchmarks/openrecall-retrieval-raw-v1.tar.xz.part02",
+      "bytes": 23792620,
+      "sha256": "3e6f5e9b07ba91c79b8314060c573531da627ede2b67480ce0119a5ecce0d2c1"
+    }
+  ],
+  "files": 81,
+  "everyExtractedFileMatchesManifest": true,
+  "actualPublicPartsRejoined": true,
+  "freshExtractedOfflineComparisonPassed": true,
+  "commonCredentialMarkerMatches": 0,
+  "excluded": "No model weights, installed environments, cache, general desktop history, private HTTP headers or duplicated altered databases.",
+  "license": "OpenRecall source under upstream retains its full AGPLv3 LICENSE; this is a separate evaluation, not an OSwind app dependency. Dataset card CC BY-SA4.0; original post IDs retain attribution. Model weights absent."
+}

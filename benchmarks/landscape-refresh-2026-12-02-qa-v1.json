@@ -1,6 +1,6 @@
 {
   "html": "docs/desktop-memory-landscape-2026-12-02.html",
-  "sha256": "cf8d9e5789b8a608ddacc6d023d7b2c38109b24e6f96eb9f85151b0545523e51",
+  "sha256": "bc3a368e5e50ed55560430e1d95aee5271d8637b01050fd0303b3055fb1b6d26",
   "sourceSHA256": "edfe859e220c2d7027cb59627dbe4859fedd2febe94e8159cf55a35fe5a15888",
   "results": [
     {
@@ -21,7 +21,7 @@
         },
         {
           "path": "docs/assets/landscape-december/desktop-requirement.png",
-          "sha256": "5fb5caf4db7fbfe8df60069137c69224c0880d98a669b54ccd7d891a823f6c4e"
+          "sha256": "75c02c52a5faa56ddc34613927c26188b76802bf0f2bddd0d4178b533b5ff55b"
         }
       ],
       "errors": [],
@@ -46,7 +46,7 @@
         },
         {
           "path": "docs/assets/landscape-december/narrow-requirement.png",
-          "sha256": "f0ae9cef6c1ffd4d3daf55a3fae1a3038e3da55057c29aabce641f6eeae05523"
+          "sha256": "f088f8be6cfd6c3914ff70401f9e4480bb601ee5045b0256f2e1eee64664d8ee"
         }
       ],
       "errors": [],
@@ -55,12 +55,13 @@
     }
   ],
   "scope": "Standalone report two-layout/filter/source-text/empty-state/requirement-expansion checks. Source research is documentation, not competitor execution or price checkout.",
-  "rawQAArchive": {
-    "path": "benchmarks/landscape-refresh-2026-12-02-qa-raw-v1.zip",
-    "bytes": 1482261,
-    "sha256": "e1cefd598f8c748927b28417bdd016b58fdf39fc0422d9e4594306c397744a93",
-    "allEntryHashesAndCRCVerified": true,
-    "scope": "QA scripts, retained initial narrow intrinsic-width failure, prior screenshots and functional-only review. Final screenshots are separate source files in docs/assets/landscape-december. No competitor runs or full fetched vendor pages included."
-  },
-  "visualReview": "Final six desktop/narrow images visually inspected; mobile requirements changed from sideways table to readable stacked entries after initial overflow correction. The two final requirement images were reinspected after the final layout change."
+  "currentEvidenceRefresh": {
+    "newExpandedRequirement": "F071",
+    "newRequirementSamplesVisuallyInspected": [
+      "desktop-requirement.png",
+      "narrow-requirement.png"
+    ],
+    "fourOverviewPlanImagesByteIdenticalToPreviouslyInspectedSamples": true,
+    "featureStatesChanged": false
+  }
 }
