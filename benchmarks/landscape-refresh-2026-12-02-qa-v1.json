@@ -1,0 +1,66 @@
+{
+  "html": "docs/desktop-memory-landscape-2026-12-02.html",
+  "sha256": "cf8d9e5789b8a608ddacc6d023d7b2c38109b24e6f96eb9f85151b0545523e51",
+  "sourceSHA256": "edfe859e220c2d7027cb59627dbe4859fedd2febe94e8159cf55a35fe5a15888",
+  "results": [
+    {
+      "name": "desktop",
+      "width": 1600,
+      "height": 1100,
+      "products": 24,
+      "requirements": 83,
+      "allFamiliesAndAcceptanceFiltersVerified": true,
+      "screenshots": [
+        {
+          "path": "docs/assets/landscape-december/desktop-overview.png",
+          "sha256": "97b6c489119efd0d9b05b1799f3d79b8820dfb9f3b70bf763318419b46b4e3fb"
+        },
+        {
+          "path": "docs/assets/landscape-december/desktop-plan.png",
+          "sha256": "48ff02678a3cae1dd102384bf805fddf3775343662657da18ac9d7de1749a13f"
+        },
+        {
+          "path": "docs/assets/landscape-december/desktop-requirement.png",
+          "sha256": "5fb5caf4db7fbfe8df60069137c69224c0880d98a669b54ccd7d891a823f6c4e"
+        }
+      ],
+      "errors": [],
+      "runtimeNetworkRequests": [],
+      "horizontalOverflow": false
+    },
+    {
+      "name": "narrow",
+      "width": 390,
+      "height": 1000,
+      "products": 24,
+      "requirements": 83,
+      "allFamiliesAndAcceptanceFiltersVerified": true,
+      "screenshots": [
+        {
+          "path": "docs/assets/landscape-december/narrow-overview.png",
+          "sha256": "157433ffbe8db8400e48c38ed07448e286fb47fc0738c828c556fc5b6af28c75"
+        },
+        {
+          "path": "docs/assets/landscape-december/narrow-plan.png",
+          "sha256": "f2d6469ceed8a6a674c11f44b328f2bcfc03ce80bc5309289105dbe1cb6bc2ce"
+        },
+        {
+          "path": "docs/assets/landscape-december/narrow-requirement.png",
+          "sha256": "f0ae9cef6c1ffd4d3daf55a3fae1a3038e3da55057c29aabce641f6eeae05523"
+        }
+      ],
+      "errors": [],
+      "runtimeNetworkRequests": [],
+      "horizontalOverflow": false
+    }
+  ],
+  "scope": "Standalone report two-layout/filter/source-text/empty-state/requirement-expansion checks. Source research is documentation, not competitor execution or price checkout.",
+  "rawQAArchive": {
+    "path": "benchmarks/landscape-refresh-2026-12-02-qa-raw-v1.zip",
+    "bytes": 1482261,
+    "sha256": "e1cefd598f8c748927b28417bdd016b58fdf39fc0422d9e4594306c397744a93",
+    "allEntryHashesAndCRCVerified": true,
+    "scope": "QA scripts, retained initial narrow intrinsic-width failure, prior screenshots and functional-only review. Final screenshots are separate source files in docs/assets/landscape-december. No competitor runs or full fetched vendor pages included."
+  },
+  "visualReview": "Final six desktop/narrow images visually inspected; mobile requirements changed from sideways table to readable stacked entries after initial overflow correction. The two final requirement images were reinspected after the final layout change."
+}
