@@ -1,5 +1,7 @@
 # Benchmark protocol and results
 
+[Native indexing diagnostics](index-runtime-diagnostics-v1.json): complete unchanged-app5,183-source trace, independently reconstructed541 embedding calls/5,899 inputs and5,898 stored vectors. Eight exploratory16/32 API trials retain identical vectors but inconsistent timing direction; proposed batch increase rejected. Nine portable negative controls reject, two positives pass. No speedup, energy or product-ranking claim. [All trials and replay](../docs/INDEX-RUNTIME-DIAGNOSTICS.md).
+
 [Recording-name render readiness](recording-render-readiness-v1.json): controlled delayed actual appearance fails the original no-busy predicate; corrected selected-name completion passes two methods in Debug/optimized/TSan, zero skips/failures/races, all14 images each. All28 optimized/sanitizer images match inspected Debug pixels. Fixture-only; historical hosted cause unassigned. [Hosted history](qwen-setup-hosted-history-v1.json) preserves earlier renderer/media-lock/vault-detach failures and later exact909 all3green/initial3017pass210skip evidence on identical committed source trees; no root-cause fix inferred.
 
 
