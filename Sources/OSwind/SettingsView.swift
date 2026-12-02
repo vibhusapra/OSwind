@@ -17,7 +17,7 @@ struct SettingsView: View {
     @State private var browserPrivacySetup = ""
     @State private var browserPrivacySetupBusy = false
     @State private var showSyncPairing=false
-    @State private var downloadName = "qwen3-embedding:0.6b"
+    @State private var downloadName = SearchConfiguration.defaultLocalModel
     init(initialTab: String = "Capture") { _tab = State(initialValue:initialTab) }
     var body: some View {
         VStack(alignment:.leading,spacing:18) {
@@ -123,6 +123,7 @@ struct SettingsView: View {
     }
     private var models: some View {
         Group {
+            Section("Local search setup") { RecommendedSearchSetupView() }
             Section("Answer engine") {
                 Picker("Provider",selection:$m.settings.ai.provider) { ForEach(AIProvider.allCases,id:\.self) { Text($0.label).tag($0) } }.onChange(of:m.settings.ai.provider) { _,provider in key = ""; keyStatus = ""; if provider == .ollama { m.settings.ai.endpoint = "http://127.0.0.1:11434"; m.settings.ai.model = AIConfiguration.defaultLocalModel }; if provider == .anthropic { m.settings.ai.endpoint = "https://api.anthropic.com"; m.settings.ai.model = "" }; if provider == .compatible { m.settings.ai.endpoint = "https://api.openai.com/v1"; m.settings.ai.model = "" } }
                 Text("Evidence mode needs no model. Apple Intelligence requires macOS 26 and enabled model assets. Ollama uses local Metal acceleration on Apple Silicon. Choose the search model separately below; Apple capture indexing stays available.").font(.caption).foregroundStyle(.secondary)
@@ -156,7 +157,7 @@ struct SettingsView: View {
                     Text("Apple · lightweight English").tag(EmbeddingProvider.apple)
                     Text("Ollama · local GPU embeddings").tag(EmbeddingProvider.ollama)
                 }
-                Text("The Apple path is ready without downloads. A multilingual embedding model can improve meaning-based recall; it uses more memory and energy. New captures remain searchable by text while its separate index is built.").font(.caption).foregroundStyle(.secondary)
+                Text("Apple embeddings work without a download. The recommended local model uses additional memory for meaning-based search. New captures remain searchable by text while its separate index is built.").font(.caption).foregroundStyle(.secondary)
                 Picker("Search strategy",selection:$m.settings.search.indexPolicy) {
                     Text("Automatic").tag(SearchIndexPolicy.automatic)
                     Text("Exact · exhaustive scan").tag(SearchIndexPolicy.exact)
@@ -194,7 +195,7 @@ struct SettingsView: View {
                 if !m.localModels.listing.runtime.isEmpty { Text(m.localModels.listing.runtime).font(.caption).textSelection(.enabled) }
                 if let warning = m.localModels.listing.runtimeWarning { Text(warning).font(.caption).foregroundStyle(.secondary) }
                 HStack { TextField("Model to download",text:$downloadName); Button("Download to selected server") { m.localModels.pull(downloadName) }.disabled(!m.localModels.canWork || m.localModels.download != nil || m.localModels.preparing != nil || downloadName.isEmpty) }
-                HStack { Button("Embedding · 0.6B") { m.localModels.select(.search); downloadName = "qwen3-embedding:0.6b" }; Button("Chat · Qwen3.5 4B") { m.localModels.select(.answer); downloadName = AIConfiguration.defaultLocalModel }; Button("Chat · Gemma4 E4B") { m.localModels.select(.answer); downloadName = AIConfiguration.largerLocalModel } }.font(.caption)
+                HStack { Button("Embedding · 0.6B") { m.localModels.select(.search); downloadName = SearchConfiguration.defaultLocalModel }; Button("Chat · Qwen3.5 4B") { m.localModels.select(.answer); downloadName = AIConfiguration.defaultLocalModel }; Button("Chat · Gemma4 E4B") { m.localModels.select(.answer); downloadName = AIConfiguration.largerLocalModel } }.font(.caption)
                 Text("Check the destination before Download. Presets fill the field; chat presets select the answer server when Ollama answers are enabled. Choose the downloaded model in Answer engine or Search model. Qwen3.5 4B is smaller; Gemma4 E4B needs more storage and memory. First answers may require model startup.").font(.caption).foregroundStyle(.secondary)
                 if let download = m.localModels.download {
                     Text("\(download.cancelling ? "Cancelling" : "Downloading") \(download.model) · \(download.endpoint)").font(.caption)

@@ -1,0 +1,57 @@
+{
+  "html": "docs/qwen-retrieval-review.html",
+  "sha256": "9a8fe4ccb3bce01ef1fe1b06d66cc1af3aac85005b0fc19f48cbc85b91e3de59",
+  "results": [
+    {
+      "name": "desktop",
+      "width": 1600,
+      "height": 1100,
+      "counts": {
+        "better": 72,
+        "worse": 48,
+        "tied": 180,
+        "all": 300
+      },
+      "expandedRegressionQuery": "94",
+      "screenshots": [
+        {
+          "path": "docs/assets/qwen-retrieval/desktop.png",
+          "sha256": "86700bc66f2f51f562bb3e0187c1e3a2171a4225db687015f7771b7e7e6b4876"
+        },
+        {
+          "path": "docs/assets/qwen-retrieval/desktop-case.png",
+          "sha256": "da0729701e3b55aa1253db52ad1d4600ace97c2edd0f5c513771669cf860ace2"
+        }
+      ],
+      "pageErrors": [],
+      "runtimeNetworkRequests": [],
+      "horizontalOverflow": false
+    },
+    {
+      "name": "narrow",
+      "width": 390,
+      "height": 1000,
+      "counts": {
+        "better": 72,
+        "worse": 48,
+        "tied": 180,
+        "all": 300
+      },
+      "expandedRegressionQuery": "94",
+      "screenshots": [
+        {
+          "path": "docs/assets/qwen-retrieval/narrow.png",
+          "sha256": "8f0c3e8a5ac83e805e6ea1ea645ecf045b8c60ba19bf09302a2978934537cf60"
+        },
+        {
+          "path": "docs/assets/qwen-retrieval/narrow-case.png",
+          "sha256": "98c79553c4a22deb9c06fa740576a6b3ca654478cc20bc0dc2b053cd5df8aa0c"
+        }
+      ],
+      "pageErrors": [],
+      "runtimeNetworkRequests": [],
+      "horizontalOverflow": false
+    }
+  ],
+  "scope": "Local standalone HTML filters/sort/source expansion, empty state and two layouts. No inference rerun or OS clipboard."
+}

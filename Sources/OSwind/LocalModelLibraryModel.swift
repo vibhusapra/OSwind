@@ -49,14 +49,25 @@ struct LocalModelLibraryOperations: Sendable {
         let endpoint: String
         var cancelling = false
     }
+    struct DownloadResult {
+        let endpoint: String
+        let model: String
+        let message: String
+    }
+    struct StartResult {
+        let endpoint: String
+        let message: String
+    }
 
     @Published private(set) var role: LocalModelLibraryRole = .answer
     @Published private(set) var endpoints: [LocalModelLibraryRole: String] = [:]
     @Published private(set) var listings: [String: Listing] = [:]
     @Published private(set) var download: Download?
     @Published private(set) var downloadOutcome: String?
+    @Published private(set) var downloadResult: DownloadResult?
     @Published private(set) var startingEndpoint: String?
     @Published private(set) var startOutcome: String?
+    @Published private(set) var startResult: StartResult?
     @Published private(set) var pendingInspections = 0
     @Published private(set) var answerModel: String?
     @Published private(set) var preparing: PreparationWork?
@@ -165,16 +176,19 @@ struct LocalModelLibraryOperations: Sendable {
         catch { update(endpoint) { $0.status = error.localizedDescription }; return }
         startingEndpoint = endpoint
         startOutcome = nil
+        startResult = nil
         startTask = Task { [weak self] in
             defer { self?.startTask = nil; self?.startingEndpoint = nil }
             do {
                 let message = try await operation(endpoint)
                 guard !Task.isCancelled, self?.canWork == true, self?.endpoints.values.contains(endpoint) == true else { return }
                 self?.startOutcome = "\(endpoint): \(message)"
+                self?.startResult = StartResult(endpoint: endpoint, message: message)
                 self?.inspectEndpoint(endpoint)
             } catch {
                 guard !Task.isCancelled, self?.canWork == true, self?.endpoints.values.contains(endpoint) == true else { return }
                 self?.startOutcome = "\(endpoint): " + error.localizedDescription
+                self?.startResult = StartResult(endpoint: endpoint, message: error.localizedDescription)
             }
         }
     }
@@ -186,9 +200,14 @@ struct LocalModelLibraryOperations: Sendable {
             try validate(endpoint)
             guard !model.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw OSwindError.invalid("Choose a model to download") }
             guard !model.lowercased().hasSuffix(":cloud"), !model.lowercased().hasSuffix("-cloud") else { throw OSwindError.invalid("Choose a local model; cloud model aliases are not supported in local mode") }
-        } catch { downloadOutcome = error.localizedDescription; return }
+        } catch {
+            downloadOutcome = error.localizedDescription
+            downloadResult = DownloadResult(endpoint: endpoint, model: model, message: error.localizedDescription)
+            return
+        }
         let id = UUID()
         downloadOutcome = nil
+        downloadResult = nil
         download = Download(id: id, model: model, endpoint: endpoint)
         pullTask = Task { [weak self] in
             var outcome: String
@@ -205,7 +224,10 @@ struct LocalModelLibraryOperations: Sendable {
             }
             guard let self, self.download?.id == id else { return }
             self.pullTask = nil; self.download = nil
-            if !self.retired { self.downloadOutcome = "\(endpoint): \(outcome)" }
+            if !self.retired {
+                self.downloadOutcome = "\(endpoint): \(outcome)"
+                self.downloadResult = DownloadResult(endpoint: endpoint, model: model, message: outcome)
+            }
             if !Task.isCancelled, self.canWork, self.endpoints.values.contains(endpoint) { self.inspectEndpoint(endpoint) }
         }
     }
