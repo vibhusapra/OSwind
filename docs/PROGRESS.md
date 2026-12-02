@@ -1,5 +1,12 @@
 # OSwind delivery ledger
 
+## 2026-12-01 — external retrieval reveals weak default Apple semantic ranking
+
+The actual qualified b239710 app completes **900 attempts on all 300 SciFact test queries/5,183 original abstracts**, with zero process failures or coverage warnings. Keyword/Apple-hybrid/Apple-semantic nDCG@10 is **0.679830 /0.345740 /0.043019**; Recall@10 is 0.793278 /0.628167 /0.068333. The weak hybrid/semantic outcomes remain visible. This is an independently labeled scientific retrieval transfer check under an explicit isolated public-corpus redaction exception, not answer accuracy, desktop quality or a product ranking. No app default/model/fusion tuning or rebuild.
+
+Separate raw/SQLite review recomputes every score and checks all originals; nine offline methods pass, six altered records are rejected, and two unmodified/restored copies pass. Initial default redaction/private-file setup failures, a refused direct SQLite control mutation, first asynchronous UI-QA timing issue and initial archive size-guard refusal remain retained. Final all 300-case review passes desktop/narrow interactions and four visual inspections. Two complete raw ZIP parts carry 2,838 unique files and verified hashes/CRC. All 83 feature statuses/full-v0 gates remain unchanged. Next: separately freeze the installed local embedding profile and test broader generalization before changing retrieval. [Interactive review](external-retrieval-review.html) · [Procedure/limits](EXTERNAL-RETRIEVAL.md) · [Receipt](../benchmarks/external-retrieval-scifact-v1.json).
+
+
 ## 2026-12-01 — owner export fixture waits for unrelated peer checkpoints
 
 A real peer note/checkpoint control demonstrates that an active peer can invalidate the cancellation test's whole-fixture storage baseline. The test now joins that peer before taking the snapshot; complete byte equality and actual owner worker/join/store-close checks remain. The exact historical failed account/cause is still unobserved;20 natural repetitions pass, and the failed compile/two invalid setup probes remain retained. **Two methods pass in Debug, optimized and TSan, zero skips/failures/races**. The complete explicitly enabled owned APFS/Keychain peer class passes18 with two rendering-only skips. Test-only change; no app rebuild or feature status change. [Details and limitations](OWNER-EXPORT-STORAGE-QUIESCENCE.md) · [Receipt](../benchmarks/owner-export-storage-quiescence-v1.json).

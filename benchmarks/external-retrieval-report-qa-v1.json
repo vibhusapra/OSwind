@@ -1,0 +1,65 @@
+{
+  "htmlSHA256": "ebee53c7530f2ad5ec96dc9fdd02a613cf97fea5c80267628c36cba1e8c57055",
+  "layouts": [
+    {
+      "layout": "desktop",
+      "width": 1600,
+      "height": 1100,
+      "cases": 300,
+      "filtered": [
+        {
+          "mode": "keyword",
+          "misses": 56
+        },
+        {
+          "mode": "hybrid",
+          "misses": 104
+        },
+        {
+          "mode": "semantic",
+          "misses": 279
+        }
+      ],
+      "initialScreenshot": "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/docs/assets/external-retrieval/desktop.png",
+      "initialSHA256": "bec3226324bdc31db75d82dd8499da79b2618a42e0c8e23b61f09d67df4ca1ad",
+      "caseScreenshot": "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/docs/assets/external-retrieval/desktop-case.png",
+      "caseSHA256": "1ee600eac29772dabfc062387fca597f4f16a94aecbc6ebe3fddd6dab1f7ba89",
+      "pageErrors": [],
+      "runtimeNetworkRequests": [],
+      "copyScope": "Browser-local clipboard stub, plus denial fallback. General OS clipboard not used."
+    },
+    {
+      "layout": "narrow",
+      "width": 390,
+      "height": 1000,
+      "cases": 300,
+      "filtered": [
+        {
+          "mode": "keyword",
+          "misses": 56
+        },
+        {
+          "mode": "hybrid",
+          "misses": 104
+        },
+        {
+          "mode": "semantic",
+          "misses": 279
+        }
+      ],
+      "initialScreenshot": "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/docs/assets/external-retrieval/narrow.png",
+      "initialSHA256": "39cdac4a8ae903c5e35340984d16991a7c6fb0105802a2a696f4f1572787f03f",
+      "caseScreenshot": "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/docs/assets/external-retrieval/narrow-case.png",
+      "caseSHA256": "9c5ce60b75be8c3e2e49d245dc2557ee5dee55f5eb2fed7d2e4df22e69c28bbe",
+      "pageErrors": [],
+      "runtimeNetworkRequests": [],
+      "copyScope": "Browser-local clipboard stub, plus denial fallback. General OS clipboard not used."
+    }
+  ],
+  "scope": "Actual completed/independently reviewed900-attempt report. Headline values, all300 cases, three miss filters, raw query identity, selected-mode top10, empty state, filter-copy state and clipboard-denial fallback checked at two widths. All four final screenshots visually inspected.",
+  "visuallyInspected": true,
+  "visualInspection": "All four final desktop/narrow overview and opened-case screenshots inspected. Legible hierarchy, full query/label identity, contained sideways tables, mobile scrolling hint and no page overflow; no external requests or page errors.",
+  "earlierQA": "v1 asserted list count before the asynchronous details toggle completed. Same HTML passes v2 after attached-list wait; its process was stopped. V3 additionally fixes All300 spacing, adds mobile table hint and captures case header; all earlier QA scripts/receipts/images remain local.",
+  "rendererSHA256": "9f5934ccb20e83ef3ab092e7e0256e3bd98688b4283686254e20e2f722c561d3",
+  "qaScriptSHA256": "45fa7744693bca9608860c86def8196dfe1a424cdfb0747f4307b40ff93fdfa9"
+}

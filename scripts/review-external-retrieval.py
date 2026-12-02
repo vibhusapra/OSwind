@@ -53,6 +53,11 @@ def review(prepared, output):
     invocation_rows = load(output / "invocations.json")
     invocations = {r["label"]: r for r in invocation_rows}
     assert len(invocations) == len(invocation_rows)
+    # Retained artifacts may be copied after execution. Compare every command
+    # with the recorded execution root, not the current receipt directory.
+    execution_root = invocations["import"]["argv"][2]
+    assert Path(execution_root).is_absolute() and Path(execution_root).name == "library"
+    assert invocations["import"]["argv"][:3] == [plan["cli"], "--data", execution_root]
     extra = set()
     if plan.get("publicCorpusExact"):
         original_config = load(output / "initial-config.stdout.json")
@@ -75,7 +80,7 @@ def review(prepared, output):
             assert observation == invocations[f"search/{mode}/{q}"]
             stdout, stderr = stem.with_suffix(".stdout.json"), stem.with_suffix(".stderr.log")
             assert sha(stdout) == observation["stdoutSHA256"] and sha(stderr) == observation["stderrSHA256"]
-            assert observation["argv"] == [plan["cli"], "--data", str(output / "library"), "search", "--preview", "--details", "--literal", "--mode", mode, "--limit", "100", questions[q]]
+            assert observation["argv"] == [plan["cli"], "--data", execution_root, "search", "--preview", "--details", "--literal", "--mode", mode, "--limit", "100", questions[q]]
             if observation["exitCode"] != 0:
                 failures.append(dict(query=q, mode=mode, exitCode=observation["exitCode"]))
                 ids = []
