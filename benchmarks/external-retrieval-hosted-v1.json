@@ -1,0 +1,49 @@
+{
+  "qualification": [
+    {
+      "pr": 173,
+      "head": "e2cbe0e6b5a327004debde0cdca64b4088f29496",
+      "run": 46777796683,
+      "nativeJob": 143107758351,
+      "allThreeJobsSuccess": true,
+      "nativeInitialWhole": {
+        "defined": 3217,
+        "counts": {
+          "passed": 3009,
+          "skipped": 208,
+          "failed": 0
+        }
+      },
+      "logBytes": 11178657,
+      "logSHA256": "b83aae5cd5281a6e68b8a80d93526baf3ffcf20e5cf81b2dfbc6056a79bb3bd7"
+    },
+    {
+      "pr": 174,
+      "head": "54c9b71c6704205a0744b62e7ef49081df8c273c",
+      "run": 46785415659,
+      "nativeJob": 143133985712,
+      "allThreeJobsSuccess": true,
+      "nativeInitialWhole": {
+        "defined": 3217,
+        "counts": {
+          "passed": 3009,
+          "skipped": 208,
+          "failed": 0
+        }
+      },
+      "logBytes": 11179848,
+      "logSHA256": "3657d5cde8d7b82d64441e3ea8e39cdb26e457d3e7c011711e02e8a63c88db66",
+      "offlineScorerMethodsPassedInSeparateHarness": 9,
+      "localWrongJobExtractorFailureRetained": true
+    }
+  ],
+  "noHostedJobRetried": true,
+  "scope": "Completed exact-head native qualifications, initial whole selections separated from subsequent native opt-ins/package/CLI stages; nine offline scorer methods confirmed in PR174 separate harness. Local first wrong-job extraction failure retained; no runtime failure inferred. Physical/full-v0/ranking gates remain open.",
+  "rawEvidence": {
+    "path": "benchmarks/external-retrieval-hosted-raw-v1.zip",
+    "bytes": 2030015,
+    "sha256": "3db8b2dfb67ab92b812341592abccf302b78921ebf9245ebbfc6d973fe8a93af",
+    "files": 7,
+    "credentialPatternHits": 0
+  }
+}
