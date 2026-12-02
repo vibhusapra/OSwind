@@ -2,6 +2,7 @@
 """Offline relevance scoring/admission controls; no corpus download or models."""
 import importlib.util
 import math
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -12,6 +13,16 @@ spec.loader.exec_module(subject)
 
 
 class RelevanceContracts(unittest.TestCase):
+    def test_settings_are_private_at_creation_and_existing_files_are_refused(self):
+        with tempfile.TemporaryDirectory() as root:
+            p = Path(root) / "settings.json"
+            subject.write_private_settings(p, {"owned": True})
+            self.assertEqual(p.stat().st_mode & 0o777, 0o600)
+            self.assertEqual(json.loads(p.read_text()), {"owned": True})
+            with self.assertRaises(FileExistsError):
+                subject.write_private_settings(p, {"overwrite": True})
+            self.assertEqual(json.loads(p.read_text()), {"owned": True})
+
     def test_explicit_public_setting_does_not_mutate_or_replace_other_policy(self):
         original = {"privacy": {"redactSecrets": True, "excludedApps": ["owned-excluded"], "requireBrowserPrivacyProof": True}, "search": {"provider": "apple"}, "captureOnLaunch": False}
         changed = subject.public_corpus_settings(original)

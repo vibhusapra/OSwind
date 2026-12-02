@@ -42,6 +42,13 @@ def public_corpus_settings(settings):
     return result
 
 
+def write_private_settings(path, settings):
+    descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(descriptor, "w") as f:
+        json.dump(settings, f, ensure_ascii=False, allow_nan=False)
+        f.write("\n")
+
+
 def records(path):
     path = Path(path)
     if path.is_symlink() or not path.is_file() or path.stat().st_size > 32 * 1024 * 1024:
@@ -180,7 +187,7 @@ def run(args):
         status, initial_config = command("initial-config", ["config"])
         if status != 0:
             raise RuntimeError("Fresh benchmark default configuration unavailable")
-        write(library / "settings.json", public_corpus_settings(read(initial_config)))
+        write_private_settings(library / "settings.json", public_corpus_settings(read(initial_config)))
     status, _ = command("import", ["import", str(prepared / "import.json"), "--json"], timeout=3600)
     if status != 0:
         raise RuntimeError("Import failed; retained raw process output")

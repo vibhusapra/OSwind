@@ -60,6 +60,7 @@ def review(prepared, output):
         original_config["privacy"]["redactSecrets"] = False
         assert load(output / "config.stdout.json") == original_config
         assert load(output / "library/settings.json") == original_config
+        assert (output / "library/settings.json").stat().st_mode & 0o777 == 0o600
         extra.add("initial-config")
     totals = {}
     failures = []
