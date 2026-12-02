@@ -24,6 +24,13 @@ func validatedOption(_ name: String) throws -> String? {
 }
 func emit(_ object: Any) throws { let data = try JSONSerialization.data(withJSONObject:object,options:[.prettyPrinted,.sortedKeys,.fragmentsAllowed]); print(String(data:data,encoding:.utf8)!) }
 func encoded<T: Encodable>(_ object: T) throws { try emit(Integration.json(object)) }
+/// Sources remain saved if the selected local index is unavailable. Short Apple
+/// sources already carry their parent vector; avoid preparing that parent twice.
+func indexAdmittedSource(_ memory:Memory,configuration:SearchConfiguration,store:MemoryStore,embedder:LocalEmbedder,label:String) async {
+    guard configuration.provider == .ollama || memory.embedding == nil || memory.embeddingModel != embedder.modelID || memory.text.utf16.count>2400 else {return}
+    do {_ = try await RetrievalEngine(store:store,apple:embedder).index([memory],configuration:configuration)}
+    catch {FileHandle.standardError.write(Data((label+" saved; selected semantic indexing pending. "+error.localizedDescription+"\n").utf8))}
+}
 func piiOutput<T:Encodable>(_ body:() async throws -> T) async throws {
     // Keep native framework diagnostics off the JSON stream through teardown.
     fflush(nil);let descriptor=dup(STDOUT_FILENO)
@@ -487,7 +494,10 @@ do {
                 } else if action == "save-recap" {
                     let turn=try validatedOption("--turn"),title=try validatedOption("--title") ?? "Saved recap"
                     guard let turn,args.isEmpty else {throw OSwindError.invalid("Use chat save-recap SESSION --turn TURN [--title TEXT]")}
-                    try encoded(store.saveChatRecap(sessionID:id,turnID:turn,title:title,policy:AppSettings.load(root:root).privacy,embedder:embedder))
+                    let settings=AppSettings.load(root:root),ingestionEmbedder=settings.search.provider == .apple ? embedder:nil
+                    let memory=try store.saveChatRecap(sessionID:id,turnID:turn,title:title,policy:settings.privacy,embedder:ingestionEmbedder)
+                    await indexAdmittedSource(memory,configuration:settings.search,store:store,embedder:embedder,label:"Recap")
+                    try encoded(memory)
                 } else if action == "ask" {
                     let settings = AppSettings.load(root:root); var configuration = settings.ai
                     if let value = try validatedOption("--provider") { guard let provider = AIProvider(rawValue:value) else { throw OSwindError.invalid("Unknown AI provider") }; configuration.provider = provider }
@@ -559,9 +569,12 @@ do {
             guard !question.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty else { throw OSwindError.invalid("Enter a question") }
             let answer = try await AnswerEngine(store:store,embedder:embedder).answer(question,configuration:configuration,filter:filter,searchConfiguration:AppSettings.load(root:root).search,interpretQuery:!literalQuery)
             try encoded(answer)
-        case "note": let text = PrivacyPolicy().sanitize(args.joined(separator:" ")).text; guard !text.isEmpty else { throw OSwindError.invalid("Enter note text") }; var memory = Memory(kind:.note,app:"OSwind",title:"CLI note",text:text); memory.embedding = embedder.embed(memory.searchableText); memory.embeddingModel = embedder.modelID; try store.insert(memory)
-            do { _ = try await RetrievalEngine(store:store,apple:embedder).index([memory],configuration:AppSettings.load(root:root).search) }
-            catch { FileHandle.standardError.write(Data(("Note saved; additional semantic indexing pending. " + error.localizedDescription + "\n").utf8)) }
+        case "note":
+            let settings=AppSettings.load(root:root),ingestionEmbedder=settings.search.provider == .apple ? embedder:nil
+            let text=settings.privacy.sanitize(args.joined(separator:" ")).text;guard !text.isEmpty else {throw OSwindError.invalid("Enter note text")}
+            var memory=Memory(kind:.note,app:"OSwind",title:"CLI note",text:text);memory.embedding=ingestionEmbedder?.embed(memory.searchableText);memory.embeddingModel=memory.embedding==nil ? nil:ingestionEmbedder?.modelID
+            try store.insert(memory)
+            await indexAdmittedSource(memory,configuration:settings.search,store:store,embedder:embedder,label:"Note")
             print(memory.id)
         case "export": guard let path = args.first else { throw OSwindError.invalid("Enter an output path") }; try store.exportJSON(to:URL(fileURLWithPath:path)); print("Exported text and metadata")
         case "collect":
@@ -576,6 +589,7 @@ do {
                     return try store.importCollectorBatch(data,embedder:embedder,policy:policy,settingsSnapshot:snapshot,admission:activity)
                 }
             }
+            if report.imported>0,snapshot.settings.search.provider == .ollama {FileHandle.standardError.write(Data("Text saved; selected semantic indexing is separate. Run reindex for this library.\n".utf8))}
             try encoded(report)
         case "import-limitless":
             let activity=try store.mediaWriteLease();defer {activity.release()}
@@ -653,7 +667,7 @@ do {
             if settings.diarization.enabled { transcript=try await SpeakerDiarizer().annotate(transcript,file:clip.speechFile,configuration:settings.diarization) }
             var admission=settings; admission.retainAudio=retain
             let memory=try AudioAdmission.save(transcript,file:clip.file,store:store,settings:admission,timestamp:Date(),source:"Imported audio",title:file.deletingPathExtension().lastPathComponent,sessionID:UUID().uuidString,recordedLive:false,embedder:embedder,admission:clip.mediaActivity)
-            do { _ = try await RetrievalEngine(store:store,apple:embedder).index([memory],configuration:settings.search) } catch { FileHandle.standardError.write(Data("Transcript saved; additional indexing pending.\n".utf8)) }
+            await indexAdmittedSource(memory,configuration:settings.search,store:store,embedder:embedder,label:"Transcript")
             try encoded(memory)
         case "name-speaker":
             guard let from=try validatedOption("--from"),let name=try validatedOption("--name"),args.count==1 else { throw OSwindError.invalid("Use name-speaker MEMORY_ID --from SPEAKER_LABEL --name NAME") }

@@ -691,7 +691,7 @@ import EventKit
     func saveAnswer(_ value:Answer?=nil,observeWorker:(@Sendable ()throws->Void)?=nil,observeCompletion:(@Sendable ()->Void)?=nil) {
         guard libraryWorkAvailable,!libraryWipe.busy,!savingRecap,let result=value ?? answer,!result.sources.isEmpty else {return}
         savingRecap=true;recapSaveStatus="Saving a source-linked recap…"
-        let store=self.store,embedder=self.embedder,policy=settings.privacy,generation=libraryOperationGeneration
+        let store=self.store,embedder=settings.search.provider == .apple ? self.embedder:nil,policy=settings.privacy,generation=libraryOperationGeneration
         libraryWork.launch(kind:.recap,operation:{
             try observeWorker?();try Task.checkCancellation()
             let memory=try store.saveRecap(result,title:"Recap · \(Date().formatted(date:.abbreviated,time:.shortened))",policy:policy,embedder:embedder)
@@ -711,11 +711,11 @@ import EventKit
     }
     func addNote(_ text:String,title:String="Quick note",kind:MemoryKind = .note,observeWorker:(@Sendable ()throws->Void)?=nil,observeCompletion:(@Sendable ()->Void)?=nil) {
         guard libraryWorkAvailable,!libraryWipe.busy else {return}
-        let clean=settings.privacy.sanitize(text).text,embedder=self.embedder,store=self.store,generation=libraryOperationGeneration
+        let clean=settings.privacy.sanitize(text).text,embedder=settings.search.provider == .apple ? self.embedder:nil,store=self.store,generation=libraryOperationGeneration
         libraryWork.launch(kind:.note,operation:{
             try observeWorker?();try Task.checkCancellation()
             var memory=Memory(kind:kind,app:"OSwind",title:title,text:clean)
-            memory.embedding=embedder.embed(memory.searchableText);memory.embeddingModel=memory.embedding==nil ? nil:embedder.modelID
+            memory.embedding=embedder?.embed(memory.searchableText);memory.embeddingModel=memory.embedding==nil ? nil:embedder?.modelID
             try Task.checkCancellation();try store.insert(memory);observeCompletion?();return memory
         }) {outcome,cancelled in
             guard self.libraryOperationGeneration==generation,!self.libraryRetired else {return}
@@ -728,11 +728,11 @@ import EventKit
     enum MCPResultSavePhase:Sendable {case started,settingsCaptured}
     func saveMCPResult(_ draft:MCPResultSourceDraft,observeWorker:(@Sendable (MCPResultSavePhase)throws->Void)?=nil,scannerFactory:@escaping @Sendable (PIIImportConfiguration) async throws->PIIImportScanner={try await $0.scanner()}) async throws ->CollectorImportResult {
         guard !store.isClosed,!libraryRetired,!showOnboarding,!libraryWipe.busy,!libraryWipe.pendingCleanup,!libraryTransfer.busy,!maintenanceBusy,!importingJSON else {throw OSwindError.unavailable("The library is unavailable for tool-result admission")}
-        let store=self.store,embedder=self.embedder,policy=settings.privacy,pii=settings.piiImports,generation=libraryOperationGeneration
+        let store=self.store,embedder=self.embedder,policy=settings.privacy,pii=settings.piiImports,search=settings.search,generation=libraryOperationGeneration
         let worker=Task.detached(priority:.utility) {()throws->(CollectorImportResult,Memory?) in
             try Task.checkCancellation();try observeWorker?(.started);try Task.checkCancellation();let activity=try store.mediaWriteLease();defer {activity.release()}
             let snapshot=try LibrarySettingsSnapshot.capture(root:store.root);defer {snapshot.release()}
-            guard snapshot.settings.privacy==policy,snapshot.settings.piiImports==pii,snapshot.settings.mcpConnections.contains(where:{$0.id==draft.profileID}) else {throw OSwindError.unavailable("Saved connection or privacy settings changed; review this result again")}
+            guard snapshot.settings.privacy==policy,snapshot.settings.piiImports==pii,snapshot.settings.search==search,snapshot.settings.mcpConnections.contains(where:{$0.id==draft.profileID}) else {throw OSwindError.unavailable("Saved connection, privacy or search settings changed; review this result again")}
             try observeWorker?(.settingsCaptured);try Task.checkCancellation()
             let result:CollectorImportResult
             if pii.enabled {
@@ -749,11 +749,11 @@ import EventKit
     enum ClipboardResultSavePhase:Sendable {case started,settingsCaptured}
     func saveClipboardResult(_ draft:ClipboardTextDraft,observeWorker:(@Sendable (ClipboardResultSavePhase)throws->Void)?=nil,scannerFactory:@escaping @Sendable (PIIImportConfiguration) async throws->PIIImportScanner={try await $0.scanner()}) async throws ->CollectorImportResult {
         guard settings.clipboard.enabled,!store.isClosed,!libraryRetired,!showOnboarding,!libraryWipe.busy,!libraryWipe.pendingCleanup,!libraryTransfer.busy,!maintenanceBusy,!importingJSON else {throw OSwindError.unavailable("The library is unavailable for clipboard admission")}
-        let store=self.store,embedder=self.embedder,policy=settings.privacy,pii=settings.piiImports,generation=libraryOperationGeneration
+        let store=self.store,embedder=self.embedder,policy=settings.privacy,pii=settings.piiImports,search=settings.search,generation=libraryOperationGeneration
         let worker=Task.detached(priority:.utility) {()throws->(CollectorImportResult,Memory?) in
             try Task.checkCancellation();try observeWorker?(.started);try Task.checkCancellation();let activity=try store.mediaWriteLease();defer {activity.release()}
             let snapshot=try LibrarySettingsSnapshot.capture(root:store.root);defer {snapshot.release()}
-            guard snapshot.settings.privacy==policy,snapshot.settings.piiImports==pii,snapshot.settings.clipboard.enabled else {throw OSwindError.unavailable("Saved clipboard choice or privacy settings changed; this observation was discarded")}
+            guard snapshot.settings.privacy==policy,snapshot.settings.piiImports==pii,snapshot.settings.search==search,snapshot.settings.clipboard.enabled else {throw OSwindError.unavailable("Saved clipboard choice, privacy or search settings changed; this observation was discarded")}
             try observeWorker?(.settingsCaptured);try Task.checkCancellation()
             let result:CollectorImportResult
             if pii.enabled {
@@ -1154,7 +1154,7 @@ import EventKit
                     try Task.checkCancellation();guard self.libraryOperationGeneration==generation,self.libraryWorkAvailable else {throw CancellationError()};return self.settings
                 }
                 let snapshot=try LibrarySettingsSnapshot.capture(root:store.root);defer {snapshot.release()}
-                guard snapshot.settings.privacy==current.privacy,snapshot.settings.retainAudio==current.retainAudio else {throw OSwindError.unavailable("Saved audio privacy or retention changed. Retry with current settings.")}
+                guard snapshot.settings.privacy==current.privacy,snapshot.settings.retainAudio==current.retainAudio,snapshot.settings.search==current.search else {throw OSwindError.unavailable("Saved audio privacy, retention or search settings changed. Retry with current settings.")}
                 observeAdmission?()
                 let memory=try AudioAdmission.save(transcript,file:clip.file,store:store,settings:current,timestamp:Date(),source:"Imported audio",title:file.deletingPathExtension().lastPathComponent,sessionID:UUID().uuidString,recordedLive:false,embedder:embedder,admission:clip.mediaActivity,settingsSnapshot:snapshot)
                 await observeCompletion?();return memory
@@ -1266,6 +1266,12 @@ import EventKit
             ("Safari","Apple Vision documentation","Vision recognizes text on device. Benchmark OCR fidelity with screenshots containing small text, dark backgrounds, multiple languages and different display scales.",.screen),
             ("OSwind","Today’s sample recap","Built a capture prototype and discussed retrieval quality. Next: verify privacy boundaries and measure idle energy. This is sample data, not your recorded activity.",.summary)
         ]
-        for (i,item) in examples.enumerated() { var m = Memory(timestamp:Date().addingTimeInterval(-Double(i*1100)),kind:item.3,app:item.0,title:item.1,text:item.2,favorite:i == 3,tags:["sample"]); m.embedding = embedder.embed(m.searchableText); m.embeddingModel = embedder.modelID; try store.insert(m) }
+        let ingestionEmbedder=settings.search.provider == .apple ? embedder:nil
+        for (i,item) in examples.enumerated() {
+            var m = Memory(timestamp:Date().addingTimeInterval(-Double(i*1100)),kind:item.3,app:item.0,title:item.1,text:item.2,favorite:i == 3,tags:["sample"])
+            m.embedding=ingestionEmbedder?.embed(m.searchableText);m.embeddingModel=m.embedding==nil ? nil:ingestionEmbedder?.modelID
+            try store.insert(m)
+            if settings.search.provider == .ollama {captured(m)}
+        }
     }
 }

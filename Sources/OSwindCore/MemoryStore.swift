@@ -932,17 +932,19 @@ public final class MemoryStore: @unchecked Sendable {
     }
     // No store/activity state mutex spans preparation, including learned awaits.
     func importDecodedMemoriesDetailed(_ memories:[Memory],embedder:LocalEmbedder?,policy:PrivacyPolicy,collectorAdmission:Bool=false,settingsSnapshot:LibrarySettingsSnapshot?=nil,admission:MediaAdmissionLease?=nil,preparationProgress:((Int)throws->Void)?=nil) throws -> JSONImportResult {
-        try withImportActivity(admission) {activity in
+        let ingestionEmbedder=settingsSnapshot?.settings.search.provider == .ollama ? nil:embedder
+        return try withImportActivity(admission) {activity in
             var context=try beginImportPreparation(memories,policy:policy,collectorAdmission:collectorAdmission,settingsSnapshot:settingsSnapshot)
             for original in context.ordered {
                 guard let candidate=try prepareImportCandidate(original,context:&context) else {continue}
-                try finishImportCandidate(candidate,context:&context,embedder:embedder)
+                try finishImportCandidate(candidate,context:&context,embedder:ingestionEmbedder)
                 try preparationProgress?(context.prepared.count)
             }
-            return try commitImport(context,embedder:embedder,settingsSnapshot:settingsSnapshot,activity:activity)
+            return try commitImport(context,embedder:ingestionEmbedder,settingsSnapshot:settingsSnapshot,activity:activity)
         }
     }
     func importDecodedMemoriesWithPII(_ memories:[Memory],embedder:LocalEmbedder?,policy:PrivacyPolicy,collectorAdmission:Bool=false,settingsSnapshot:LibrarySettingsSnapshot?=nil,admission:MediaAdmissionLease?=nil,scanner:PIIImportScanner) async throws -> JSONImportResult {
+        let ingestionEmbedder=settingsSnapshot?.settings.search.provider == .ollama ? nil:embedder
         let reservation=try reserveImportActivity(admission);defer {if reservation.owned {reservation.lease.release()}}
         var context=try beginImportPreparation(memories,policy:policy,collectorAdmission:collectorAdmission,settingsSnapshot:settingsSnapshot)
         context.report.learnedPrivacy = .init(modelID:scanner.modelID,compute:scanner.compute,threshold:scanner.threshold)
@@ -953,10 +955,10 @@ public final class MemoryStore: @unchecked Sendable {
             context.report.learnedPrivacy?.sources+=1
             context.report.learnedPrivacy?.redactedSources += result.redacted ? 1:0
             context.report.learnedPrivacy?.fields+=result.fields;context.report.learnedPrivacy?.windows+=result.windows
-            try finishImportCandidate(result.memory,context:&context,embedder:embedder)
+            try finishImportCandidate(result.memory,context:&context,embedder:ingestionEmbedder)
             if let prepared=context.prepared.last {context.scanRecords[prepared.id]=try PIIScanRecord(memory:prepared,result:result,scanner:scanner)}
         }
-        return try commitImport(context,embedder:embedder,settingsSnapshot:settingsSnapshot,activity:reservation.lease)
+        return try commitImport(context,embedder:ingestionEmbedder,settingsSnapshot:settingsSnapshot,activity:reservation.lease)
     }
     private func prepareImportCandidate(_ original:Memory,context:inout ImportPreparation) throws -> Memory? {
         var m=original
