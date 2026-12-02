@@ -1,5 +1,12 @@
 # OSwind delivery ledger
 
+## 2026-12-02 — complete independent technical question transfer
+
+Both unchanged6de profiles complete1,518 attempts on17,405 original documents/506 questions/1,395 labels, zero failures/warnings/fallback. Keyword/Apple hybrid/Qwen hybrid nDCG@10 is0.314124/0.196199/0.438893; Qwen improves172 queries, regresses30 and ties304. All506 keyword orders match. Independent readers verify303,284 full returned bodies and37,326 stored vectors, native originals, long-source coverage and every score. Six altered receipts reject/two positives pass. No model/prompt/fusion/default tuning or competitor/desktop-answer/power ranking claim.
+
+Actual five public archive parts rejoin/extract and pass every hash plus offline readers. The final506-case standalone page passes desktop/narrow controls and four visual inspections; deterministic reproduction from the live/fresh-archive data is byte-identical under different hash seeds. Initial download/member guards and the overly strict first short-Apple-manifest validator remain retained. All83 feature states/full-v0 gates stay open. [Complete case review](technical-retrieval-review.html) · [Procedure and limits](TECHNICAL-RETRIEVAL-WIP.md) · [Receipt/archive index](../benchmarks/technical-retrieval-transfer-v1.json).
+
+
 ## 2026-12-02 — trace the complete index; reject an unsupported batch increase
 
 The unchanged normal6de app indexes5,183 public sources in a fresh owned clone. The complete loopback trace has1,623 HTTP requests/541 embedding calls/5,899 inputs; all5,183 source vectors/5,183 manifests/715 passage vectors, original source bodies and all34 app files pass independent checks. Observed process138.057s includes119.824s upstream embedding calls and129.898s all upstream HTTP; buffering observer/caches/host are uncontrolled. No earlier-run speedup or energy claim.
