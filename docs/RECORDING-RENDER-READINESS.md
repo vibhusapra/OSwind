@@ -1,5 +1,7 @@
 # Wait for selected names before rendering the fixture
 
+Follow-up: exact5115 hosted guard again fails rows/loaded at line67. The [actual hosted-appearance barrier](RECORDING-HOSTED-APPEARANCE.md) adds a separate lifecycle observation and controlled deferred-content test. The earlier local qualification below remains historical evidence; it does not assign that hosted cause or establish complete hosted success.
+
 The recording-name render fixture now waits for the selected name read to be **loaded**, in addition to having no active archive/name work. A quiet model can exist before its hosted appearance has activated the archive. The existing 15-second deadline, row/name/source/draft assertions and complete fourteen-image workflow remain unchanged.
 
 [Qualification and controlled failure](../benchmarks/recording-render-readiness-v1.json) · [72-file raw fixture receipt](../benchmarks/recording-render-readiness-raw-v1.zip) · [Hosted history, including unresolved failures](../benchmarks/qwen-setup-hosted-history-v1.json)

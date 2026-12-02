@@ -1,0 +1,344 @@
+{
+  "format": "OSwind hosted-content appearance fixture v1",
+  "baseSource": "47713b06540e332ec66b54e34835a448e8f06700",
+  "runtimeSourceUnchanged": "97c8572c070bbf13737908e9f8cf0a3c6ca1320b",
+  "fixtureSHA256": "8a78d4bcfd0729d9fdf6dac9ca35fc534b11776d67f5cac7487786dcadb580df",
+  "localUnchangedRuns": [
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/xctest",
+        "-XCTest",
+        "OSwindAppTests.RecordingNameRenderTests",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/full-debug-v1/engine/OSwindPackageTests.xctest"
+      ],
+      "exitCode": 0,
+      "seconds": 7.781273582950234,
+      "methods": [
+        [
+          "OSwindAppTests.RecordingNameRenderTests testReadinessWaitsForScheduledAppearanceAndSelectedNameLoad",
+          "passed"
+        ],
+        [
+          "OSwindAppTests.RecordingNameRenderTests testRenderNamesConflictsEditorsAndDraftRecoveryInBothAppearances",
+          "passed"
+        ]
+      ],
+      "rasters": 14,
+      "logSHA256": "03bc2db0dff6c8c6af6633debbcb1dad689120925a5830e50d25b88d0e3f1048",
+      "scope": "Unchanged fixture on frozen current full-Debug engine; owned NSHostingView components only. No retry of hosted failed job and no source mutation."
+    },
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/xctest",
+        "-XCTest",
+        "OSwindAppTests.RecordingNameRenderTests",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/full-debug-v1/engine/OSwindPackageTests.xctest"
+      ],
+      "exitCode": 0,
+      "seconds": 5.1666703331284225,
+      "methods": [
+        [
+          "OSwindAppTests.RecordingNameRenderTests testReadinessWaitsForScheduledAppearanceAndSelectedNameLoad",
+          "passed"
+        ],
+        [
+          "OSwindAppTests.RecordingNameRenderTests testRenderNamesConflictsEditorsAndDraftRecoveryInBothAppearances",
+          "passed"
+        ]
+      ],
+      "rasters": 14,
+      "logSHA256": "cf01a6fee3dc39d9ad2078903d674f9bfb63782485f4caacd902a4fb9b6d7e72",
+      "scope": "Unchanged fixture on frozen current full-Debug engine; owned NSHostingView components only. No retry of hosted failed job and no source mutation."
+    },
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/xctest",
+        "-XCTest",
+        "OSwindAppTests.RecordingNameRenderTests",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/full-debug-v1/engine/OSwindPackageTests.xctest"
+      ],
+      "exitCode": 0,
+      "seconds": 5.122221791883931,
+      "methods": [
+        [
+          "OSwindAppTests.RecordingNameRenderTests testReadinessWaitsForScheduledAppearanceAndSelectedNameLoad",
+          "passed"
+        ],
+        [
+          "OSwindAppTests.RecordingNameRenderTests testRenderNamesConflictsEditorsAndDraftRecoveryInBothAppearances",
+          "passed"
+        ]
+      ],
+      "rasters": 14,
+      "logSHA256": "26753f93401c7e9ecf05e5bfbacecf104d6a3c8bf9243b5d656b1ec08378969b",
+      "scope": "Unchanged fixture on frozen current full-Debug engine; owned NSHostingView components only. No retry of hosted failed job and no source mutation."
+    },
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/xctest",
+        "-XCTest",
+        "OSwindAppTests.RecordingNameRenderTests",
+        "/Users/vibhusapra/.codex/worktrees/sync-late-dependencies/oswind/.artifacts/selected-model-import-v1/full-debug-v1/engine/OSwindPackageTests.xctest"
+      ],
+      "exitCode": 0,
+      "seconds": 5.158975499914959,
+      "methods": [
+        [
+          "OSwindAppTests.RecordingNameRenderTests testReadinessWaitsForScheduledAppearanceAndSelectedNameLoad",
+          "passed"
+        ],
+        [
+          "OSwindAppTests.RecordingNameRenderTests testRenderNamesConflictsEditorsAndDraftRecoveryInBothAppearances",
+          "passed"
+        ]
+      ],
+      "rasters": 14,
+      "logSHA256": "26a993bbb5820f3e7ef1222eceefabba496aee120603157ed873d58fa9f9e66c",
+      "scope": "Unchanged fixture on frozen current full-Debug engine; owned NSHostingView components only. No retry of hosted failed job and no source mutation."
+    }
+  ],
+  "control": {
+    "command": [
+      "swift",
+      "test",
+      "--jobs",
+      "2",
+      "--filter",
+      "RecordingNameRenderTests.testRenderWaitsForActualHostedAppearanceBeforeReadiness"
+    ],
+    "exitCode": 1,
+    "seconds": 9.416122583905235,
+    "methods": [
+      [
+        "OSwindAppTests.RecordingNameRenderTests testRenderWaitsForActualHostedAppearanceBeforeReadiness",
+        "failed"
+      ]
+    ],
+    "logSHA256": "da2a617a6de78748cc3285e78f9733ae30b0b353f021ab43ba9994d79627efb5",
+    "sourceUnchanged": true,
+    "threadSanitizerReports": 0,
+    "workspaces": 0,
+    "deferredHostedRasters": 1,
+    "scope": "Test-only actual hosted-appearance barrier and native delayed-content control; original14workspace/editor rasters and source/name/draft invariants retained. Does not assign historical hosted cause or qualify capture/full-v0.",
+    "qualified": true
+  },
+  "debug": {
+    "command": [
+      "swift",
+      "test",
+      "--jobs",
+      "2",
+      "--filter",
+      "RecordingNameRenderTests"
+    ],
+    "exitCode": 0,
+    "seconds": 17.198373042047024,
+    "fixtureSHA256": "8a78d4bcfd0729d9fdf6dac9ca35fc534b11776d67f5cac7487786dcadb580df",
+    "logSHA256": "69b465ca6e23656f4f3c960f6354e863c214996fb5b18585244fc3c3e06d57a8",
+    "methods": [
+      [
+        "OSwindAppTests.RecordingNameRenderTests testReadinessWaitsForScheduledAppearanceAndSelectedNameLoad",
+        "passed"
+      ],
+      [
+        "OSwindAppTests.RecordingNameRenderTests testRenderNamesConflictsEditorsAndDraftRecoveryInBothAppearances",
+        "passed"
+      ],
+      [
+        "OSwindAppTests.RecordingNameRenderTests testRenderWaitsForActualHostedAppearanceBeforeReadiness",
+        "passed"
+      ]
+    ],
+    "workspaceRasters": 14,
+    "deferredHostedRasters": 1,
+    "sourceSHA256": "8a78d4bcfd0729d9fdf6dac9ca35fc534b11776d67f5cac7487786dcadb580df",
+    "threadSanitizerReports": 0,
+    "qualified": true
+  },
+  "optimized": {
+    "command": [
+      "swift",
+      "test",
+      "--jobs",
+      "2",
+      "-c",
+      "release",
+      "--filter",
+      "RecordingNameRenderTests"
+    ],
+    "exitCode": 0,
+    "seconds": 230.71471737511456,
+    "methods": [
+      [
+        "OSwindAppTests.RecordingNameRenderTests testReadinessWaitsForScheduledAppearanceAndSelectedNameLoad",
+        "passed"
+      ],
+      [
+        "OSwindAppTests.RecordingNameRenderTests testRenderNamesConflictsEditorsAndDraftRecoveryInBothAppearances",
+        "passed"
+      ],
+      [
+        "OSwindAppTests.RecordingNameRenderTests testRenderWaitsForActualHostedAppearanceBeforeReadiness",
+        "passed"
+      ]
+    ],
+    "logSHA256": "f4c0bc9f79a4346c3697a7a7188f2bc7d17b263adb25116525ca82824005e4da",
+    "sourceUnchanged": true,
+    "threadSanitizerReports": 0,
+    "workspaces": 14,
+    "deferredHostedRasters": 1,
+    "scope": "Test-only actual hosted-appearance barrier and native delayed-content control; original14workspace/editor rasters and source/name/draft invariants retained. Does not assign historical hosted cause or qualify capture/full-v0.",
+    "qualified": true
+  },
+  "tsan": {
+    "command": [
+      "swift",
+      "test",
+      "--jobs",
+      "2",
+      "--sanitize=thread",
+      "--filter",
+      "RecordingNameRenderTests"
+    ],
+    "exitCode": 0,
+    "seconds": 122.45397124998271,
+    "methods": [
+      [
+        "OSwindAppTests.RecordingNameRenderTests testReadinessWaitsForScheduledAppearanceAndSelectedNameLoad",
+        "passed"
+      ],
+      [
+        "OSwindAppTests.RecordingNameRenderTests testRenderNamesConflictsEditorsAndDraftRecoveryInBothAppearances",
+        "passed"
+      ],
+      [
+        "OSwindAppTests.RecordingNameRenderTests testRenderWaitsForActualHostedAppearanceBeforeReadiness",
+        "passed"
+      ]
+    ],
+    "logSHA256": "20edf036a82ef107a8be5e2d21f9145c59f96fa8d5e64a51252b31a552d06d28",
+    "sourceUnchanged": true,
+    "threadSanitizerReports": 0,
+    "workspaces": 14,
+    "deferredHostedRasters": 1,
+    "scope": "Test-only actual hosted-appearance barrier and native delayed-content control; original14workspace/editor rasters and source/name/draft invariants retained. Does not assign historical hosted cause or qualify capture/full-v0.",
+    "qualified": true
+  },
+  "frozenEngines": {
+    "engines": 5,
+    "actualFiles": 50,
+    "allHashesStillMatch": true,
+    "scope": "Original current full-Debug engine plus four exact fixture qualification/control engines; manifests retained, binaries excluded from public archive."
+  },
+  "visualReview": {
+    "newControlRastersVisuallyInspected": [
+      "corrected-debug-v1",
+      "optimized-v1",
+      "tsan-v1"
+    ],
+    "original14ImagesEachBuildPixelIdenticalToPreviouslyInspectedGoldens": true,
+    "newControlImagesUseRealFixtureCreationDates": true,
+    "crossBuildPixelIdentityForNewControlClaimed": false
+  },
+  "hosted": {
+    "nativeSuccess": {
+      "job": 143566966338,
+      "head": "72b57894e2fbb86e8a1128ac8fca225d3204d067",
+      "conclusion": "success",
+      "logBytes": 11182742,
+      "logSHA256": "ee43085ed1a2f984b5b31522107a13e7195e62a65f76e1febeefa84f39e11114",
+      "completeResponseContentLengthMatched": true,
+      "firstWholeSuite": {
+        "methods": 3228,
+        "passed": 3018,
+        "skipped": 210,
+        "failed": 0
+      },
+      "threadSanitizerReports": 0,
+      "scope": "Exact72b native job complete success, including later owned APFS/package/CLI stages. Two other jobs cancelled before acquiring a runner remain separate; only recording guard is explicitly resumed after terminal workflow. Does not qualify new97c runtime or assign historical failure causes."
+    },
+    "guardSuccess": {
+      "job": 143643333828,
+      "head": "72b57894e2fbb86e8a1128ac8fca225d3204d067",
+      "conclusion": "success",
+      "completeBodyLengthMatched": true,
+      "logBytes": 18697630,
+      "logSHA256": "933123ddf7d74093d3c3a31d648dd5bc616b20fbb58e689350738455c03b1db5",
+      "testCases": {
+        "passed": 782,
+        "skipped": 4,
+        "failed": 0
+      },
+      "threadSanitizerReports": 0
+    },
+    "separateGuardFailure": {
+      "head": "5115daf329af93299b3088714ec7cfeb6394a64b",
+      "job": 143599964369,
+      "logBytes": 18697055,
+      "logSHA256": "c01af12f7ae47b6f8f5cd060ca1878323250042067e9cd1b783e32ec2b8958d6",
+      "failureLines": [
+        "2026-12-02T16:17:11.7092110Z /Users/runner/work/OSwind/OSwind/Tests/OSwindAppTests/RecordingNameRenderTests.swift:67: error: -[OSwindAppTests.RecordingNameRenderTests testRenderNamesConflictsEditorsAndDraftRecoveryInBothAppearances] : XCTAssertEqual failed: (\"0\") is not equal to (\"1\")",
+        "2026-12-02T16:17:11.7093830Z /Users/runner/work/OSwind/OSwind/Tests/OSwindAppTests/RecordingNameRenderTests.swift:67: error: -[OSwindAppTests.RecordingNameRenderTests testRenderNamesConflictsEditorsAndDraftRecoveryInBothAppearances] : XCTAssertTrue failed",
+        "2026-12-02T16:17:11.7095060Z Test Case '-[OSwindAppTests.RecordingNameRenderTests testRenderNamesConflictsEditorsAndDraftRecoveryInBothAppearances]' failed (24.157 seconds).",
+        "2026-12-02T16:17:11.7095890Z Test Suite 'RecordingNameRenderTests' failed at 2026-12-02 16:16:17.126.",
+        "2026-12-02T16:18:26.3523370Z Test Suite 'OSwindPackageTests.xctest' failed at 2026-12-02 16:18:25.893.",
+        "2026-12-02T16:18:26.3525190Z Test Suite 'Selected tests' failed at 2026-12-02 16:18:25.894."
+      ],
+      "cause": "Unassigned; no hosted reproduction or cause inferred from a separate delayed-mount control.",
+      "explicitExecutedFailureRetries": 0,
+      "completeResponseLengthMatched": true,
+      "independentSecondDownloadByteIdentical": true
+    },
+    "publicationSnapshot": {
+      "observedUTC": "2026-12-02T18:07:40.580864+00:00",
+      "runs": [
+        {
+          "id": 46911244477,
+          "head_sha": "72b57894e2fbb86e8a1128ac8fca225d3204d067",
+          "status": "queued",
+          "conclusion": null,
+          "run_attempt": 2
+        },
+        {
+          "id": 46920405206,
+          "head_sha": "5115daf329af93299b3088714ec7cfeb6394a64b",
+          "status": "queued",
+          "conclusion": null,
+          "run_attempt": 1
+        }
+      ],
+      "scope": "Exact observed workflow snapshots; remaining jobs explicitly resumed once only after cancellation/unacquired outcomes. Does not mark either entire workflow successful."
+    }
+  },
+  "archive": {
+    "path": "benchmarks/recording-render-appearance-raw-v1.zip",
+    "bytes": 19657865,
+    "sha256": "a725e26c419d03b0c3608467fd08d181715be12b42703dbf5144bda0be12663b",
+    "files": 188,
+    "crcAndEveryEntryHashVerified": true,
+    "freshOfflineReader": {
+      "state": "independently-reviewed-fresh-archive",
+      "allFiles": 188,
+      "correctedMethodsPerMode": 3,
+      "negativeControlFailedAsExpected": true,
+      "unchangedLocalExecutions": 4,
+      "pixelMatchesToInspectedGoldens": 42,
+      "newControlRasters": 3,
+      "hostedNativeWholeSuite": {
+        "passed": 3018,
+        "skipped": 210,
+        "failed": 0
+      },
+      "hostedGuardTestCaseExecutions": {
+        "passed": 782,
+        "skipped": 4,
+        "failed": 0
+      },
+      "separateHostedGuardFailureRetained": true,
+      "scope": "Offline retained-source/log/image/metadata checks only. Frozen engine binaries are intentionally absent; actual native runs were previously collected and their manifests retained. No new native test, hosted cause, whole-run green, app/capture or full-v0 claim."
+    },
+    "commonCredentialMarkerMatches": 0
+  },
+  "featureStatesChanged": false,
+  "scope": "Test fixture actual hosted-appearance barrier only. Controlled delayed-mount proof does not assign historical hosted cause or make queued/failed workflows green. Existing15-second model-readiness deadline retained; separate15-second appearance bound added. No production runtime, normal app rebuild, capture, audio, energy or full-v0 acceptance."
+}
