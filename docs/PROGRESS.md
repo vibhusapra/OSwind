@@ -1,5 +1,13 @@
 # OSwind delivery ledger
 
+## 2026-12-02 — selected-model desktop capture and replay
+
+Runtime b9a82ff gates eager Apple parent/passages on the selected provider for snapshots and Accessibility-only capture, and chooses the replay writer embedder from that provider. Search-setting changes reach an active replay session; a provider boundary commits its pending clip before the next writer. Missing/mismatched Apple parents now receive selected background catch-up. Text-only saved-settings refusal, privacy/scope discard, producer lifetimes and observation-span coalescing remain guarded.
+
+Full Debug: **3,024 passed /215 explicit skips /0 failed** across3,239 methods. Focused Debug/optimized/TSan: **108 passed /0 skipped /0 failed each**, zero races; twelve authored actual Apple/Qwen capture-to-index/search cases per build,36total, with identical policy/model results. Original unused-model and missing-task failures plus corrected vector-storage/saved-settings fixture assumptions are retained. All60files in six frozen engines remain unchanged. Report desktop/narrow filters and exact evidence pass; eleven screenshots retained, three representative views inspected. All83 feature states remain unchanged.
+
+The normal development app verifies its own canonical executable text, strict ad-hoc signature, authored CLI smoke and all34files through ZIP round trip. Fresh98-file raw extraction and independent reader pass. [Behavior, local build and remaining ingestion TODOs](SELECTED-MODEL-CAPTURE.md) · [Qualification and raw archive](../benchmarks/selected-model-capture-v1.json). Live audio/imported audio, notes and recap callers still need selected-provider follow-up; sustained power/24-hour/device/distribution/full-v0 gates remain open. New hosted execution is unverified.
+
 ## 2026-12-02 — complete authored multilingual OCR and native layout qualification
 
 A source-frozen105-case matrix covers every30-identifier accurate Vision catalog entry, three unsupported controls, two mixed inputs and three styles;99distinct images retain original Unicode and font/glyph/frame checks. Native-supported90cases:83visible-exact/82space-aware-exact,0.6948%mean visible CER. Mixed6:3exact; unsupported9:0exact. Both actual CGImage paths and10additional native/image/snapshot/BGRA layouts complete. Final Debug/optimized/TSan each pass both collector methods with zero skips/failures/races and identical105-case metrics. Five actual frozen engines/50files remain unchanged.
