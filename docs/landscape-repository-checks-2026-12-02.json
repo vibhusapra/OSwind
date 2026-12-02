@@ -1,0 +1,62 @@
+{
+  "checkedDate": "2026-12-02",
+  "scope": "Connected GitHub default-branch README retrieval. Metadata and content blob IDs; full repository execution/license audit not performed.",
+  "sources": [
+    {
+      "repo": "haseab/retrace",
+      "path": "README.md",
+      "gitBlobSHA": "3335e5fb400a5a0caa60a6fbf968beb394548405",
+      "url": "https://github.com/haseab/retrace/blob/main/README.md",
+      "encoding": "utf-8",
+      "contentCharacters": 9446
+    },
+    {
+      "repo": "jhammant/retrace",
+      "path": "README.md",
+      "gitBlobSHA": "5b35e6a1ea9c5b4e77c782dee784cc9cf6c3c591",
+      "url": "https://github.com/jhammant/retrace/blob/main/README.md",
+      "encoding": "utf-8",
+      "contentCharacters": 23412
+    },
+    {
+      "repo": "jasonjmcghee/rem",
+      "path": "README.md",
+      "gitBlobSHA": "eb21245c7e1b4b3a75e854b3e9f7e8889cdf6937",
+      "url": "https://github.com/jasonjmcghee/rem/blob/main/README.md",
+      "encoding": "utf-8",
+      "contentCharacters": 4984
+    },
+    {
+      "repo": "Vincent-liuwingsang/unlost",
+      "path": "README.md",
+      "gitBlobSHA": "2e20b399872b46132dbe836791d08566ba0c52ed",
+      "url": "https://github.com/Vincent-liuwingsang/unlost/blob/main/README.md",
+      "encoding": "utf-8",
+      "contentCharacters": 3088
+    },
+    {
+      "repo": "arkohut/pensieve",
+      "path": "README.md",
+      "gitBlobSHA": "567406f40389f87a858fb5efb930c6c73ac18e92",
+      "url": "https://github.com/arkohut/pensieve/blob/master/README.md",
+      "encoding": "utf-8",
+      "contentCharacters": 27175
+    },
+    {
+      "repo": "openrecall/openrecall",
+      "path": "README.md",
+      "gitBlobSHA": "1b0c50a057e02772b21b549aa6699188e3b0834f",
+      "url": "https://github.com/openrecall/openrecall/blob/main/README.md",
+      "encoding": "utf-8",
+      "contentCharacters": 5970
+    },
+    {
+      "repo": "KonstantinKo/silverfish",
+      "path": "README.md",
+      "gitBlobSHA": "674e9f7d27358168672ed84a9c6be421312f8a31",
+      "url": "https://github.com/KonstantinKo/silverfish/blob/main/README.md",
+      "encoding": "utf-8",
+      "contentCharacters": 11859
+    }
+  ]
+}

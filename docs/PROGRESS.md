@@ -1,5 +1,12 @@
 # OSwind delivery ledger
 
+## 2026-12-02 — refresh all 24 offering sources and expose the complete requirement ledger
+
+A new dated report refreshes the public plans/product pages and seven connected current README blobs for all24 tracked offerings. Annual equivalents, free versus trial plans, local storage versus inference, source-license claims, historical original Rewind versus rewind.app, unresolved ScreenMemory retention and Omi initial/renewal pricing are explicit. Vendor claims remain separate from tests; no checkout or competitor application execution. All83 OSwind statuses remain unchanged:4 live verified,45 partial,6 implemented,23 tested,3 TODO and2 outside desktop v0. The old November technical report remains untouched.
+
+The standalone report passes all family/acceptance filters, name/price lookup, zero-result/reset, evidence expansion and desktop/narrow checks with no runtime network calls or page errors. Six final samples are visually inspected. Initial intrinsic-width overflow is retained; mobile requirement rows now stack for readable evidence. [Current comparison](desktop-memory-landscape-2026-12-02.html) · [Primary plan/feature record](landscape-source-checks-2026-12-02.json) · [README identities](landscape-repository-checks-2026-12-02.json) · [QA and retained probes](../benchmarks/landscape-refresh-2026-12-02-qa-v1.json).
+
+
 ## 2026-12-02 — measured Qwen retrieval and explicit local-search setup
 
 The existing Qwen profile completes all 900 attempts on the same 5,183 original SciFact abstracts/300 queries/339 published labels as the Apple baseline, with no process failures, warnings or fallback. Qwen hybrid/semantic nDCG@10 is **0.706958 /0.684960**, versus keyword0.679830; Qwen Recall@100 is0.943333 in both modes. Qwen hybrid improves on keyword on72 queries, regresses on48 and ties on180. All300 keyword orders are identical. Separate review checks all original native rows,89,887 full returned source bodies and every score; six altered receipts reject and original/restored copies pass. Three actual model blobs are verified unchanged. Server-reported GPU residency is observed; no controlled power/latency, desktop answer or competitor-ranking claim.
