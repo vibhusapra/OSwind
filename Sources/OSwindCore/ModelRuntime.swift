@@ -3,9 +3,10 @@ import Foundation
 public enum EmbeddingProvider: String, Codable, CaseIterable, Sendable { case apple, ollama }
 public enum SearchIndexPolicy: String, Codable, CaseIterable, Sendable { case automatic, exact, indexed }
 public struct SearchConfiguration: Codable, Equatable, Sendable {
+    public static let defaultLocalModel = "qwen3-embedding:0.6b"
     public var provider: EmbeddingProvider = .apple
     public var endpoint = "http://127.0.0.1:11434"
-    public var model = "qwen3-embedding:0.6b"
+    public var model = Self.defaultLocalModel
     public var indexOnLowPower = false
     public var indexPolicy: SearchIndexPolicy = .automatic
     public var visual=VisualSearchConfiguration()
