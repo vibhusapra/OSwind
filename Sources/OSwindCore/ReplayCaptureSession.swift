@@ -25,7 +25,13 @@ import Vision
     private var boundContext:WindowContext?
     private var currentInterval=0.0
     private var stopped=false
-    var settings:AppSettings
+    var settings:AppSettings {
+        didSet {
+            // A model change closes the admitted clip under its original model
+            // policy. Privacy and capture-scope changes still discard upstream.
+            if settings.search.provider != oldValue.search.provider {retire()}
+        }
+    }
     init(store:MemoryStore,embedder:LocalEmbedder,settings:AppSettings,gate:ReplayCommitGate,lifetime:LibraryProducerTasks?=nil,targetBundleID:String?=nil,onMemory:@escaping @MainActor (Memory)->Void,onStatus:@escaping @MainActor (String)->Void,onFailure:@escaping @MainActor (String)->Void={_ in}) {
         self.store=store;self.embedder=embedder;self.settings=settings;self.gate=gate;self.lifetime=lifetime ?? LibraryProducerTasks();self.onMemory=onMemory;self.onStatus=onStatus;self.onFailure=onFailure
         contextMonitor=ReplayContextMonitor(target:targetBundleID)
@@ -60,6 +66,12 @@ import Vision
         }
     }
     func waitUntilStopped() async {for task in Array(retiring.values) {await task.value}}
+    func prepareRecorder(codec:String="hevc",hardwareRequired:Bool=true)throws->VisualChunkRecorder {
+        guard !stopped,recorder==nil else {throw OSwindError.invalid("Replay recorder already active or stopped")}
+        let notify=onMemory
+        let writer=VisualChunkRecorder(store:store,embedder:settings.search.provider == .apple ? embedder:nil,codec:codec,hardwareRequired:hardwareRequired,gate:gate,onMemory:{memory in await notify(memory)})
+        recorder=writer;return writer
+    }
     private static func key(_ context:WindowContext)->String {ReplayContextMonitor.key(context)}
     private func eligible() async ->WindowContext? {
         guard settings.snapshotRegions.valid,settings.snapshotRegions.focusedWindowCrop==nil,!stopped,!Task.isCancelled else {return nil}
@@ -94,9 +106,8 @@ import Vision
             let window=candidates[selected]
             guard context.captureExclusion(policy:settings.privacy,title:window.title ?? context.title,windowID:window.windowID)==nil else {return}
             let source=try ReplayScreenSource(filter:SCContentFilter(desktopIndependentWindow:window),maximumDimension:settings.profile.maxDimension,interval:interval)
-            let notify=onMemory
-            let writer=VisualChunkRecorder(store:store,embedder:embedder,gate:gate,onMemory:{memory in await notify(memory)})
-            self.source=source;recorder=writer
+            let writer=try prepareRecorder()
+            self.source=source
             let policy=settings.privacy,display="window-\(window.windowID)"
             try await source.start()
             guard !stopped,generation==token else {await source.stop();try? await writer.close(commit:false);return}
