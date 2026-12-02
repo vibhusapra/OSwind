@@ -69,3 +69,5 @@ The 1,085,820-byte public archive has 98 files, SHA-256 `88e593d97af23ea380f4e4e
 The follow-up ingestion audit still finds eager Apple work in live audio admission, imported audio, app/CLI notes and some sample/recap callers. Those paths need their own model-policy and lifecycle qualification. Explicit Apple benchmark baselines should retain their declared comparison model.
 
 There is no measured speedup percentage, energy budget, 24-hour natural-workload pass, broad older-macOS/device acceptance, notarization or product-rank claim here. Full-v0 feature states remain unchanged. The current feature ledger and outstanding physical capture, power and distribution work remain authoritative.
+
+The subsequent [ingestion policy qualification](SELECTED-MODEL-INGESTION.md) addresses the listed audio, notes, recap and collector follow-ups at runtime `0629963`. Its evidence is separate from this earlier capture package.

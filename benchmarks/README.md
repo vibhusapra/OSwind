@@ -1,5 +1,7 @@
 # Benchmark protocol and results
 
+[Selected-model audio and text ingestion](selected-model-ingestion-v1.json): full Debug 3,033 passed /215 explicit skips; focused Debug/optimized/TSan each 199 passed /3 skips /0 failures or races. Sixteen actual Apple/Qwen cases per build, 48 executions and 96 parent-vector rows; frozen before/after CLI46 processes plus normal-package CLI23 pass. Three separate native PII methods pass on final Debug with the known email miss and CoreML diagnostics retained. All34 normal app files and fresh468-file archive pass. No energy, physical capture, ASR/answer quality or full-v0 acceptance. [Behavior and remaining gates](../docs/SELECTED-MODEL-INGESTION.md).
+
 [Selected-model desktop capture](selected-model-capture-v1.json): snapshot/text/replay skip unused eager Apple work under Ollama; provider changes preserve replay clips, and missing Apple parents receive catch-up. Owned media/lifecycle tests and twelve authored real Apple/Qwen capture-to-index cases run in each focused build. [Behavior, reproduction and open gates](../docs/SELECTED-MODEL-CAPTURE.md).
 
 

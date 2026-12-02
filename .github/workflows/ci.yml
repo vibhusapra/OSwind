@@ -386,6 +386,10 @@ jobs:
         run: |
           python3 -m zipfile -e benchmarks/selected-model-capture-raw-v1.zip "$RUNNER_TEMP/oswind-selected-capture"
           python3 scripts/review-selected-model-capture.py "$RUNNER_TEMP/oswind-selected-capture"
+      - name: Verify retained selected-model audio and text ingestion offline
+        run: |
+          python3 -m zipfile -e benchmarks/selected-model-ingestion-raw-v1.zip "$RUNNER_TEMP/oswind-selected-ingestion"
+          python3 scripts/review-selected-model-ingestion.py "$RUNNER_TEMP/oswind-selected-ingestion"
       - name: Verify independent entity scorer and admission without corpus downloads
         run: |
           python3 scripts/entity_quality.py
