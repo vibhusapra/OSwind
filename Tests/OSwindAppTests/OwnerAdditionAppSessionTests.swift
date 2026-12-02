@@ -567,6 +567,14 @@ private final class AppOwnerNativeStorage:SyncCredentialStorage,@unchecked Senda
         while model.pairingBusy,SuspendingClock.now<deadline {try await Task.sleep(for:.milliseconds(5))}
         XCTAssertFalse(model.pairingBusy);XCTAssertNil(model.pairingError)
     }
+    private func cancellationAccountRoles(_ store:MemoryStore)throws->(pairing:String,delivery:String) {
+        try store.withRoutineDatabase {db in
+            let row=try db.statement("SELECT id,(SELECT value FROM store_metadata WHERE key='sync-pairing-handle-v1') FROM personal_sync_delivery_anchor");defer {sqlite3_finalize(row)}
+            guard sqlite3_step(row)==SQLITE_ROW else {throw OSwindError.invalid("Owned cancellation account roles missing")}
+            let handle=try XCTUnwrap(JSONSerialization.jsonObject(with:Data(db.text(row,1).utf8)) as? [String:Any])
+            return(try XCTUnwrap(handle["id"] as? String),db.text(row,0))
+        }
+    }
     func testActualOwnerAppExportsExactPublicPageWithoutChangingPrivateAccounts()async throws {
         let f=try await fixture(),owner=try await ownerApp(f),ownerModel=try XCTUnwrap(owner.model),model=ownerModel.personalSync,request=try XCTUnwrap(f.old.personalSync.membershipRequest)
         // This checks WHOLE-fixture byte invariance. Join the other peer's real
@@ -596,14 +604,52 @@ private final class AppOwnerNativeStorage:SyncCredentialStorage,@unchecked Senda
     }
     func testCancelledOwnerExportJoinsActualWorkerBeforeLibraryClose()async throws {
         let f=try await fixture(),gate=ImportWorkerGate();defer {gate.release()}
-        let owner=try await ownerApp(f,gate:gate),old=try XCTUnwrap(owner.model),model=old.personalSync,request=try XCTUnwrap(f.old.personalSync.membershipRequest),before=storage.values
+        let owner=try await ownerApp(f,gate:gate),old=try XCTUnwrap(owner.model),model=old.personalSync,request=try XCTUnwrap(f.old.personalSync.membershipRequest)
+        let ownerIDs=try cancellationAccountRoles(old.store)
+        // The invariant covers every fixture account. Join the unrelated peer's
+        // real checkpoint producer before taking that whole-fixture baseline.
+        await f.old.personalSync.cancelAndWait();XCTAssertFalse(f.old.personalSync.busy)
+        let before=storage.values
         model.performPairing(.membershipPage(request));await fulfillment(of:[gate.entered],timeout:5)
         model.cancelPairing();let departed=Task {await owner.lockForTermination()}
         for _ in 0..<10 {await Task.yield()}
         XCTAssertFalse(old.store.isClosed);XCTAssertTrue(model.busy);XCTAssertNil(model.membershipPage)
         gate.release();let joined=await departed.value;XCTAssertTrue(joined);XCTAssertFalse(model.busy)
         try old.store.close();XCTAssertTrue(old.store.isClosed)
-        XCTAssertNil(model.membershipPage);XCTAssertTrue(storage.values==before)
+        let after=storage.values,changed=Set(before.keys).union(after.keys).filter {before[$0] != after[$0]}
+        let known=Set([ownerIDs.pairing,ownerIDs.delivery,f.pairingID,f.deliveryID])
+        print("OWNED_CANCELLED_OWNER_ROLE_DELTA ownerPairingChanged=\(changed.contains(ownerIDs.pairing)) ownerDeliveryChanged=\(changed.contains(ownerIDs.delivery)) peerPairingChanged=\(changed.contains(f.pairingID)) peerDeliveryChanged=\(changed.contains(f.deliveryID)) otherChangedCount=\(changed.filter {!known.contains($0)}.count)")
+        XCTAssertNil(model.membershipPage);XCTAssertTrue(after==before)
+    }
+    func testPeerCheckpointDrainsBeforeCancelledOwnerExportBaseline()async throws {
+        let f=try await fixture(),gate=ImportWorkerGate();defer {gate.release()}
+        let owner=try await ownerApp(f,gate:gate),old=try XCTUnwrap(owner.model),model=old.personalSync
+        let request=try XCTUnwrap(f.old.personalSync.membershipRequest),roles=try cancellationAccountRoles(old.store)
+        f.old.personalSync.configure(active:false)
+        let pausedDeadline=SuspendingClock.now.advanced(by:.seconds(15))
+        while f.old.personalSync.changing,SuspendingClock.now<pausedDeadline {try await Task.sleep(for:.milliseconds(5))}
+        XCTAssertFalse(f.old.personalSync.changing);XCTAssertNil(f.old.personalSync.error)
+        let activeBaseline=storage.values
+        // Real unrelated native history work, not a direct mutation of fake
+        // storage. The enrolled store advances its own external checkpoint.
+        try f.old.store.insert(Memory(id:"owned-peer-during-export",kind:.note,text:"Owned peer history while another owner app is paused."))
+        XCTAssertNotNil(try f.old.store.get("owned-peer-during-export"))
+        model.performPairing(.membershipPage(request));await fulfillment(of:[gate.entered],timeout:5)
+        f.old.personalSync.configure(active:true)
+        let checkpointDeadline=SuspendingClock.now.advanced(by:.seconds(15))
+        while storage.values[f.deliveryID]==activeBaseline[f.deliveryID],SuspendingClock.now<checkpointDeadline {try await Task.sleep(for:.milliseconds(5))}
+        await f.old.personalSync.cancelAndWait();XCTAssertFalse(f.old.personalSync.busy)
+        let before=storage.values,changed=Set(activeBaseline.keys).union(before.keys).filter {activeBaseline[$0] != before[$0]}
+        XCTAssertEqual(changed,Set([f.deliveryID]))
+        XCTAssertNotEqual(before,activeBaseline,"The old whole-fixture baseline includes an unrelated peer checkpoint")
+        XCTAssertEqual(before[roles.pairing],activeBaseline[roles.pairing]);XCTAssertEqual(before[roles.delivery],activeBaseline[roles.delivery])
+        print("OWNED_CONTROLLED_PEER_CHECKPOINT ownerPairingChanged=\(changed.contains(roles.pairing)) ownerDeliveryChanged=\(changed.contains(roles.delivery)) peerPairingChanged=\(changed.contains(f.pairingID)) peerDeliveryChanged=\(changed.contains(f.deliveryID)) changedCount=\(changed.count)")
+        model.cancelPairing();let departed=Task {await owner.lockForTermination()}
+        for _ in 0..<10 {await Task.yield()}
+        XCTAssertFalse(old.store.isClosed);XCTAssertTrue(model.busy);XCTAssertNil(model.membershipPage)
+        gate.release();let joined=await departed.value;XCTAssertTrue(joined);XCTAssertFalse(model.busy)
+        try old.store.close();XCTAssertTrue(old.store.isClosed);XCTAssertNil(model.membershipPage)
+        XCTAssertTrue(storage.values==before,"Quiescent cancelled owner export changed fixture accounts")
     }
     func testRenderPeerRequestReviewAndOwnerExportInBothAppearances()async throws {
         guard let path=ProcessInfo.processInfo.environment["OSWIND_PEER_UI_QA_DIR"] else {throw XCTSkip("Explicit generated peer component raster QA; no desktop capture")}
