@@ -1,5 +1,15 @@
 # OSwind delivery ledger
 
+## 2026-12-02 — selected-model audio, notes, recaps and collectors
+
+Runtime0629963 gates eager Apple work in shared audio admission, app/CLI notes and recaps, sample libraries, and saved-policy import preparation including learned privacy. Saved search drift refuses audio and clipboard/tool-result admission before work/publication. App catch-up and deliberate CLI indexing follow the selected provider; CLI collectors retain explicit rebuild with pending-index reporting. CLI notes honor saved redaction, and short Apple parents avoid redundant CLI preparation. Live audio admission remains synchronous; off-UI preparation needs a separate privacy-safe change.
+
+Full Debug3,248 methods: **3,033 passed /215 explicit skips /0 failed**. Focused Debug/optimized/TSan each **199 passed /3 skipped /0 failed**, zero races. Sixteen authored actual Apple/Qwen paths per build yield48 case executions and96 parent-vector observations. Actual frozen before/after CLI46 processes and normal-package CLI23 pass; source/media/provenance, finite normalized vectors, model identities, rebuild payload/settings preservation and unavailable-backend keyword reads validate. Original failures and corrected compile/status/coverage/storage-reader assumptions remain retained. All80files in eight frozen engine sets stay unchanged.
+
+Pinned privacy assets install and checksum-verify locally without activating a library setting. Three separate actual native CPU/CoreML import methods pass on final Debug; the known email miss and unsupported-shape diagnostics remain explicit limitations. Normal development packaging verifies its own canonical executable text, strict ad-hoc signature and every34-file ZIP round trip. Fresh468-file extraction and independent reader pass. All83 states stay unchanged; seven report images and both final evidence views are checked. [Current local app and scope](SELECTED-MODEL-INGESTION.md) · [Qualification/archive](../benchmarks/selected-model-ingestion-v1.json).
+
+Parent#184 hosted benchmark passes; native is executing, and its guard never acquired a runner due documented macOS arm64 capacity. A specific retry request is refused while that run remains active; no retry execution is claimed. New-head hosted execution, sustained energy/capture, physical two-Mac/provider acceptance and signed distribution remain open. Full-v0 parity/ranking is not established.
+
 ## 2026-12-02 — selected-model desktop capture and replay
 
 Runtime b9a82ff gates eager Apple parent/passages on the selected provider for snapshots and Accessibility-only capture, and chooses the replay writer embedder from that provider. Search-setting changes reach an active replay session; a provider boundary commits its pending clip before the next writer. Missing/mismatched Apple parents now receive selected background catch-up. Text-only saved-settings refusal, privacy/scope discard, producer lifetimes and observation-span coalescing remain guarded.

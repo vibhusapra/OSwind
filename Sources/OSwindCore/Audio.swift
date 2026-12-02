@@ -336,7 +336,7 @@ private struct AudioPrivacyFailure:LocalizedError {
                 transcript=try transcript.bounded(toSourceDuration:Double(chunk.samples.count)/16000)
                 let m=try AudioAdmission.save(transcript,file:file,store:store,settings:settings,timestamp:chunk.date,source:chunk.source,sessionID:chunk.sessionID,embedder:embedder,admission:operation.mediaActivity)
                 transcribed += 1; status = "\(transcribed) segments transcribed locally"; onCapture?(m)
-                do { if settings.search.indexOnLowPower || !ProcessInfo.processInfo.isLowPowerModeEnabled { try store.indexApplePassages(m,embedder:embedder) } }
+                do { if settings.search.provider == .apple && (settings.search.indexOnLowPower || !ProcessInfo.processInfo.isLowPowerModeEnabled) { try store.indexApplePassages(m,embedder:embedder) } }
                 catch { status="Transcript saved · additional indexing pending" }
             } catch {if token==epoch {transcriptionTask=nil;if !(error is CancellationError) {if error is AudioPrivacyFailure {stop()};status=error.localizedDescription}};try? FileManager.default.removeItem(at:file)}
         }

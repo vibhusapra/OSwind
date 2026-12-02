@@ -81,7 +81,7 @@ public enum AudioAdmission {
         let label=settings.privacy.sanitize(title ?? source+" transcript").text
         var memory=Memory(timestamp:timestamp,endTimestamp:recordedLive ? timestamp.addingTimeInterval(clean.transcript.duration):nil,kind:.audio,app:settings.privacy.sanitize(source).text,title:label,text:clean.transcript.text)
         memory.transcript=clean.transcript; memory.audioSessionID=sessionID
-        if let embedder { memory.embedding=embedder.embed(memory.searchableText); memory.embeddingModel=memory.embedding == nil ? nil : embedder.modelID }
+        if settings.search.provider == .apple,let embedder { memory.embedding=embedder.embed(memory.searchableText); memory.embeddingModel=memory.embedding == nil ? nil : embedder.modelID }
         let owned:MediaAdmissionLease?
         if admission==nil {owned=try store.mediaWriteLease()} else {owned=nil}
         defer {owned?.release()}
