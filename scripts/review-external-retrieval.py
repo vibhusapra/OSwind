@@ -53,6 +53,14 @@ def review(prepared, output):
     invocation_rows = load(output / "invocations.json")
     invocations = {r["label"]: r for r in invocation_rows}
     assert len(invocations) == len(invocation_rows)
+    extra = set()
+    if plan.get("publicCorpusExact"):
+        original_config = load(output / "initial-config.stdout.json")
+        assert original_config["privacy"]["redactSecrets"] is True
+        original_config["privacy"]["redactSecrets"] = False
+        assert load(output / "config.stdout.json") == original_config
+        assert load(output / "library/settings.json") == original_config
+        extra.add("initial-config")
     totals = {}
     failures = []
     warnings = {}
@@ -104,7 +112,7 @@ def review(prepared, output):
     assert inspected == 900 and report["attempts"] == 900
     assert sorted(failures, key=lambda v: (v["query"], v["mode"])) == sorted(report["failures"], key=lambda v: (v["query"], v["mode"]))
     assert warnings == report["warnings"] and models == report["models"]
-    assert set(invocations) == {"import", "before-export", "reindex", "config", "after-export"} | {f"search/{m}/{q}" for m in ("keyword", "hybrid", "semantic") for q in gold}
+    assert set(invocations) == {"import", "before-export", "reindex", "config", "after-export"} | extra | {f"search/{m}/{q}" for m in ("keyword", "hybrid", "semantic") for q in gold}
     return dict(inspectedAttempts=inspected, independentSQLiteOriginals=len(rows), queries=300, relevancePairs=339, failedProcesses=len(failures), macro=totals, rawResultSHA256=sha(output / "result.json"), scope="Read-only actual stdout/stderr/argument and native SQLite audit, with independently recomputed label ranks and all-query denominators. No answer, desktop, timing, power or competitor ranking.")
 
 

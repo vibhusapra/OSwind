@@ -33,6 +33,15 @@ def read(path):
     return json.loads(Path(path).read_text())
 
 
+def public_corpus_settings(settings):
+    """The benchmark's explicit public-data exception, in its new root only."""
+    result = json.loads(json.dumps(settings))
+    if not isinstance(result.get("privacy", {}).get("redactSecrets"), bool):
+        raise ValueError("Expected actual complete default privacy configuration")
+    result["privacy"]["redactSecrets"] = False
+    return result
+
+
 def records(path):
     path = Path(path)
     if path.is_symlink() or not path.is_file() or path.stat().st_size > 32 * 1024 * 1024:
@@ -116,9 +125,10 @@ def prepare(args):
     write(out / "import.json", memories)
     protocol = dict(dataset="BEIR SciFact test", corpus=len(corpus), queries=len(qrels), relevancePairs=sum(map(len, qrels.values())), modes=MODES, k=KS,
                     runnerSHA256=digest(__file__),
+                    publicCorpusExact=args.public_corpus_exact,
                     cli=str(Path(args.oswind).resolve()), cliSHA256=digest(args.oswind), app=str(app), appFiles=files,
                     inputs={p.name: digest(p) for p in out.iterdir() if p.is_file()},
-                    procedure="Ordinary JSON import with default privacy; verify complete exported original title/text. Explicit Apple reindex before all searches. Fixed timestamp and empty app/bundle fields for all abstracts. Original title and abstract stay in separate native fields. Literal query content avoids desktop scope/Boolean syntax. Top100 preview/details; rotate mode order by query; all300 labels and all three modes, no selection or tuning. A failed process contributes an empty ranking and remains counted. Changed/unknown source payloads invalidate qualification.",
+                    procedure="Ordinary JSON import; verify complete exported original title/text. PublicCorpusExact explicitly disables redactSecrets only in a fresh isolated public-corpus root; otherwise defaults apply. Explicit Apple reindex before all searches. Fixed timestamp and empty app/bundle fields for all abstracts. Original title and abstract stay in separate native fields. Literal query content avoids desktop scope/Boolean syntax. Top100 preview/details; rotate mode order by query; all300 labels and all three modes, no selection or tuning. A failed process contributes an empty ranking and remains counted. Changed/unknown source payloads invalidate qualification.",
                     limits="Independent public scientific-abstract retrieval, not natural desktop history, medical advice, answer faithfulness, capture, controlled timing/power, competitor or whole-product ranking. No generation or judge model.")
     write(out / "protocol.json", protocol)
     print(json.dumps({"prepared": str(out), "protocolSHA256": digest(out / "protocol.json"), "corpus": len(corpus), "queries": len(qrels)}))
@@ -166,6 +176,11 @@ def run(args):
         write(dest.with_suffix(".observation.json"), item)
         return status, stdout
 
+    if protocol["publicCorpusExact"]:
+        status, initial_config = command("initial-config", ["config"])
+        if status != 0:
+            raise RuntimeError("Fresh benchmark default configuration unavailable")
+        write(library / "settings.json", public_corpus_settings(read(initial_config)))
     status, _ = command("import", ["import", str(prepared / "import.json"), "--json"], timeout=3600)
     if status != 0:
         raise RuntimeError("Import failed; retained raw process output")
@@ -246,6 +261,7 @@ def main():
     p = sub.add_parser("prepare")
     for name in ("corpus", "queries", "qrels", "source-receipt", "oswind", "expected-cli-sha256", "output"):
         p.add_argument("--" + name, required=True)
+    p.add_argument("--public-corpus-exact", action="store_true", help="Disable secret-pattern redaction only in the newly created public benchmark root; app defaults remain unchanged")
     p = sub.add_parser("run")
     p.add_argument("--prepared", required=True)
     p.add_argument("--output", required=True)

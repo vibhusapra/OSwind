@@ -12,6 +12,16 @@ spec.loader.exec_module(subject)
 
 
 class RelevanceContracts(unittest.TestCase):
+    def test_explicit_public_setting_does_not_mutate_or_replace_other_policy(self):
+        original = {"privacy": {"redactSecrets": True, "excludedApps": ["owned-excluded"], "requireBrowserPrivacyProof": True}, "search": {"provider": "apple"}, "captureOnLaunch": False}
+        changed = subject.public_corpus_settings(original)
+        self.assertTrue(original["privacy"]["redactSecrets"])
+        self.assertFalse(changed["privacy"]["redactSecrets"])
+        changed["privacy"]["redactSecrets"] = True
+        self.assertEqual(changed, original)
+        with self.assertRaises(ValueError):
+            subject.public_corpus_settings({})
+
     def test_rank_and_complete_multi_document_denominator(self):
         result = subject.score({"q": {"a": 1, "b": 1}}, {"q": ["x", "a"]}, {"a", "b", "x"})
         m = result["macro"]
