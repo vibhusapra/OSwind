@@ -18,7 +18,9 @@ import SwiftUI
     }
     private func settle(_ archive:RecordedMeetingsModel)async throws {
         let end=SuspendingClock.now.advanced(by:.seconds(15))
-        while archive.busy || archive.names.loading || archive.names.saving,SuspendingClock.now<end {try await Task.sleep(for:.milliseconds(5))}
+        // A quiet model can precede the hosted view's appearance. These
+        // fixtures require the selected name read to complete before QA.
+        while archive.busy || archive.names.loading || archive.names.saving || !archive.names.loaded,SuspendingClock.now<end {try await Task.sleep(for:.milliseconds(5))}
         XCTAssertFalse(archive.busy);XCTAssertFalse(archive.names.loading);XCTAssertFalse(archive.names.saving)
     }
     private func render<Content:View>(_ content:Content,size:NSSize,dark:Bool,to path:URL,ready:()async throws->Void)async throws {
@@ -32,6 +34,23 @@ import SwiftUI
         view.cacheDisplay(in:view.bounds,to:bitmap)
         let bytes=try XCTUnwrap(bitmap.representation(using:.png,properties:[:]));try bytes.write(to:path,options:.withoutOverwriting)
         XCTAssertGreaterThan(bytes.count,4000)
+    }
+    func testReadinessWaitsForScheduledAppearanceAndSelectedNameLoad()async throws {
+        var original=Memory(id:"owned-deferred-appearance",kind:.audio,app:"Owned meeting",title:"Authored readiness fixture",text:"Authored fixture; no recorded audio.")
+        original.audioSessionID="owned-deferred-session";try app.store.insert(original)
+        let source=try XCTUnwrap(app.store.recordedMeetingPage().sources.first)
+        _=try app.store.saveRecordedMeetingName("Deferred appearance name",for:source)
+        let archive=app.recordedMeetings
+        XCTAssertFalse(archive.busy);XCTAssertFalse(archive.names.loading);XCTAssertFalse(archive.names.loaded)
+        let appearance=Task {@MainActor in try await Task.sleep(for:.milliseconds(50));archive.activate()}
+        do {
+            try await settle(archive)
+            XCTAssertTrue(archive.names.loaded,"A quiet model before scheduled appearance is not a completed selected-name load")
+            XCTAssertEqual(archive.names.rows.count,1)
+            _=try await appearance.value
+        }catch {appearance.cancel();_ = await appearance.result;throw error}
+        archive.deactivate()
+        XCTAssertEqual(try app.store.get(original.id)?.text,original.text)
     }
     func testRenderNamesConflictsEditorsAndDraftRecoveryInBothAppearances()async throws {
         guard let path=ProcessInfo.processInfo.environment["OSWIND_RECORDING_NAMES_UI_QA_DIR"] else {throw XCTSkip("Explicit owned recording-name component output required")}

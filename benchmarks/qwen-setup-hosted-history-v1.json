@@ -1,0 +1,2391 @@
+{
+  "schema": 1,
+  "jobSnapshots": {
+    "checkedUTC": "2026-12-02 13:25:20 UTC",
+    "runs": [
+      {
+        "run_id": 46851420791,
+        "jobs": [
+          {
+            "id": 143356832079,
+            "name": "Recording names, calendar review and native lifecycle",
+            "status": "completed",
+            "conclusion": "failure",
+            "run_id": 46851420791,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Verify recording names, calendar review, archive aliases and native shutdown",
+                "status": "completed",
+                "conclusion": "failure",
+                "number": 3
+              },
+              {
+                "name": "Retain owned recording-name components, lookup observations and authored original recovery corpora",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Check live browser capture admission without device permissions",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Check query highlights and source lifecycle on the same Debug engine",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Check browser capture admission with Thread Sanitizer",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Check query highlights and source lifecycle on the same TSan engine",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Retain browser privacy software diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 18
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 19
+              }
+            ]
+          },
+          {
+            "id": 143356832674,
+            "name": "native",
+            "status": "completed",
+            "conclusion": "failure",
+            "run_id": 46851420791,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Verify compiled native model catalogs",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Verify pinned tokenizer source and license",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Verify pinned native PII runtime headers and license",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Verify pinned native PII preparation catalog",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Prepare authored native-index diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Build and test",
+                "status": "completed",
+                "conclusion": "failure",
+                "number": 8
+              },
+              {
+                "name": "Independently inspect retained native media migration crashes",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 9
+              },
+              {
+                "name": "Retain native media migration diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Verify owned named clipboard adapters without general clipboard access",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 11
+              },
+              {
+                "name": "Retain authored native-index diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Verify tokenizer patch against resolved upstream",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 13
+              },
+              {
+                "name": "Verify owned encrypted APFS images and app sessions",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 14
+              },
+              {
+                "name": "Verify owner-addition app lifecycle with owned APFS and Keychain",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 15
+              },
+              {
+                "name": "Retain owned owner-addition component renders",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Retain owned owner-addition vault diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              },
+              {
+                "name": "Verify peer membership update with owned APFS and Keychain",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 18
+              },
+              {
+                "name": "Retain owned peer membership component renders",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 19
+              },
+              {
+                "name": "Verify recorded meeting workspace and retained-page vault detach",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 20
+              },
+              {
+                "name": "Retain owned recorded meeting components",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 21
+              },
+              {
+                "name": "Retain owned native vault diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 22
+              },
+              {
+                "name": "Verify pinned native-model installer without network",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 23
+              },
+              {
+                "name": "Verify evaluation asset integrity contracts offline",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 24
+              },
+              {
+                "name": "Verify authored PII scorer and frozen input contracts offline",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 25
+              },
+              {
+                "name": "Verify visual model tools without downloads",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 26
+              },
+              {
+                "name": "Verify bounded Python SDK protocols without network",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 27
+              },
+              {
+                "name": "Package app",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 28
+              },
+              {
+                "name": "CLI smoke test",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 29
+              },
+              {
+                "name": "Verify capture parser preserves exact target and bounded duration",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 30
+              },
+              {
+                "name": "Verify capture argument admission without history or native capture",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 31
+              },
+              {
+                "name": "Retain capture argument admission receipt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 32
+              },
+              {
+                "name": "Verify packaged media reservations and backup erasure fencing",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 33
+              },
+              {
+                "name": "Retain packaged media cleanup process receipt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 34
+              },
+              {
+                "name": "Verify inactive owned SQLite fixture boundaries",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 35
+              },
+              {
+                "name": "Verify owned vault diagnostic admission without native tools",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 36
+              },
+              {
+                "name": "Verify authored phrase Boolean speaker and metadata query contracts",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 37
+              },
+              {
+                "name": "Retain authored query contract receipt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 38
+              },
+              {
+                "name": "Verify owned canonical capture schema and process boundaries",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 39
+              },
+              {
+                "name": "Retain canonical capture process receipt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 40
+              },
+              {
+                "name": "Verify history-free PII CLI refusals without model downloads",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 41
+              },
+              {
+                "name": "Verify history-free PII setup CLI without downloads",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 42
+              },
+              {
+                "name": "Verify original-source pattern privacy across imports exports and media",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 43
+              },
+              {
+                "name": "Verify configured imports reject changed saved policies",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 44
+              },
+              {
+                "name": "Verify bounded import files and pending collector wipe ordering",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 45
+              },
+              {
+                "name": "Verify experimental import PII refuses missing assets and invalid settings offline",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 46
+              },
+              {
+                "name": "Verify PII check records cannot be forged by JSON without model assets",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 47
+              },
+              {
+                "name": "Verify text-only mode boundaries and quiet portability without desktop capture",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 48
+              },
+              {
+                "name": "Verify sampled text scopes and quiet portability without native capture",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 49
+              },
+              {
+                "name": "Exercise encrypted-library CLI and interruptions",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 50
+              },
+              {
+                "name": "Retain owned pattern and terminal process receipts",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 51
+              },
+              {
+                "name": "Exercise explicit external MCP client processes",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 52
+              },
+              {
+                "name": "Exercise API and MCP processes",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 53
+              },
+              {
+                "name": "Exercise explicit text collectors and Python SDK on encrypted APFS",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 54
+              },
+              {
+                "name": "Exercise offline Limitless API text migration on encrypted APFS",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 55
+              },
+              {
+                "name": "Exercise source-linked entity scopes, corrections and quiet backup",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 56
+              },
+              {
+                "name": "Verify stable project corrections and quiet portability",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 57
+              },
+              {
+                "name": "Verify project metadata preserves completed extraction",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 58
+              },
+              {
+                "name": "Exercise indexed API and MCP processes",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 59
+              },
+              {
+                "name": "Exercise durable conversation processes",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 60
+              },
+              {
+                "name": "Exercise long-source evidence and follow-ups",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 61
+              },
+              {
+                "name": "Exercise local chat provider and incomplete-response boundaries",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 62
+              },
+              {
+                "name": "Exercise required phrases and Boolean content across CLI, HTTP and MCP",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 63
+              },
+              {
+                "name": "Exercise preview-guarded erasure and concurrent writer admission",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 64
+              },
+              {
+                "name": "Exercise original-field erasure in actual schema-26 fixture copies",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 65
+              },
+              {
+                "name": "Exercise single-delete and retention media safety",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 66
+              },
+              {
+                "name": "Exercise full-library wipe admission and durable retry",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 67
+              },
+              {
+                "name": "Exercise source-linked recap chains and portability",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 68
+              },
+              {
+                "name": "Exercise query scopes, literal mode and saved time bounds",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 69
+              },
+              {
+                "name": "Verify normalized domain import filtering across CLI HTTP and MCP",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 70
+              },
+              {
+                "name": "Verify complete calendar counts across CLI HTTP and MCP",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 71
+              },
+              {
+                "name": "Verify indexed tags and quiet portability",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 72
+              },
+              {
+                "name": "Verify capture area compatibility and quiet portability",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 73
+              },
+              {
+                "name": "Exercise complete backup, restore and interruption recovery",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 74
+              },
+              {
+                "name": "Exercise audio normalization, timestamp persistence and privacy",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 75
+              },
+              {
+                "name": "Verify persistent component-soak harness contracts",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 76
+              },
+              {
+                "name": "Verify synthetic visual replay across processes",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 77
+              },
+              {
+                "name": "Exercise portable Markdown and media export",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 78
+              },
+              {
+                "name": "Exercise scheduled routines and quiet backup restore",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 79
+              },
+              {
+                "name": "Verify long-transcript preview contracts",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 80
+              },
+              {
+                "name": "Exercise recording-local speaker search across processes",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 81
+              },
+              {
+                "name": "Evaluate authored retrieval fixture",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 82
+              },
+              {
+                "name": "Verify vector scan self-match",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 83
+              },
+              {
+                "name": "Verify indexed identity and non-self recall",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 84
+              },
+              {
+                "name": "Verify maintained archive statistics",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 85
+              },
+              {
+                "name": "Verify long-source semantic passage processes",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 86
+              },
+              {
+                "name": "Render sample workspace",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 87
+              },
+              {
+                "name": "Package portable archive",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 88
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 89
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 178
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 179
+              }
+            ]
+          },
+          {
+            "id": 143356832804,
+            "name": "benchmark-harnesses",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 46851420791,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run actions/setup-python@v7",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Verify generated ASR assets without corpus downloads",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Verify local model setup presets and loopback routing offline",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Verify external retrieval relevance and complete-query denominators offline",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Verify independent entity scorer and admission without corpus downloads",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Verify telemetry admission and owned-child boundaries without hardware",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Verify soak cleanup survives unavailable diagnostics without native capture",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Verify paired keyword benchmark result and archive admission offline",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Verify retained offline CLI keyword evidence rejects forged results",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Verify authored identity-scale review admission and typed frames offline",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Verify competitor comparison identities and stored-source admission without vendor downloads",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Verify independent scorers and process boundaries on generated fixtures",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Run actions/setup-python@v7",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Verify independent archived transcription payloads without vendor downloads",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Post Run actions/setup-python@v7",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 30
+              },
+              {
+                "name": "Post Run actions/setup-python@v7",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 31
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 32
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 33
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run_id": 46851965729,
+        "jobs": [
+          {
+            "id": 143382807867,
+            "name": "native",
+            "status": "completed",
+            "conclusion": "failure",
+            "run_id": 46851965729,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Verify compiled native model catalogs",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Verify pinned tokenizer source and license",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Verify pinned native PII runtime headers and license",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Verify pinned native PII preparation catalog",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Prepare authored native-index diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Build and test",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Independently inspect retained native media migration crashes",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Retain native media migration diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Verify owned named clipboard adapters without general clipboard access",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Retain authored native-index diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Verify tokenizer patch against resolved upstream",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Verify owned encrypted APFS images and app sessions",
+                "status": "completed",
+                "conclusion": "failure",
+                "number": 14
+              },
+              {
+                "name": "Verify owner-addition app lifecycle with owned APFS and Keychain",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 15
+              },
+              {
+                "name": "Retain owned owner-addition component renders",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Retain owned owner-addition vault diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              },
+              {
+                "name": "Verify peer membership update with owned APFS and Keychain",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 18
+              },
+              {
+                "name": "Retain owned peer membership component renders",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 19
+              },
+              {
+                "name": "Verify recorded meeting workspace and retained-page vault detach",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 20
+              },
+              {
+                "name": "Retain owned recorded meeting components",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 21
+              },
+              {
+                "name": "Retain owned native vault diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 22
+              },
+              {
+                "name": "Verify pinned native-model installer without network",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 23
+              },
+              {
+                "name": "Verify evaluation asset integrity contracts offline",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 24
+              },
+              {
+                "name": "Verify authored PII scorer and frozen input contracts offline",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 25
+              },
+              {
+                "name": "Verify visual model tools without downloads",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 26
+              },
+              {
+                "name": "Verify bounded Python SDK protocols without network",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 27
+              },
+              {
+                "name": "Package app",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 28
+              },
+              {
+                "name": "CLI smoke test",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 29
+              },
+              {
+                "name": "Verify capture parser preserves exact target and bounded duration",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 30
+              },
+              {
+                "name": "Verify capture argument admission without history or native capture",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 31
+              },
+              {
+                "name": "Retain capture argument admission receipt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 32
+              },
+              {
+                "name": "Verify packaged media reservations and backup erasure fencing",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 33
+              },
+              {
+                "name": "Retain packaged media cleanup process receipt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 34
+              },
+              {
+                "name": "Verify inactive owned SQLite fixture boundaries",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 35
+              },
+              {
+                "name": "Verify owned vault diagnostic admission without native tools",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 36
+              },
+              {
+                "name": "Verify authored phrase Boolean speaker and metadata query contracts",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 37
+              },
+              {
+                "name": "Retain authored query contract receipt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 38
+              },
+              {
+                "name": "Verify owned canonical capture schema and process boundaries",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 39
+              },
+              {
+                "name": "Retain canonical capture process receipt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 40
+              },
+              {
+                "name": "Verify history-free PII CLI refusals without model downloads",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 41
+              },
+              {
+                "name": "Verify history-free PII setup CLI without downloads",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 42
+              },
+              {
+                "name": "Verify original-source pattern privacy across imports exports and media",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 43
+              },
+              {
+                "name": "Verify configured imports reject changed saved policies",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 44
+              },
+              {
+                "name": "Verify bounded import files and pending collector wipe ordering",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 45
+              },
+              {
+                "name": "Verify experimental import PII refuses missing assets and invalid settings offline",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 46
+              },
+              {
+                "name": "Verify PII check records cannot be forged by JSON without model assets",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 47
+              },
+              {
+                "name": "Verify text-only mode boundaries and quiet portability without desktop capture",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 48
+              },
+              {
+                "name": "Verify sampled text scopes and quiet portability without native capture",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 49
+              },
+              {
+                "name": "Exercise encrypted-library CLI and interruptions",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 50
+              },
+              {
+                "name": "Retain owned pattern and terminal process receipts",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 51
+              },
+              {
+                "name": "Exercise explicit external MCP client processes",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 52
+              },
+              {
+                "name": "Exercise API and MCP processes",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 53
+              },
+              {
+                "name": "Exercise explicit text collectors and Python SDK on encrypted APFS",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 54
+              },
+              {
+                "name": "Exercise offline Limitless API text migration on encrypted APFS",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 55
+              },
+              {
+                "name": "Exercise source-linked entity scopes, corrections and quiet backup",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 56
+              },
+              {
+                "name": "Verify stable project corrections and quiet portability",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 57
+              },
+              {
+                "name": "Verify project metadata preserves completed extraction",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 58
+              },
+              {
+                "name": "Exercise indexed API and MCP processes",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 59
+              },
+              {
+                "name": "Exercise durable conversation processes",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 60
+              },
+              {
+                "name": "Exercise long-source evidence and follow-ups",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 61
+              },
+              {
+                "name": "Exercise local chat provider and incomplete-response boundaries",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 62
+              },
+              {
+                "name": "Exercise required phrases and Boolean content across CLI, HTTP and MCP",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 63
+              },
+              {
+                "name": "Exercise preview-guarded erasure and concurrent writer admission",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 64
+              },
+              {
+                "name": "Exercise original-field erasure in actual schema-26 fixture copies",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 65
+              },
+              {
+                "name": "Exercise single-delete and retention media safety",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 66
+              },
+              {
+                "name": "Exercise full-library wipe admission and durable retry",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 67
+              },
+              {
+                "name": "Exercise source-linked recap chains and portability",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 68
+              },
+              {
+                "name": "Exercise query scopes, literal mode and saved time bounds",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 69
+              },
+              {
+                "name": "Verify normalized domain import filtering across CLI HTTP and MCP",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 70
+              },
+              {
+                "name": "Verify complete calendar counts across CLI HTTP and MCP",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 71
+              },
+              {
+                "name": "Verify indexed tags and quiet portability",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 72
+              },
+              {
+                "name": "Verify capture area compatibility and quiet portability",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 73
+              },
+              {
+                "name": "Exercise complete backup, restore and interruption recovery",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 74
+              },
+              {
+                "name": "Exercise audio normalization, timestamp persistence and privacy",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 75
+              },
+              {
+                "name": "Verify persistent component-soak harness contracts",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 76
+              },
+              {
+                "name": "Verify synthetic visual replay across processes",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 77
+              },
+              {
+                "name": "Exercise portable Markdown and media export",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 78
+              },
+              {
+                "name": "Exercise scheduled routines and quiet backup restore",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 79
+              },
+              {
+                "name": "Verify long-transcript preview contracts",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 80
+              },
+              {
+                "name": "Exercise recording-local speaker search across processes",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 81
+              },
+              {
+                "name": "Evaluate authored retrieval fixture",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 82
+              },
+              {
+                "name": "Verify vector scan self-match",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 83
+              },
+              {
+                "name": "Verify indexed identity and non-self recall",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 84
+              },
+              {
+                "name": "Verify maintained archive statistics",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 85
+              },
+              {
+                "name": "Verify long-source semantic passage processes",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 86
+              },
+              {
+                "name": "Render sample workspace",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 87
+              },
+              {
+                "name": "Package portable archive",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 88
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 89
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 178
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 179
+              }
+            ]
+          },
+          {
+            "id": 143382811398,
+            "name": "Recording names, calendar review and native lifecycle",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 46851965729,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Verify recording names, calendar review, archive aliases and native shutdown",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Retain owned recording-name components, lookup observations and authored original recovery corpora",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Check live browser capture admission without device permissions",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Check query highlights and source lifecycle on the same Debug engine",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Check browser capture admission with Thread Sanitizer",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Check query highlights and source lifecycle on the same TSan engine",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Retain browser privacy software diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 18
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 19
+              }
+            ]
+          },
+          {
+            "id": 143382812039,
+            "name": "benchmark-harnesses",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 46851965729,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run actions/setup-python@v7",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Verify generated ASR assets without corpus downloads",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Verify local model setup presets and loopback routing offline",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Verify external retrieval relevance and complete-query denominators offline",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Verify independent entity scorer and admission without corpus downloads",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Verify telemetry admission and owned-child boundaries without hardware",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Verify soak cleanup survives unavailable diagnostics without native capture",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Verify paired keyword benchmark result and archive admission offline",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Verify retained offline CLI keyword evidence rejects forged results",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Verify authored identity-scale review admission and typed frames offline",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Verify competitor comparison identities and stored-source admission without vendor downloads",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Verify independent scorers and process boundaries on generated fixtures",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Run actions/setup-python@v7",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Verify independent archived transcription payloads without vendor downloads",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Post Run actions/setup-python@v7",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 30
+              },
+              {
+                "name": "Post Run actions/setup-python@v7",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 31
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 32
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 33
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run_id": 46854282711,
+        "jobs": [
+          {
+            "id": 143366656513,
+            "name": "Recording names, calendar review and native lifecycle",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 46854282711,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Verify recording names, calendar review, archive aliases and native shutdown",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Retain owned recording-name components, lookup observations and authored original recovery corpora",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Check live browser capture admission without device permissions",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Check query highlights and source lifecycle on the same Debug engine",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Check browser capture admission with Thread Sanitizer",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Check query highlights and source lifecycle on the same TSan engine",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Retain browser privacy software diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 18
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 19
+              }
+            ]
+          },
+          {
+            "id": 143366657116,
+            "name": "benchmark-harnesses",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 46854282711,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run actions/setup-python@v7",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Verify generated ASR assets without corpus downloads",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Verify local model setup presets and loopback routing offline",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Verify external retrieval relevance and complete-query denominators offline",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Verify independent entity scorer and admission without corpus downloads",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Verify telemetry admission and owned-child boundaries without hardware",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Verify soak cleanup survives unavailable diagnostics without native capture",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Verify paired keyword benchmark result and archive admission offline",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Verify retained offline CLI keyword evidence rejects forged results",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Verify authored identity-scale review admission and typed frames offline",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Verify competitor comparison identities and stored-source admission without vendor downloads",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Verify independent scorers and process boundaries on generated fixtures",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Run actions/setup-python@v7",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Verify independent archived transcription payloads without vendor downloads",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Post Run actions/setup-python@v7",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 30
+              },
+              {
+                "name": "Post Run actions/setup-python@v7",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 31
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 32
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 33
+              }
+            ]
+          },
+          {
+            "id": 143366657649,
+            "name": "native",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 46854282711,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Verify compiled native model catalogs",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Verify pinned tokenizer source and license",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Verify pinned native PII runtime headers and license",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Verify pinned native PII preparation catalog",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Prepare authored native-index diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Build and test",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Independently inspect retained native media migration crashes",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Retain native media migration diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Verify owned named clipboard adapters without general clipboard access",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Retain authored native-index diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Verify tokenizer patch against resolved upstream",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Verify owned encrypted APFS images and app sessions",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Verify owner-addition app lifecycle with owned APFS and Keychain",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Retain owned owner-addition component renders",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Retain owned owner-addition vault diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              },
+              {
+                "name": "Verify peer membership update with owned APFS and Keychain",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 18
+              },
+              {
+                "name": "Retain owned peer membership component renders",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 19
+              },
+              {
+                "name": "Verify recorded meeting workspace and retained-page vault detach",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 20
+              },
+              {
+                "name": "Retain owned recorded meeting components",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 21
+              },
+              {
+                "name": "Retain owned native vault diagnostics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 22
+              },
+              {
+                "name": "Verify pinned native-model installer without network",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 23
+              },
+              {
+                "name": "Verify evaluation asset integrity contracts offline",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 24
+              },
+              {
+                "name": "Verify authored PII scorer and frozen input contracts offline",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 25
+              },
+              {
+                "name": "Verify visual model tools without downloads",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 26
+              },
+              {
+                "name": "Verify bounded Python SDK protocols without network",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 27
+              },
+              {
+                "name": "Package app",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 28
+              },
+              {
+                "name": "CLI smoke test",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 29
+              },
+              {
+                "name": "Verify capture parser preserves exact target and bounded duration",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 30
+              },
+              {
+                "name": "Verify capture argument admission without history or native capture",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 31
+              },
+              {
+                "name": "Retain capture argument admission receipt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 32
+              },
+              {
+                "name": "Verify packaged media reservations and backup erasure fencing",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 33
+              },
+              {
+                "name": "Retain packaged media cleanup process receipt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 34
+              },
+              {
+                "name": "Verify inactive owned SQLite fixture boundaries",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 35
+              },
+              {
+                "name": "Verify owned vault diagnostic admission without native tools",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 36
+              },
+              {
+                "name": "Verify authored phrase Boolean speaker and metadata query contracts",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 37
+              },
+              {
+                "name": "Retain authored query contract receipt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 38
+              },
+              {
+                "name": "Verify owned canonical capture schema and process boundaries",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 39
+              },
+              {
+                "name": "Retain canonical capture process receipt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 40
+              },
+              {
+                "name": "Verify history-free PII CLI refusals without model downloads",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 41
+              },
+              {
+                "name": "Verify history-free PII setup CLI without downloads",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 42
+              },
+              {
+                "name": "Verify original-source pattern privacy across imports exports and media",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 43
+              },
+              {
+                "name": "Verify configured imports reject changed saved policies",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 44
+              },
+              {
+                "name": "Verify bounded import files and pending collector wipe ordering",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 45
+              },
+              {
+                "name": "Verify experimental import PII refuses missing assets and invalid settings offline",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 46
+              },
+              {
+                "name": "Verify PII check records cannot be forged by JSON without model assets",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 47
+              },
+              {
+                "name": "Verify text-only mode boundaries and quiet portability without desktop capture",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 48
+              },
+              {
+                "name": "Verify sampled text scopes and quiet portability without native capture",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 49
+              },
+              {
+                "name": "Exercise encrypted-library CLI and interruptions",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 50
+              },
+              {
+                "name": "Retain owned pattern and terminal process receipts",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 51
+              },
+              {
+                "name": "Exercise explicit external MCP client processes",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 52
+              },
+              {
+                "name": "Exercise API and MCP processes",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 53
+              },
+              {
+                "name": "Exercise explicit text collectors and Python SDK on encrypted APFS",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 54
+              },
+              {
+                "name": "Exercise offline Limitless API text migration on encrypted APFS",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 55
+              },
+              {
+                "name": "Exercise source-linked entity scopes, corrections and quiet backup",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 56
+              },
+              {
+                "name": "Verify stable project corrections and quiet portability",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 57
+              },
+              {
+                "name": "Verify project metadata preserves completed extraction",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 58
+              },
+              {
+                "name": "Exercise indexed API and MCP processes",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 59
+              },
+              {
+                "name": "Exercise durable conversation processes",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 60
+              },
+              {
+                "name": "Exercise long-source evidence and follow-ups",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 61
+              },
+              {
+                "name": "Exercise local chat provider and incomplete-response boundaries",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 62
+              },
+              {
+                "name": "Exercise required phrases and Boolean content across CLI, HTTP and MCP",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 63
+              },
+              {
+                "name": "Exercise preview-guarded erasure and concurrent writer admission",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 64
+              },
+              {
+                "name": "Exercise original-field erasure in actual schema-26 fixture copies",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 65
+              },
+              {
+                "name": "Exercise single-delete and retention media safety",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 66
+              },
+              {
+                "name": "Exercise full-library wipe admission and durable retry",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 67
+              },
+              {
+                "name": "Exercise source-linked recap chains and portability",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 68
+              },
+              {
+                "name": "Exercise query scopes, literal mode and saved time bounds",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 69
+              },
+              {
+                "name": "Verify normalized domain import filtering across CLI HTTP and MCP",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 70
+              },
+              {
+                "name": "Verify complete calendar counts across CLI HTTP and MCP",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 71
+              },
+              {
+                "name": "Verify indexed tags and quiet portability",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 72
+              },
+              {
+                "name": "Verify capture area compatibility and quiet portability",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 73
+              },
+              {
+                "name": "Exercise complete backup, restore and interruption recovery",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 74
+              },
+              {
+                "name": "Exercise audio normalization, timestamp persistence and privacy",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 75
+              },
+              {
+                "name": "Verify persistent component-soak harness contracts",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 76
+              },
+              {
+                "name": "Verify synthetic visual replay across processes",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 77
+              },
+              {
+                "name": "Exercise portable Markdown and media export",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 78
+              },
+              {
+                "name": "Exercise scheduled routines and quiet backup restore",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 79
+              },
+              {
+                "name": "Verify long-transcript preview contracts",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 80
+              },
+              {
+                "name": "Exercise recording-local speaker search across processes",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 81
+              },
+              {
+                "name": "Evaluate authored retrieval fixture",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 82
+              },
+              {
+                "name": "Verify vector scan self-match",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 83
+              },
+              {
+                "name": "Verify indexed identity and non-self recall",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 84
+              },
+              {
+                "name": "Verify maintained archive statistics",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 85
+              },
+              {
+                "name": "Verify long-source semantic passage processes",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 86
+              },
+              {
+                "name": "Render sample workspace",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 87
+              },
+              {
+                "name": "Package portable archive",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 88
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 89
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 178
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 179
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "committedSourceComparison": {
+    "heads": [
+      "4e4ba104bf8f9874b16ea42049eb17f65ac9f496",
+      "7c1eacc0c03b9dfa9825f31a6de25228b9ac1837",
+      "909647e1975e8bc7a69d96cf45f124a1b9132503"
+    ],
+    "paths": [
+      "Sources",
+      "Tests",
+      "ThirdParty",
+      "models",
+      "Package.swift",
+      "Package.resolved",
+      "assets/OSwind.icns",
+      "scripts/build-app.sh",
+      "scripts/convert-visual-model.py",
+      "scripts/convert-visual-model.py.lock"
+    ],
+    "allListedCommittedTreesByteIdentical": true,
+    "treeSHA256": "f3224d1bf55facb1efd828507b0ea798147324ca436527af574b4323fc04a29d",
+    "scope": "Committed product/test/bundled-source trees at three hosted heads are identical. Does not fix or explain failed tests, convert failed exact-head CI to success, or qualify current uncommitted render-readiness fixture change."
+  },
+  "acceptedDescendantNativeReview": {
+    "head": "909647e1975e8bc7a69d96cf45f124a1b9132503",
+    "runID": 46854282711,
+    "jobID": 143366657649,
+    "logBytes": 11189854,
+    "logSHA256": "ee7ed860fef87a2c847965dcaec91f12ef19bb748839b37136e48a9fc16d72e9",
+    "completeBodyMatchesDeclaredLength": true,
+    "initialSuite": {
+      "methods": 3227,
+      "counts": {
+        "passed": 3017,
+        "skipped": 210,
+        "failed": 0
+      },
+      "terminalState": "passed"
+    },
+    "errors": [],
+    "subsequentSummaryLines": [
+      "Executed 1 test, with 0 failures (0 unexpected) in 6.280 (6.281) seconds",
+      "Executed 1 test, with 0 failures (0 unexpected) in 40.473 (40.474) seconds",
+      "Executed 4 tests, with 0 failures (0 unexpected) in 0.578 (0.579) seconds",
+      "Executed 2 tests, with 0 failures (0 unexpected) in 0.591 (0.591) seconds",
+      "Executed 12 tests, with 1 test skipped and 0 failures (0 unexpected) in 6.604 (6.606) seconds",
+      "Executed 18 tests, with 0 failures (0 unexpected) in 2.830 (2.833) seconds",
+      "Executed 32 tests, with 0 failures (0 unexpected) in 45.938 (45.946) seconds",
+      "Executed 12 tests, with 2 tests skipped and 0 failures (0 unexpected) in 3.554 (3.556) seconds",
+      "Executed 3 tests, with 0 failures (0 unexpected) in 2.453 (2.454) seconds",
+      "Executed 35 tests, with 2 tests skipped and 0 failures (0 unexpected) in 54.350 (54.358) seconds",
+      "Executed 120 tests, with 5 tests skipped and 0 failures (0 unexpected) in 163.650 (163.679) seconds",
+      "Executed 120 tests, with 5 tests skipped and 0 failures (0 unexpected) in 163.650 (163.680) seconds"
+    ],
+    "scope": "Complete exact descendant native log; initial-suite method counts recomputed from actual terminal case lines, later stages remain separate. Earlier failures are not rewritten or explained."
+  },
+  "earlierFailures": [
+    {
+      "head": "4e4ba104bf8f9874b16ea42049eb17f65ac9f496",
+      "job": 143356832079,
+      "failure": "RecordingNameRenderTests selected names0 expected1 and loadedfalse; two assertions, one method."
+    },
+    {
+      "head": "4e4ba104bf8f9874b16ea42049eb17f65ac9f496",
+      "job": 143356832674,
+      "failure": "Initial whole suite3227 /3016passed /210skipped /onefailed: EntityMemoryModelTests.testEntityNavigationKeepsVisibleScopeAndClearsOnOtherSection threw media-admission lock POSIX2. Cause unobserved."
+    },
+    {
+      "head": "7c1eacc0c03b9dfa9825f31a6de25228b9ac1837",
+      "job": 143382807867,
+      "failure": "Initial whole suite passes3227 /3017passed /210skipped; subsequent owned vault stage80 methods /two skipped /one failed method with three assertions at audio-import detach, hdiutil16. Cause unobserved."
+    }
+  ],
+  "retryScope": "One actual native-only rerun after original7c job cancelled without runner/steps. First request rejected while workflow running; later accepted. No failing executed test retried.",
+  "rawArchive": {
+    "path": "benchmarks/qwen-setup-hosted-history-raw-v1.zip",
+    "bytes": 4534332,
+    "sha256": "9c87e5830ce1ae10f0cc1dafc14e4404fb932e4471ae740a643b5ac3f310254e",
+    "files": 11,
+    "allEntryHashesAndCRCVerified": true,
+    "credentialPatternHits": 0
+  },
+  "limits": "Exact175 native check remains failed; exact176 all three jobs successful with complete native log independently counted. Earlier failed media-lock/vault causes remain unresolved. Same-source descendant success is not a root-cause fix. Current uncommitted fixture correction is independently qualified locally, not by these hosted jobs. Initial partial/time-out log downloads and connector transport errors were not accepted; complete subsequent200 bodies match declared content lengths."
+}

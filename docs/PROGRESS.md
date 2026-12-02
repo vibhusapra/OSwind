@@ -1,5 +1,12 @@
 # OSwind delivery ledger
 
+## 2026-12-02 — recording-name render readiness and retained hosted failures
+
+The fixture now waits for its selected-name read to load, using the same15-second budget and all original assertions. A controlled scheduled actual archive appearance fails two assertions with the old predicate; both methods pass in Debug/optimized/TSan with zero skips/failures/races. All14 images per corrected build are produced;14 Debug images are visually inspected and all28 optimized/sanitizer images are pixel-identical. Test-only change; no runtime/app rebuild or feature-status upgrade. Exact historical hosted scheduling cause remains unassigned. [Readiness contract and limits](RECORDING-RENDER-READINESS.md) · [Qualification](../benchmarks/recording-render-readiness-v1.json).
+
+Hosted history is explicit:4e renderer fails selected-name readiness and its native whole suite separately fails entity-navigation media-lock POSIX2;7c's sole unacquired-native retry passes the initial whole suite but later fails owned audio-import vault detach with hdiutil16. Neither cause is fixed or assigned. Exact909 documentation descendant passes all3jobs with byte-identical committed product/test/bundled-source trees: initial native3227 /3017passed /210skipped /0failed, followed by successful native/package/CLI stages. It does not qualify this newer fixture change or erase failures. [Full logs, retry scope and source comparison](../benchmarks/qwen-setup-hosted-history-v1.json).
+
+
 ## 2026-12-02 — refresh all 24 offering sources and expose the complete requirement ledger
 
 A new dated report refreshes the public plans/product pages and seven connected current README blobs for all24 tracked offerings. Annual equivalents, free versus trial plans, local storage versus inference, source-license claims, historical original Rewind versus rewind.app, unresolved ScreenMemory retention and Omi initial/renewal pricing are explicit. Vendor claims remain separate from tests; no checkout or competitor application execution. All83 OSwind statuses remain unchanged:4 live verified,45 partial,6 implemented,23 tested,3 TODO and2 outside desktop v0. The old November technical report remains untouched.
