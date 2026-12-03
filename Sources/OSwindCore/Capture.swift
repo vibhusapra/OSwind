@@ -38,7 +38,7 @@ public struct CaptureMetrics: Sendable {
     @Published public private(set) var metrics = CaptureMetrics()
     public var settings: AppSettings {
         didSet {
-            guard settings.profile != oldValue.profile || settings.visualCaptureMode != oldValue.visualCaptureMode || settings.allDisplays != oldValue.allDisplays || settings.snapshotRegions != oldValue.snapshotRegions || settings.privacy != oldValue.privacy else {replay?.settings=settings;return}
+            guard settings.profile != oldValue.profile || settings.captureInactivity != oldValue.captureInactivity || settings.visualCaptureMode != oldValue.visualCaptureMode || settings.allDisplays != oldValue.allDisplays || settings.snapshotRegions != oldValue.snapshotRegions || settings.privacy != oldValue.privacy else {replay?.settings=settings;return}
             if settings.snapshotRegions != oldValue.snapshotRegions {fingerprints.removeAll()}
             epoch=UUID(); replayGate.invalidate();replayGate=ReplayCommitGate()
             cancelSnapshotWork()
@@ -65,7 +65,7 @@ public struct CaptureMetrics: Sendable {
     private var textCommitWorker:Task<Memory,Error>?
     private var textGate=ReplayCommitGate()
     private var lastTextCapture:TextObservationCursor?
-    private func cancelSnapshotWork(){replayDelay?.cancel();snapshotContextWorker?.cancel();snapshotWorker?.cancel();snapshotPassages?.cancel();textReservationWorker?.cancel();textPreparationWorker?.cancel();textCommitWorker?.cancel();textGate.invalidate();textGate=ReplayCommitGate();lastTextCapture=nil}
+    private func cancelSnapshotWork(){replayDelay?.cancel();snapshotContextWorker?.cancel();snapshotWorker?.cancel();snapshotPassages?.cancel();textReservationWorker?.cancel();textPreparationWorker?.cancel();textCommitWorker?.cancel();textGate.invalidate();textGate=ReplayCommitGate();lastTextCapture=nil;lastInactiveAttempt=nil}
     private var timer: Timer?
     private var observers = [AnyCancellable]()
     private var busy = false
@@ -73,6 +73,7 @@ public struct CaptureMetrics: Sendable {
     private var suspended = false
     private var fingerprints = [String: [UInt8]]()
     private var lastCapture = Date.distantPast
+    private var lastInactiveAttempt:TimeInterval?
     public convenience init(store: MemoryStore, embedder: LocalEmbedder, settings: AppSettings) {self.init(store:store,embedder:embedder,settings:settings,snapshots:SnapshotCaptureEnvironment(),workspaceNotifications:NSWorkspace.shared.notificationCenter)}
     init(store: MemoryStore, embedder: LocalEmbedder, settings: AppSettings,snapshots:SnapshotCaptureEnvironment,workspaceNotifications:NotificationCenter=NotificationCenter()) {
         self.store = store; self.embedder = embedder; self.settings = settings;self.snapshots=snapshots
@@ -133,7 +134,7 @@ public struct CaptureMetrics: Sendable {
         guard !SessionState.locked,CGPreflightScreenCaptureAccess() else {throw OSwindError.unavailable("Replay needs an unlocked session and existing Screen Recording access")}
         let previousSaved=metrics.saved,previousErrors=metrics.errors
         busy=true;running=true;defer {busy=false;running=false;replay=nil}
-        let session=ReplayCaptureSession(store:store,embedder:embedder,settings:settings,gate:replayGate,lifetime:producerTasks,targetBundleID:targetBundleID,onMemory:{[weak self] memory in self?.metrics.saved+=1;self?.onCapture?(memory)},onStatus:{[weak self] text in self?.status=text},onFailure:{[weak self] _ in self?.metrics.errors+=1})
+        let session=ReplayCaptureSession(store:store,embedder:embedder,settings:settings,gate:replayGate,lifetime:producerTasks,targetBundleID:targetBundleID,manualRequest:true,onMemory:{[weak self] memory in self?.metrics.saved+=1;self?.onCapture?(memory)},onStatus:{[weak self] text in self?.status=text},onFailure:{[weak self] _ in self?.metrics.errors+=1})
         replay=session;session.start()
         let delay=Task {try await Task.sleep(nanoseconds:UInt64(seconds*1_000_000_000))};replayDelay=delay;defer {replayDelay=nil}
         do {try await withTaskCancellationHandler(operation:{try await delay.value},onCancel:{delay.cancel()})} catch {session.stop(discard:true);await session.waitUntilStopped();throw error}
@@ -143,8 +144,26 @@ public struct CaptureMetrics: Sendable {
     }
     private func schedule() {
         timer?.invalidate(); let idle = snapshots.idleSeconds()
-        let interval = settings.profile.effectiveInterval(lowPower: ProcessInfo.processInfo.isLowPowerModeEnabled, thermalLimited: ProcessInfo.processInfo.thermalState == .serious || ProcessInfo.processInfo.thermalState == .critical, idleSeconds: idle) ?? 20
-        timer = Timer.scheduledTimer(withTimeInterval: interval, repeats: false) { [weak self] _ in Task { @MainActor in guard let self, self.running else { return }; await self.captureOnce(); self.schedule() } }
+        let interval = settings.profile.effectiveInterval(lowPower:snapshots.lowPower(),thermalLimited:snapshots.thermalLimited(),idleSeconds:idle,inactivity:settings.captureInactivity) ?? 20
+        let scheduledEpoch=epoch
+        timer = snapshots.schedule(interval) { [weak self] in Task { @MainActor in
+            guard let self,self.running,self.epoch==scheduledEpoch else {return}
+            await self.captureOnce()
+            guard self.running,self.epoch==scheduledEpoch else {return}
+            self.schedule()
+        } }
+    }
+    private enum ActivityAdmission {case allowed,throttled,rejected}
+    private func activityAdmission(manual:Bool)->ActivityAdmission {
+        guard !manual else {return .allowed}
+        let idle=snapshots.idleSeconds()
+        guard settings.captureInactivity.permits(idle) else {metrics.idle+=1;status="Idle · saving energy";return .rejected}
+        guard idle>120 else {lastInactiveAttempt=nil;return .allowed}
+        guard let interval=settings.profile.effectiveInterval(lowPower:snapshots.lowPower(),thermalLimited:snapshots.thermalLimited(),idleSeconds:idle,inactivity:settings.captureInactivity) else {return .rejected}
+        let now=snapshots.uptime()
+        guard now.isFinite,now>=0,lastInactiveAttempt.map({now >= $0}) ?? true else {metrics.idle+=1;status="Inactive · activity clock unavailable";return .rejected}
+        if let previous=lastInactiveAttempt,now-previous<interval {metrics.idle+=1;status="Inactive · waiting for slower check";return .throttled}
+        lastInactiveAttempt=now;return .allowed
     }
     private func readSnapshotContext(_ target:String?) async -> WindowContext? {
         let read=snapshots.context
@@ -177,7 +196,7 @@ public struct CaptureMetrics: Sendable {
         guard !Task.isCancelled,!busy,!suspended,running || manual else {return}
         guard !snapshots.locked() else {status="Locked · capture suspended";return}
         guard snapshots.permitted() else {status="Screen Recording permission required";return}
-        if !manual,snapshots.idleSeconds()>120 {metrics.idle+=1;status="Idle · saving energy";return}
+        guard activityAdmission(manual:manual) == .allowed else {return}
         // Reserve the operation before the first suspension: pause, a settings
         // change and a second manual request must invalidate or defer this read.
         busy=true;defer {busy=false};let token=epoch,begin=Date();lastCapture=begin
@@ -276,7 +295,13 @@ public struct CaptureMetrics: Sendable {
         guard !Task.isCancelled,!busy,!suspended,running || manual else {return}
         guard !snapshots.locked() else {status="Locked · text capture suspended";return}
         guard snapshots.accessibilityPermitted() else {status="Accessibility permission required for text-only capture";return}
-        if !manual,snapshots.idleSeconds()>120 {metrics.idle+=1;status="Idle · saving energy";return}
+        let activity=activityAdmission(manual:manual)
+        guard activity == .allowed else {
+            // A deliberate budget skip is unobserved time, not a failed
+            // privacy/context observation. Preserve only the prior digest;
+            // the next admitted sample must still validate its full binding.
+            keptContinuity=activity == .throttled;return
+        }
         busy=true;defer {busy=false};let token=epoch,start=Date(),configuration=settings,sourceStore=store,localEmbedder=embedder,gate=textGate
         lastCapture=start
         do {
@@ -292,7 +317,7 @@ public struct CaptureMetrics: Sendable {
             guard !context.secure else {metrics.excluded+=1;status="Protected text field · skipped";return}
             if let reason=context.captureExclusion(policy:configuration.privacy) {metrics.excluded+=1;status=reason;return}
             let previous=lastTextCapture,embedding=snapshots.textEmbedding
-            let cadence=configuration.profile.effectiveInterval(lowPower:ProcessInfo.processInfo.isLowPowerModeEnabled,thermalLimited:ProcessInfo.processInfo.thermalState == .serious || ProcessInfo.processInfo.thermalState == .critical,idleSeconds:0) ?? 20
+            let cadence=configuration.profile.effectiveInterval(lowPower:snapshots.lowPower(),thermalLimited:snapshots.thermalLimited(),idleSeconds:manual ? 0:snapshots.idleSeconds(),inactivity:configuration.captureInactivity) ?? 20
             let gapLimit=min(TextObservationSpan.maximumGap,max(10,cadence*2.5))
             let prepare=Task.detached(priority:.utility) {() throws -> PreparedTextObservation in
                 var memory=try AccessibilityCaptureRecord.make(context,at:capturedAt,policy:configuration.privacy)

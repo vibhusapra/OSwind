@@ -1,5 +1,13 @@
 # OSwind delivery ledger
 
+## 2026-12-02 — explicit inactive desktop capture, qualified local app
+
+Settings → Capture now offers default pause or slower checks while reading/watching without input. Runtime `3fbb266` enforces finite input age, 30/90/270-second snapshot/text backoff and bounded 30–45-second replay. Lock, permission and privacy guards remain. Timer callbacks cannot rearm after pause/settings changes; manual untargeted replay keeps its deliberate inactivity bypass. Cadence skips preserve only the prior text cursor, with fresh binding/clock/source checks at the next sample.
+
+Full Debug: **3,061 passed / 218 explicit skips / zero failures**. Focused Debug, optimized and TSan: **170 passed / zero skips/failures**, no races. The existing wake prerequisite skip stays explicit. Forty-eight actual Apple/Qwen case executions include twelve inactive automatic-start cases; context/pixels/idle/clock are authored. A separate real Foundation timer, software H.264 start/end decode and 24 settings renders pass. Three controlled faults fail as expected; original compilation/native cursor/fixture failures remain in the evidence.
+
+Normal development packaging verifies all 34 files, canonical text, strict ad-hoc signature, three isolated CLI probes and complete ZIP round trip. Fresh 214-file evidence extraction/reader passes; five rehashed altered facts reject and the restored positive passes. Four frozen engine sets/744 source inputs stay unchanged. Desktop/narrow report checks preserve 24 offerings and all 83 statuses. Natural AX/SCK cadence, sleep/resume, sustained power/capture, complete personal sync and signed distribution remain open; full-v0 parity/ranking is not established. [Current app and scope](CAPTURE-INACTIVITY.md) · [Receipt/archive](../benchmarks/capture-inactivity-v1.json).
+
 ## 2026-12-02 — live audio preparation leaves the main actor
 
 Runtime13db138 runs WAV encoding, transcript sanitization/parent embeddings and passage indexing in utility workers. Fresh epoch/lock/context/privacy/retention/search/root checks precede synchronous retained-copy/SQL admission. Stop cancels workers; producer draining still joins their real completion and clip ownership. Current callbacks follow passage settlement; graceful finish differs from cancel after commit.

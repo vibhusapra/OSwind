@@ -74,4 +74,10 @@ public extension CaptureProfile {
         let base:Double = self == .light ? 5:self == .balanced ? 1:0.5
         return base*(lowPower ? 3:1)*(thermalLimited ? 3:1)
     }
+    func effectiveReplayInterval(lowPower:Bool,thermalLimited:Bool,idleSeconds:Double,inactivity:CaptureInactivity = .pause)->Double? {
+        guard inactivity.permits(idleSeconds) else {return nil}
+        let active=replayInterval(lowPower:lowPower,thermalLimited:thermalLimited)
+        // The recorder's validated frame-clock range ends at45seconds.
+        return idleSeconds>120 ? min(45,max(active,30*(lowPower ? 3:1)*(thermalLimited ? 3:1))):active
+    }
 }
