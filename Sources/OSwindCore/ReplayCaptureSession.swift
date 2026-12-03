@@ -20,6 +20,7 @@ import Vision
     private var consumer:Task<Void,Never>?
     private var supervisor:Task<Void,Never>?
     private let contextMonitor:ReplayContextMonitor
+    private let bypassInactivity:Bool
     private var generation=UUID()
     private var binding=""
     private var boundContext:WindowContext?
@@ -30,11 +31,13 @@ import Vision
             // A model change closes the admitted clip under its original model
             // policy. Privacy and capture-scope changes still discard upstream.
             if settings.search.provider != oldValue.search.provider {retire()}
+            if settings.captureInactivity != oldValue.captureInactivity {contextMonitor.inactivity=settings.captureInactivity;retire(discard:true)}
         }
     }
-    init(store:MemoryStore,embedder:LocalEmbedder,settings:AppSettings,gate:ReplayCommitGate,lifetime:LibraryProducerTasks?=nil,targetBundleID:String?=nil,onMemory:@escaping @MainActor (Memory)->Void,onStatus:@escaping @MainActor (String)->Void,onFailure:@escaping @MainActor (String)->Void={_ in}) {
+    init(store:MemoryStore,embedder:LocalEmbedder,settings:AppSettings,gate:ReplayCommitGate,lifetime:LibraryProducerTasks?=nil,targetBundleID:String?=nil,manualRequest:Bool=false,contextEnvironment:ReplayContextEnvironment?=nil,onMemory:@escaping @MainActor (Memory)->Void,onStatus:@escaping @MainActor (String)->Void,onFailure:@escaping @MainActor (String)->Void={_ in}) {
         self.store=store;self.embedder=embedder;self.settings=settings;self.gate=gate;self.lifetime=lifetime ?? LibraryProducerTasks();self.onMemory=onMemory;self.onStatus=onStatus;self.onFailure=onFailure
-        contextMonitor=ReplayContextMonitor(target:targetBundleID)
+        bypassInactivity=targetBundleID != nil || manualRequest
+        contextMonitor=ReplayContextMonitor(target:targetBundleID,environment:contextEnvironment ?? ReplayContextEnvironment(),inactivity:settings.captureInactivity,manualRequest:manualRequest)
     }
     func start() {
         guard lifetime.accepting,!stopped else {return}
@@ -44,7 +47,7 @@ import Vision
             while !Task.isCancelled {
                 guard let self,!self.stopped else {return}
                 await self.updateBinding()
-                do {try await Task.sleep(nanoseconds:500_000_000)} catch {return}
+                do {try await Task.sleep(for:.seconds(self.contextMonitor.supervisionInterval))} catch {return}
             }
         }
     }
@@ -52,7 +55,7 @@ import Vision
     /// settings/library boundary. Discard is used for library switches/erasure.
     func stop(discard:Bool=false) {
         contextMonitor.cancel()
-        stopped=true;generation=UUID();if discard {supervisor?.cancel()};supervisor=nil
+        stopped=true;generation=UUID();supervisor?.cancel();supervisor=nil
         retire(discard:discard)
     }
     private func retire(discard:Bool=false) {
@@ -87,7 +90,7 @@ import Vision
         }
         guard !stopped else {return}
         guard settings.snapshotRegions.valid,settings.snapshotRegions.focusedWindowCrop==nil else {if source != nil {retire(discard:true)};onStatus("Replay paused · invalid capture area");return}
-        let interval=settings.profile.replayInterval(lowPower:ProcessInfo.processInfo.isLowPowerModeEnabled,thermalLimited:ProcessInfo.processInfo.thermalState == .serious || ProcessInfo.processInfo.thermalState == .critical)
+        guard let interval=settings.profile.effectiveReplayInterval(lowPower:ProcessInfo.processInfo.isLowPowerModeEnabled,thermalLimited:ProcessInfo.processInfo.thermalState == .serious || ProcessInfo.processInfo.thermalState == .critical,idleSeconds:bypassInactivity ? 0:contextMonitor.idleSeconds,inactivity:settings.captureInactivity) else {if source != nil {retire()};onStatus("Replay paused · inactive");return}
         guard contextMonitor.available else {if source != nil {retire()};onStatus("Replay paused · locked, idle or excluded");return}
         // Frame events own the expensive complete AX observations. The
         // supervisor only checks session/focused-window identity and cadence while

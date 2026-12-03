@@ -14,7 +14,7 @@ final class AccessibilityCaptureReservation:@unchecked Sendable {
             let saved=snapshot.settings
             guard saved.visualCaptureMode == .accessibility,saved.privacy==configuration.privacy,
                   saved.allDisplays==configuration.allDisplays,saved.snapshotRegions==configuration.snapshotRegions,
-                  saved.profile==configuration.profile else {throw OSwindError.unavailable("Save the current text-only capture settings before capturing")}
+                  saved.profile==configuration.profile,saved.captureInactivity==configuration.captureInactivity else {throw OSwindError.unavailable("Save the current text-only capture settings before capturing")}
             try AccessibilityCaptureRecord.validateScope(saved)
             try Task.checkCancellation()
         } catch {activity.release();throw error}

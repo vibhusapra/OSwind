@@ -21,6 +21,11 @@ struct SnapshotCaptureDeferral:Error {var reason:String}
     var idleSeconds:()->Double = {NativeInputActivity.secondsSinceLastInput()}
     var now:()->Date = {Date()}
     var uptime:()->Double = {ProcessInfo.processInfo.systemUptime}
+    var lowPower:()->Bool = {ProcessInfo.processInfo.isLowPowerModeEnabled}
+    var thermalLimited:()->Bool = {ProcessInfo.processInfo.thermalState == .serious || ProcessInfo.processInfo.thermalState == .critical}
+    var schedule:(TimeInterval,@escaping @Sendable ()->Void)->Timer = {interval,action in
+        Timer.scheduledTimer(withTimeInterval:interval,repeats:false) {_ in action()}
+    }
     var textCommitPermitted:@Sendable ()->Bool = {!SessionState.locked && AXIsProcessTrusted()}
     var textEmbedding:@Sendable (String,LocalEmbedder) throws -> [Float]? = {text,embedder in
         try Task.checkCancellation();let vector=embedder.embed(text)

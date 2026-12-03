@@ -9,6 +9,7 @@ import ApplicationServices
         !SessionState.locked && CGPreflightScreenCaptureAccess() &&
             (targeted || NativeInputActivity.secondsSinceLastInput()<=120)
     }
+    var idleSeconds:()->Double = {NativeInputActivity.secondsSinceLastInput()}
     var identityCurrent: (WindowContext,String?) -> Bool = {
         AccessibilityContext.identityCurrent($0,targetBundleID:$1)
     }
@@ -25,13 +26,23 @@ import ApplicationServices
     private let environment:ReplayContextEnvironment
     private let reads:AccessibilityReadSession
     private let bindings:AccessibilityReadSession
-    convenience init(target:String?) {self.init(target:target,environment:ReplayContextEnvironment())}
-    init(target:String?,environment:ReplayContextEnvironment) {
-        self.target=target;self.environment=environment
+    private let manualRequest:Bool
+    var inactivity:CaptureInactivity
+    convenience init(target:String?,inactivity:CaptureInactivity = .pause,manualRequest:Bool=false) {self.init(target:target,environment:ReplayContextEnvironment(),inactivity:inactivity,manualRequest:manualRequest)}
+    init(target:String?,environment:ReplayContextEnvironment,inactivity:CaptureInactivity = .pause,manualRequest:Bool=false) {
+        self.target=target;self.environment=environment;self.inactivity=inactivity;self.manualRequest=manualRequest
         reads=AccessibilityReadSession(operation:environment.read)
         bindings=AccessibilityReadSession(operation:environment.binding)
     }
-    var available:Bool {!Task.isCancelled && environment.available(target != nil)}
+    var idleSeconds:Double {environment.idleSeconds()}
+    var supervisionInterval:Double {!manualRequest && target==nil && inactivity == .continueReduced && idleSeconds>120 ? 5:0.5}
+    var available:Bool {
+        guard !Task.isCancelled else {return false}
+        if target != nil || manualRequest || inactivity == .pause {return environment.available(target != nil || manualRequest)}
+        // The Boolean bypasses only the native inactivity test. Session lock
+        // and permission checks remain mandatory; unknown input age refuses.
+        return inactivity.permits(idleSeconds) && environment.available(true)
+    }
 
     /// This avoids repeated tree traversal while no new frame is delivered.
     /// Only focused-window metadata is observed. URL, tree text and secure-field

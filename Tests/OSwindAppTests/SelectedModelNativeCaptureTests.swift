@@ -81,4 +81,49 @@ private final class NativeCaptureLoads:@unchecked Sendable {
         let receipt:[String:Any]=["schema":1,"scope":"Authored inputs through actual capture, AppModel callback, selected automatic indexing and semantic retrieval. Real Vision/Apple/Ollama inference; no physical capture or energy claim.","cases":rows]
         try JSONSerialization.data(withJSONObject:receipt,options:[.prettyPrinted,.sortedKeys]).write(to:output.appendingPathComponent("result.json"),options:.withoutOverwriting)
     }
+    func testInactiveAutomaticSnapshotsAndTextKeepSelectedNativeIndexAndBoundedObservations()async throws {
+        guard let path=ProcessInfo.processInfo.environment["OSWIND_CAPTURE_INACTIVITY_NATIVE_OUTPUT"] else {throw XCTSkip("Explicit owned inactive capture/local-model output required")}
+        let output=URL(fileURLWithPath:path);try FileManager.default.createDirectory(at:output,withIntermediateDirectories:false)
+        guard LocalEmbedder().available else {throw OSwindError.unavailable("Installed Apple sentence model required")}
+        let bitmap=try XCTUnwrap(CGContext(data:nil,width:960,height:240,bitsPerComponent:8,bytesPerRow:0,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue))
+        bitmap.setFillColor(CGColor(gray:1,alpha:1));bitmap.fill(CGRect(x:0,y:0,width:960,height:240))
+        let body="Maya owns the cobalt orchid release."
+        let line=CTLineCreateWithAttributedString(NSAttributedString(string:body,attributes:[.font:CTFontCreateWithName("Helvetica" as CFString,32,nil),.foregroundColor:CGColor(gray:0,alpha:1)]))
+        bitmap.textPosition=CGPoint(x:28,y:120);CTLineDraw(line,bitmap);let image=try XCTUnwrap(bitmap.makeImage());var rows=[[String:Any]]()
+        for textOnly in [false,true] {for provider in EmbeddingProvider.allCases {
+            let root=FileManager.default.temporaryDirectory.appendingPathComponent("owned-native-inactive-capture-"+UUID().uuidString);try Paths.ensure(root)
+            var s=AppSettings();s.captureInactivity = .continueReduced;s.visualCaptureMode=textOnly ? .accessibility:.snapshots;s.search.provider=provider;s.search.indexOnLowPower=true;s.automaticMaintenance=false;s.entityAutomaticIndex=false;try s.save(root:root)
+            let loads=NativeCaptureLoads(),apple=LocalEmbedder(loadModel:{loads.load()});var time=100.0,reads=0,pixels=0
+            let context=WindowContext(app:"Owned native fixture",bundle:"org.oswind.owned",pid:8123,title:"Owned inactive release",accessibilityText:body,secure:false)
+            var e=SnapshotCaptureEnvironment();e.locked={false};e.permitted={true};e.accessibilityPermitted={true};e.idleSeconds={3600};e.uptime={time};e.now={Date(timeIntervalSince1970:1700000000+time)};e.lowPower={false};e.thermalLimited={false};e.textCommitPermitted={true}
+            e.schedule={interval,action in XCTAssertEqual(interval,30);return Timer(timeInterval:interval,repeats:false) {_ in action()}}
+            e.context={target in XCTAssertNil(target);reads+=1;return context};e.identityCurrent={_,_ in true}
+            e.frames={_,_ in [.init(display:"owned-window",title:context.title,capture:{pixels+=1;return image})]}
+            let app=try AppModel(root:root,startServices:false,localEmbedder:apple,captureSetup:{store,embedder,settings in CaptureController(store:store,embedder:embedder,settings:settings,snapshots:e)})
+            owned.append((root,app));app.showOnboarding=false;try await SourceWorkTestJob.settle(app)
+            let captured=app.capture.onCapture;var firstFinished=false
+            app.capture.onCapture={memory in captured?(memory);firstFinished=true}
+            app.capture.start();let firstDeadline=ContinuousClock.now.advanced(by:.seconds(20))
+            while !firstFinished,ContinuousClock.now<firstDeadline {try await Task.sleep(for:.milliseconds(5))}
+            XCTAssertTrue(firstFinished,"Wait for the capture callback, not only the earlier SQL source count")
+            XCTAssertEqual(app.capture.metrics.saved,1,app.capture.status);let initialReads=reads
+            for _ in 0..<20 {await app.capture.captureOnce()}
+            XCTAssertEqual(reads,initialReads);XCTAssertEqual(pixels,textOnly ? 0:1)
+            time+=30;await app.capture.captureOnce();XCTAssertEqual(app.capture.metrics.saved,1);XCTAssertEqual(app.capture.metrics.unchanged,1);XCTAssertEqual(pixels,textOnly ? 0:2)
+            let deadline=ContinuousClock.now.advanced(by:.seconds(60))
+            while app.hasPendingExitWork,ContinuousClock.now<deadline {try await Task.sleep(for:.milliseconds(5))}
+            try await SourceWorkTestJob.settle(app);XCTAssertFalse(app.hasPendingExitWork);XCTAssertNil(app.errorMessage)
+            let memory=try XCTUnwrap(app.store.search(.init(),mode:.keyword).first?.memory)
+            if textOnly {XCTAssertEqual(memory.textObservation?.samples,2);XCTAssertEqual(memory.textObservation?.largestGapSeconds,30);XCTAssertNil(memory.imagePath)}else {XCTAssertNotNil(memory.imagePath)}
+            let model=try XCTUnwrap(app.store.semanticIndexes().first {provider == .apple ? $0.key==apple.modelID:$0.key.hasPrefix("ollama:qwen3-embedding:0.6b@")})
+            XCTAssertEqual(model.value,1);XCTAssertEqual(loads.count,provider == .apple ? 1:0)
+            let found=try await RetrievalEngine(store:app.store,apple:apple).search(.init(query:"Who owns the cobalt orchid release?"),mode:.semantic,configuration:app.settings.search)
+            XCTAssertEqual(found.hits.map(\.id),[memory.id]);XCTAssertTrue(found.warnings.isEmpty)
+            let row:[String:Any]=["mode":textOnly ? "accessibility":"snapshot","provider":provider.rawValue,"modelID":model.key,"dimension":try XCTUnwrap(app.store.embeddingDimensions(modelID:model.key)),"appleLoads":loads.count,"reads":reads,"pixels":pixels,"saved":app.capture.metrics.saved,"unchanged":app.capture.metrics.unchanged,"idleDeferrals":app.capture.metrics.idle,"source":try JSONSerialization.jsonObject(with:JSONEncoder().encode(memory)),"retrieval":try JSONSerialization.jsonObject(with:JSONEncoder().encode(found))]
+            rows.append(row);try JSONSerialization.data(withJSONObject:row,options:[.prettyPrinted,.sortedKeys]).write(to:output.appendingPathComponent(String(format:"case-%02d.json",rows.count)),options:.withoutOverwriting)
+            app.prepareForLibrarySwitch();await app.cancelExternalWorkAndWait();try app.store.close();try FileManager.default.removeItem(at:root);owned.removeLast()
+        }}
+        XCTAssertEqual(rows.count,4)
+        try JSONSerialization.data(withJSONObject:["cases":rows,"scope":"Actual automatic startup, native Vision/Apple/Qwen, real SQL/callback/index/retrieval with authored pixels/context/idle/clock/timer controls. Not natural cadence, AX/SCK, hardware power or 24h qualification."],options:[.prettyPrinted,.sortedKeys]).write(to:output.appendingPathComponent("result.json"),options:.withoutOverwriting)
+    }
 }

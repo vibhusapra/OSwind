@@ -91,18 +91,26 @@ public struct PrivacyPolicy: Codable, Equatable, Sendable {
             #"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----[\s\S]*?(?:-----END [^\n]*PRIVATE KEY-----|$)"#
         ]
 }
+public enum CaptureInactivity: String,Codable,CaseIterable,Sendable {
+    case pause,continueReduced
+    public var label:String {self == .pause ? "Pause after 2 minutes":"Continue with slower checks"}
+    public func permits(_ idleSeconds:Double)->Bool {
+        idleSeconds.isFinite && idleSeconds>=0 && (idleSeconds<=120 || self == .continueReduced)
+    }
+}
 public enum CaptureProfile: String, Codable, CaseIterable, Sendable {
     case light, balanced, detailed
     public var interval: TimeInterval { switch self { case .light: return 20; case .balanced: return 5; case .detailed: return 2 } }
     public var maxDimension: Int { switch self { case .light: return 1280; case .balanced: return 1920; case .detailed: return 2560 } }
     public var jpegQuality: Double { switch self { case .light: return 0.45; case .balanced: return 0.65; case .detailed: return 0.8 } }
-    public func effectiveInterval(lowPower: Bool, thermalLimited: Bool, idleSeconds: Double) -> Double? {
-        if idleSeconds > 120 { return nil }
-        return interval * (lowPower ? 3 : 1) * (thermalLimited ? 3 : 1)
+    public func effectiveInterval(lowPower: Bool, thermalLimited: Bool, idleSeconds: Double,inactivity:CaptureInactivity = .pause) -> Double? {
+        guard inactivity.permits(idleSeconds) else {return nil}
+        return (idleSeconds>120 ? max(30,interval):interval) * (lowPower ? 3 : 1) * (thermalLimited ? 3 : 1)
     }
 }
 public struct AppSettings: Codable, Equatable, Sendable {
     public var profile: CaptureProfile = .balanced
+    public var captureInactivity:CaptureInactivity = .pause
     public var privacy = PrivacyPolicy()
     public var piiImports = PIIImportConfiguration()
     public var visualCaptureMode:VisualCaptureMode = .snapshots
@@ -128,10 +136,12 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var whisperModel = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Caches/OSwind/models/ggml-base.en.bin").path
     public var transcriptionLanguage = "en"
     public init() {}
-    enum CodingKeys: String, CodingKey { case profile,privacy,piiImports,visualCaptureMode,allDisplays,snapshotRegions,captureOnLaunch,ai,search,automaticMaintenance,apiEnabled,meetings,mcpConnections,clipboard,routinesEnabled,entityAutomaticIndex,nativeModelRetention,speech,diarization,retainAudio,audioEnabled,systemAudioEnabled,whisperBinary,whisperModel,transcriptionLanguage }
+    enum CodingKeys: String, CodingKey { case profile,captureInactivity,privacy,piiImports,visualCaptureMode,allDisplays,snapshotRegions,captureOnLaunch,ai,search,automaticMaintenance,apiEnabled,meetings,mcpConnections,clipboard,routinesEnabled,entityAutomaticIndex,nativeModelRetention,speech,diarization,retainAudio,audioEnabled,systemAudioEnabled,whisperBinary,whisperModel,transcriptionLanguage }
     public init(from decoder: Decoder) throws {
         self.init(); let c = try decoder.container(keyedBy:CodingKeys.self)
         profile = try c.decodeIfPresent(CaptureProfile.self,forKey:.profile) ?? profile
+        // Missing/unknown/malformed preferences keep the conservative policy.
+        captureInactivity = (try? c.decode(CaptureInactivity.self,forKey:.captureInactivity)) ?? .pause
         privacy = try c.decodeIfPresent(PrivacyPolicy.self,forKey:.privacy) ?? privacy
         piiImports = try c.decodeIfPresent(PIIImportConfiguration.self,forKey:.piiImports) ?? piiImports
         visualCaptureMode = try c.decodeIfPresent(VisualCaptureMode.self,forKey:.visualCaptureMode) ?? visualCaptureMode
