@@ -67,7 +67,24 @@ public struct SpeechTranscript: Codable, Equatable, Sendable {
     }
 
 }
+struct PreparedAudioSource:Sendable {
+    var memory:Memory
+    var suppressAudio:Bool
+}
 public enum AudioAdmission {
+    /// CPU/model work may run away from the UI. No file copy or source write
+    /// occurs until the live caller revalidates its context and settings.
+    static func prepare(_ transcript:SpeechTranscript,settings:AppSettings,timestamp:Date,source:String,title:String?=nil,sessionID:String?=nil,recordedLive:Bool=true,embedder:LocalEmbedder?=nil)throws->PreparedAudioSource {
+        try Task.checkCancellation()
+        let clean=try transcript.sanitized(policy:settings.privacy)
+        guard timestamp.timeIntervalSince1970.isFinite,source.count<=512,sessionID.map({!$0.isEmpty && $0.count<=200}) ?? true else { throw OSwindError.invalid("Invalid audio source metadata") }
+        let label=settings.privacy.sanitize(title ?? source+" transcript").text
+        var memory=Memory(timestamp:timestamp,endTimestamp:recordedLive ? timestamp.addingTimeInterval(clean.transcript.duration):nil,kind:.audio,app:settings.privacy.sanitize(source).text,title:label,text:clean.transcript.text)
+        memory.transcript=clean.transcript;memory.audioSessionID=sessionID
+        if settings.search.provider == .apple,let embedder {memory.embedding=embedder.embed(memory.searchableText);memory.embeddingModel=memory.embedding==nil ? nil:embedder.modelID}
+        try Task.checkCancellation()
+        return .init(memory:memory,suppressAudio:clean.suppressAudio)
+    }
     /// The caller owns the input clip. It is never moved/deleted here. A failed
     /// insert removes only this operation's newly created retained copy.
     /// A settings snapshot requires an independent SQL transaction so its
@@ -75,13 +92,12 @@ public enum AudioAdmission {
     public static func save(_ transcript: SpeechTranscript, file: URL, store: MemoryStore, settings: AppSettings,
                             timestamp: Date, source: String, title: String? = nil, sessionID: String? = nil, recordedLive: Bool = true,
                             embedder: LocalEmbedder? = nil,admission:MediaAdmissionLease?=nil,settingsSnapshot:LibrarySettingsSnapshot?=nil) throws -> Memory {
+        let prepared=try prepare(transcript,settings:settings,timestamp:timestamp,source:source,title:title,sessionID:sessionID,recordedLive:recordedLive,embedder:embedder)
+        return try savePrepared(prepared,file:file,store:store,settings:settings,admission:admission,settingsSnapshot:settingsSnapshot)
+    }
+    static func savePrepared(_ prepared:PreparedAudioSource,file:URL,store:MemoryStore,settings:AppSettings,admission:MediaAdmissionLease?=nil,settingsSnapshot:LibrarySettingsSnapshot?=nil)throws->Memory {
         try Task.checkCancellation()
-        let clean=try transcript.sanitized(policy:settings.privacy)
-        guard timestamp.timeIntervalSince1970.isFinite,source.count<=512,sessionID.map({!$0.isEmpty && $0.count<=200}) ?? true else { throw OSwindError.invalid("Invalid audio source metadata") }
-        let label=settings.privacy.sanitize(title ?? source+" transcript").text
-        var memory=Memory(timestamp:timestamp,endTimestamp:recordedLive ? timestamp.addingTimeInterval(clean.transcript.duration):nil,kind:.audio,app:settings.privacy.sanitize(source).text,title:label,text:clean.transcript.text)
-        memory.transcript=clean.transcript; memory.audioSessionID=sessionID
-        if settings.search.provider == .apple,let embedder { memory.embedding=embedder.embed(memory.searchableText); memory.embeddingModel=memory.embedding == nil ? nil : embedder.modelID }
+        var memory=prepared.memory
         let owned:MediaAdmissionLease?
         if admission==nil {owned=try store.mediaWriteLease()} else {owned=nil}
         defer {owned?.release()}
@@ -90,7 +106,7 @@ public enum AudioAdmission {
         try store.requireMediaRootIdentity()
         var retained: String?, committed=false;var ownedOutput:BackupFileTree?
         defer {if !committed,let retained {try? ownedOutput?.removeForCleanup(retained)}}
-        if settings.retainAudio && !clean.suppressAudio {
+        if settings.retainAudio && !prepared.suppressAudio {
             let input=try BackupFileTree(root:file.deletingLastPathComponent().standardizedFileURL.resolvingSymlinksInPath()), output=try BackupFileTree(root:store.root.standardizedFileURL.resolvingSymlinksInPath(),writable:true)
             let outputIdentity=try output.identity();guard outputIdentity.device==store.mediaRootIdentity.device,outputIdentity.inode==store.mediaRootIdentity.inode else {throw OSwindError.invalid("The library directory changed before audio retention")}
             ownedOutput=output

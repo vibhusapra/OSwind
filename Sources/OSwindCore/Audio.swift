@@ -133,6 +133,9 @@ private struct AudioPrivacyFailure:LocalizedError {
     private var finishing = false
     private var preparationTask: Task<Void,Error>?
     private var transcriptionTask: Task<SpeechTranscript,Error>?
+    private var chunkPreparationTask:Task<Void,Error>?
+    private var admissionPreparationTask:Task<PreparedAudioSource,Error>?
+    private var passageTask:Task<Void,Error>?
     private var sessionID = UUID().uuidString
     private var privacyTimer: Timer?
     private var epoch = UUID()
@@ -254,6 +257,7 @@ private struct AudioPrivacyFailure:LocalizedError {
         catch {throw AudioPrivacyFailure(message:"Library moved or changed · audio stopped")}
     }
     public func stop() {
+        chunkPreparationTask?.cancel();admissionPreparationTask?.cancel();passageTask?.cancel()
         privacyTimer?.invalidate(); privacyTimer=nil; privacyJob?.task.cancel();privacyJob=nil;contextSession.cancel();contextSession=AccessibilityReadSession(operation:{[startup] _ in await startup.context()}); preparationTask?.cancel(); preparationTask=nil; transcriptionTask?.cancel(); finishing=false; starting=false; running=false; epoch=UUID()
         engine?.inputNode.removeTap(onBus:0); engine?.stop(); engine=nil
         if let capture=systemCapture { stopSystemCapture(capture) }; systemCapture=nil
@@ -326,18 +330,45 @@ private struct AudioPrivacyFailure:LocalizedError {
                 let initial=try await privacyContext(token)
                 try current(token);guard startup.identityCurrent(initial) else {throw AudioPrivacyFailure(message:"Application changed before audio processing")}
                 try validateStorage()
-                try WAV.data(samples: chunk.samples).write(to:file,options:.atomic); try FileManager.default.setAttributes([.posixPermissions:0o600],ofItemAtPath:file.path); defer { try? FileManager.default.removeItem(at: file) }
+                let wave=Task.detached(priority:.utility) {
+                    try Task.checkCancellation();let bytes=WAV.data(samples:chunk.samples);try Task.checkCancellation()
+                    try bytes.write(to:file,options:.atomic);try FileManager.default.setAttributes([.posixPermissions:0o600],ofItemAtPath:file.path)
+                    try Task.checkCancellation()
+                }
+                chunkPreparationTask=wave
+                defer {chunkPreparationTask=nil;try? FileManager.default.removeItem(at:file)}
+                try await withTaskCancellationHandler {try await wave.value} onCancel:{wave.cancel()}
+                try current(token)
                 let task = Task { try await recognizer.transcribe(file:file,settings:config,workspaceParent:operation.url) }; transcriptionTask = task
-                var transcript = try await task.value; transcriptionTask = nil
+                let transcript = try await task.value; transcriptionTask = nil
                 guard token==epoch else {continue}
+                _ = try await privacyContext(token);try current(token);try validateStorage()
+                let boundedTranscript=try transcript.bounded(toSourceDuration:Double(chunk.samples.count)/16000)
+                let admissionSettings=settings,localEmbedder=embedder
+                let preparation=Task.detached(priority:.utility) {
+                    try AudioAdmission.prepare(boundedTranscript,settings:admissionSettings,timestamp:chunk.date,source:chunk.source,sessionID:chunk.sessionID,embedder:localEmbedder)
+                }
+                admissionPreparationTask=preparation;defer {admissionPreparationTask=nil}
+                let prepared=try await withTaskCancellationHandler {try await preparation.value} onCancel:{preparation.cancel()}
                 let context=try await privacyContext(token)
                 try current(token);guard startup.identityCurrent(context) else {throw AudioPrivacyFailure(message:"Application changed before transcript admission")}
+                guard settings.privacy==admissionSettings.privacy,settings.retainAudio==admissionSettings.retainAudio,settings.search==admissionSettings.search else {throw OSwindError.unavailable("Audio admission settings changed · segment discarded")}
                 try validateStorage()
-                transcript=try transcript.bounded(toSourceDuration:Double(chunk.samples.count)/16000)
-                let m=try AudioAdmission.save(transcript,file:file,store:store,settings:settings,timestamp:chunk.date,source:chunk.source,sessionID:chunk.sessionID,embedder:embedder,admission:operation.mediaActivity)
-                transcribed += 1; status = "\(transcribed) segments transcribed locally"; onCapture?(m)
-                do { if settings.search.provider == .apple && (settings.search.indexOnLowPower || !ProcessInfo.processInfo.isLowPowerModeEnabled) { try store.indexApplePassages(m,embedder:embedder) } }
-                catch { status="Transcript saved · additional indexing pending" }
+                // Retention and SQL admission stay synchronous after this fresh
+                // privacy check. No actor hop can admit a stale prepared source.
+                let m=try AudioAdmission.savePrepared(prepared,file:file,store:store,settings:admissionSettings,admission:operation.mediaActivity)
+                transcribed += 1;status="\(transcribed) segments transcribed locally"
+                var indexingPending=false
+                if admissionSettings.search.provider == .apple && (admissionSettings.search.indexOnLowPower || !ProcessInfo.processInfo.isLowPowerModeEnabled) {
+                    let mediaStore=store
+                    let indexing=Task.detached(priority:.utility) {try Task.checkCancellation();try mediaStore.indexApplePassages(m,embedder:localEmbedder);try Task.checkCancellation()}
+                    passageTask=indexing;defer {passageTask=nil}
+                    do {try await withTaskCancellationHandler {try await indexing.value} onCancel:{indexing.cancel()}}
+                    catch {indexingPending=true}
+                }
+                guard token==epoch,!Task.isCancelled else {continue}
+                if indexingPending {status="Transcript saved · additional indexing pending"}
+                onCapture?(m)
             } catch {if token==epoch {transcriptionTask=nil;if !(error is CancellationError) {if error is AudioPrivacyFailure {stop()};status=error.localizedDescription}};try? FileManager.default.removeItem(at:file)}
         }
     }
