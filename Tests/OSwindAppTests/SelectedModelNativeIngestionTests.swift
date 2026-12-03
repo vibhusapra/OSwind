@@ -75,8 +75,13 @@ private struct NativeIngestionSpeech:NativeSpeechBackend {
             case "live-audio":
                 await app.audio.start();XCTAssertTrue(app.audio.running,app.audio.status)
                 app.audio.enqueue(Array(repeating:0.05,count:16000),date:Date(),source:"Owned system audio")
+                // Finish waits for the admitted segment and its passages.
+                // A source row can now exist while background indexing is
+                // active; cancelAndWait at that point intentionally cancels it.
+                app.audio.finish()
                 let end=ContinuousClock.now.advanced(by:.seconds(15))
-                while try app.store.stats().count==0,ContinuousClock.now<end {try await Task.sleep(for:.milliseconds(5))}
+                while app.audio.hasActiveWork,ContinuousClock.now<end {try await Task.sleep(for:.milliseconds(5))}
+                XCTAssertFalse(app.audio.hasActiveWork,"Graceful live transcript finish did not complete")
                 await app.audio.cancelAndWait()
             case "clipboard":
                 let context=WindowContext(app:"Owned",bundle:"org.oswind.owned",pid:8123,title:"Owned release",accessibilityText:"",secure:false)
