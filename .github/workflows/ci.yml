@@ -407,6 +407,10 @@ jobs:
         run: |
           python3 -m zipfile -e benchmarks/selected-model-ingestion-raw-v1.zip "$RUNNER_TEMP/oswind-selected-ingestion"
           python3 scripts/review-selected-model-ingestion.py "$RUNNER_TEMP/oswind-selected-ingestion"
+      - name: Verify retained live audio preparation qualification offline
+        run: |
+          python3 -m zipfile -e benchmarks/live-audio-preparation-raw-v1.zip "$RUNNER_TEMP/oswind-live-audio-preparation"
+          python3 scripts/review-live-audio-preparation.py "$RUNNER_TEMP/oswind-live-audio-preparation"
       - name: Verify independent entity scorer and admission without corpus downloads
         run: |
           python3 scripts/entity_quality.py

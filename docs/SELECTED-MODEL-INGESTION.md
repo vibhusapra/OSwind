@@ -1,5 +1,7 @@
 # Selected models across audio, notes, recaps and collectors
 
+Follow-up: [live audio preparation](LIVE-AUDIO-PREPARATION.md) moves CPU/model work off the main actor with fresh admission checks and a newer normal development app. The0629963 qualification below remains historical.
+
 Selecting Ollama now avoids eager Apple text embeddings in live audio, imported audio, app/CLI notes, linked recaps, the app sample library and saved-policy collector imports. This extends the separately qualified [desktop capture policy](SELECTED-MODEL-CAPTURE.md). Default Apple behavior and explicit Apple benchmark fixtures remain supported.
 
 Runtime source: `0629963cd73bea90ad6f28eea570ea8da41c9aef`.

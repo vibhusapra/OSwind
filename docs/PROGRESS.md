@@ -1,5 +1,13 @@
 # OSwind delivery ledger
 
+## 2026-12-02 — live audio preparation leaves the main actor
+
+Runtime13db138 runs WAV encoding, transcript sanitization/parent embeddings and passage indexing in utility workers. Fresh epoch/lock/context/privacy/retention/search/root checks precede synchronous retained-copy/SQL admission. Stop cancels workers; producer draining still joins their real completion and clip ownership. Current callbacks follow passage settlement; graceful finish differs from cancel after commit.
+
+Full Debug3,254methods: **3,039 passed /215 explicit skips /zero failures**. Focused Debug/optimized/TSan each **205 passed /3 skipped /zero failures**, no races;48 actual Apple/Qwen ingestion case executions and96 parent-vector observations. Three separate native CPU/CoreML privacy imports pass, retaining the known email miss/shape diagnostics. The original main-actor control fails on the old runtime; cleanup-directory and premature native-fixture cancellation assumptions are corrected with failures retained.
+
+Normal development package verifies all34files, own canonical text, strict ad-hoc signature, three owned CLI probes and all-file ZIP round trip. Fresh116-file evidence extraction/reader passes; five altered evidence cases reject. Four frozen engine sets/forty files and740 Swift/Package inputs remain unchanged. All83 feature statuses remain unchanged; full-v0/physical capture/energy/two-Mac/notarization gates stay open. [Current app folder, behavior and limits](LIVE-AUDIO-PREPARATION.md) · [Receipt/archive](../benchmarks/live-audio-preparation-v1.json).
+
 ## 2026-12-02 — explicit-process CPU accounting, sustained gate still open
 
 A public non-root PID sampler and bounded streaming observer now retain lossless counters, Mach timebase, identity, memory/IO and modeled CPU energy. **16 portable contracts and four native contract groups pass**, including delayed sampler resumption without catch-up, true flavor4 null energy and owned-child failure cleanup. One complete four-thread unit check agrees with independent getrusage within30.2microseconds over11.996CPU seconds. The helper itself uses0.003846CPU seconds /1,490,944bytes peak RSS in that invocation; no app-performance or joule-accuracy claim.
