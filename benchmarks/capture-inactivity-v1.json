@@ -1,0 +1,353 @@
+{
+  "format": "OSwind capture inactivity qualification v1",
+  "runtimeSource": "3fbb266817e6a7824dfdbb6c527e167d9db1b763",
+  "qualifiedSourceHead": "04e2ff9987902133abb07ed7772738f1dba02233",
+  "state": "qualified-local-development; broad-v0-incomplete",
+  "modes": {
+    "debug-final": {
+      "mode": "debug-final",
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--filter",
+        "CaptureInactivity|ReplayInactivity|NativeInputActivityTests|PrivacyAndIntegrationTests|ReplayContextMonitorTests|CaptureStartReadinessTests|AccessibilityTextCaptureTests|TextObservationCaptureTests|TextObservationStoreTests|SelectedModelCaptureTests|SelectedModelNativeCaptureTests|SelectedModelCaptureModelTests|AccessibilityCaptureSetupTests|BrowserCapturePrivacyTests|LibrarySettingsSnapshotTests|NativeCaptureConfigurationTests|SnapshotRegionTests|VisualRecordingTests"
+      ],
+      "exitCode": 0,
+      "seconds": 34.12604816700332,
+      "counts": {
+        "passed": 170,
+        "skipped": 0,
+        "failed": 0
+      },
+      "threadSanitizerReports": 0,
+      "sourceUnchanged": true,
+      "sourceCommit": "04e2ff9987902133abb07ed7772738f1dba02233",
+      "logSHA256": "f0a3cd5a1a8102bcb7594453681d3cdc7f47086710ce58f3fc034af48547ade2",
+      "qualified": true
+    },
+    "full-debug": {
+      "mode": "full-debug",
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2"
+      ],
+      "exitCode": 0,
+      "seconds": 1037.9980486249551,
+      "counts": {
+        "passed": 3061,
+        "skipped": 218,
+        "failed": 0
+      },
+      "threadSanitizerReports": 0,
+      "sourceUnchanged": true,
+      "sourceCommit": "04e2ff9987902133abb07ed7772738f1dba02233",
+      "logSHA256": "84a99e2e73a288769ee29fbbd9ab6726c8ecd7a218ce64234bc3988564db2d1b",
+      "qualified": true
+    },
+    "optimized": {
+      "mode": "optimized",
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "-c",
+        "release",
+        "--filter",
+        "CaptureInactivity|ReplayInactivity|NativeInputActivityTests|PrivacyAndIntegrationTests|ReplayContextMonitorTests|CaptureStartReadinessTests|AccessibilityTextCaptureTests|TextObservationCaptureTests|TextObservationStoreTests|SelectedModelCaptureTests|SelectedModelNativeCaptureTests|SelectedModelCaptureModelTests|AccessibilityCaptureSetupTests|BrowserCapturePrivacyTests|LibrarySettingsSnapshotTests|NativeCaptureConfigurationTests|SnapshotRegionTests|VisualRecordingTests"
+      ],
+      "exitCode": 0,
+      "seconds": 248.4586970419623,
+      "counts": {
+        "passed": 170,
+        "skipped": 0,
+        "failed": 0
+      },
+      "threadSanitizerReports": 0,
+      "sourceUnchanged": true,
+      "sourceCommit": "04e2ff9987902133abb07ed7772738f1dba02233",
+      "logSHA256": "4b8feaffdd1df8228ca9a77ca61d70dd41244bca8f0716adb2e2f6458efac54c",
+      "qualified": true
+    },
+    "tsan": {
+      "mode": "tsan",
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--sanitize=thread",
+        "--filter",
+        "CaptureInactivity|ReplayInactivity|NativeInputActivityTests|PrivacyAndIntegrationTests|ReplayContextMonitorTests|CaptureStartReadinessTests|AccessibilityTextCaptureTests|TextObservationCaptureTests|TextObservationStoreTests|SelectedModelCaptureTests|SelectedModelNativeCaptureTests|SelectedModelCaptureModelTests|AccessibilityCaptureSetupTests|BrowserCapturePrivacyTests|LibrarySettingsSnapshotTests|NativeCaptureConfigurationTests|SnapshotRegionTests|VisualRecordingTests"
+      ],
+      "exitCode": 0,
+      "seconds": 141.29698054119945,
+      "counts": {
+        "passed": 170,
+        "skipped": 0,
+        "failed": 0
+      },
+      "threadSanitizerReports": 0,
+      "sourceUnchanged": true,
+      "sourceCommit": "04e2ff9987902133abb07ed7772738f1dba02233",
+      "logSHA256": "9c2b9c3f8e0b1795bbbef36b067e97bc3150dbe84f9aba633ea3215893382f74",
+      "qualified": true
+    }
+  },
+  "history": {
+    "debug-v1": {
+      "methods": {
+        "passed": 93,
+        "skipped": 0,
+        "failed": 0
+      },
+      "logSHA256": "d36ad5ec7f1d75196694e41a06b2fcc6ea94fac18aa3f84a9676fb6bbcc64f76"
+    },
+    "debug-v2": {
+      "methods": {
+        "passed": 95,
+        "skipped": 0,
+        "failed": 0
+      },
+      "logSHA256": "6397acd27afe21daa33a44aa7ea767d281fbea8ba889906c050e358c08bd4f9a"
+    },
+    "debug-v3": {
+      "methods": {
+        "passed": 96,
+        "skipped": 0,
+        "failed": 1
+      },
+      "logSHA256": "a4f87c0309b4bd54c7540baf47dc486dbf0c82e82cd50ec591b965360b495507"
+    },
+    "debug-v4": {
+      "methods": {
+        "passed": 98,
+        "skipped": 0,
+        "failed": 0
+      },
+      "logSHA256": "deb6c8964676a638919de240ce8f590edf2e51d1e0c521306974d5a1b012f0ca"
+    },
+    "controlled-regressions": {
+      "methods": {
+        "passed": 0,
+        "skipped": 0,
+        "failed": 3
+      },
+      "logSHA256": "087b7a499f56aa72a11b897544fb1cb78825de6c38e85ad3ab6678b610224a6b"
+    }
+  },
+  "package": {
+    "state": "qualified-development-package",
+    "sourceCommit": "3fbb266817e6a7824dfdbb6c527e167d9db1b763",
+    "qualifiedSourceHead": "04e2ff9987902133abb07ed7772738f1dba02233",
+    "scope": "Normal release package, own canonical executable text, strict ad-hoc signature, authored CLI smoke and all-file ZIP round trip. Test engines remain separate. No notarization, physical capture or normal-GUI acceptance claim.",
+    "app": "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-capture-inactivity-3fbb266/OSwind.app",
+    "zip": "/Users/vibhusapra/Documents/OSwind-builds/2026-12-02-capture-inactivity-3fbb266/OSwind.zip",
+    "zipBytes": 25777654,
+    "zipSHA256": "dda7c123b1169bac77c0a45cc0ed2115540468f0c3d2a10c1f001b870182210e",
+    "allAppFilesVerified": 34,
+    "appFiles": {
+      "Contents/Info.plist": "0e53a26dfc87f4c174737fb59c4420a5655b6f2fe922d1ec7f9b42320c609f5a",
+      "Contents/_CodeSignature/CodeResources": "60a9ad18751e64fc69c09700a748e183b2c30bb7584c7167f6fe9d2c0e00d4c6",
+      "Contents/MacOS/oswindctl": "a0a22a7d9e3c3644aa6e8b470ff6997ffc3b4cb814e30a81c0ab564ddf19e2e4",
+      "Contents/MacOS/oswind-preparation-guardian": "c158c5f79fc2fb60eefec889a07d0451e89646c3fc54427bf7035fc34b6cdebb",
+      "Contents/MacOS/OSwind": "d6f05816c3643d0b60c78950280c1ae9c1728b9756bdcfb6ea117a1e7722b731",
+      "Contents/Resources/OSwind.icns": "98ce5909def3822e43ab45307b1f352cbdffd0e6429d830d1fe438b92cb49a48",
+      "Contents/Resources/swift-transformers_Hub.bundle/gpt2_tokenizer_config.json": "551e26ec611d8d0c8edc3ef72e518a38418cb71f40de1347dd486a595e1557d7",
+      "Contents/Resources/swift-transformers_Hub.bundle/t5_tokenizer_config.json": "e0aff0b1de9071e30d9a60a199303b6abe916a64a19932bd1c46992279b41a1f",
+      "Contents/Resources/swift-crypto_Crypto.bundle/PrivacyInfo.xcprivacy": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0",
+      "Contents/Resources/models/siglip2-source.json": "b6e3ef1f37968fe7fbe517f0e2ffcd8acb78bfbde1547be58e23d65fd2cd3b6a",
+      "Contents/Resources/scripts/convert-visual-model.py.lock": "4b0eceedb78b2cb7a9c152be0ee400c59583d326f51d18d485c0072f415489d0",
+      "Contents/Resources/scripts/convert-visual-model.py": "eb4ca0de71df7bf84789c1dd664171681fff36118258dc4f2e120dc69d90f250",
+      "Contents/Resources/ThirdParty/NOTICES.txt": "f537f9df915771143cae1084ffdfe375b7d839022ccd7ac23e14847a7c47b375",
+      "Contents/Resources/ThirdParty/Apache-2.0.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "Contents/Resources/ThirdParty/ONNXRuntime/LICENSE": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "Contents/Resources/ThirdParty/VisualRuntime/PINNED.txt": "fa811b1bad496d911bf315e69b5efe3ec38e418ba2f54b76a2a5fc4805a4acad",
+      "Contents/Resources/ThirdParty/VisualRuntime/Pillow-LICENSE": "17f240ae101143707e5e7303a5d800450d9ccc7475b463cedb555cefdb3c6ece",
+      "Contents/Resources/ThirdParty/VisualPreparation/UV-LICENSE-MIT.txt": "860e3d7a86b84e6a7012c7a635fc64df475cebc6cce34dfeb73a5982ec58176c",
+      "Contents/Resources/ThirdParty/FluidAudio/fastcluster-LICENSE.md": "67594dbe4a7477719c8160373e7767c2c319ef966a6042f76846a18af02cde0a",
+      "Contents/Resources/ThirdParty/FluidAudio/vbx-LICENSE.md": "08e57fdb5187c816e937916f1e176aadb400ca76f4b3b493d69730ec8f10dd80",
+      "Contents/Resources/ThirdParty/FluidAudio/KokoroAneSpanishFrenchG2P-LICENSE.md": "82b80894661fb61209fc39f91bb50b2ed5d0c8628f9d1460ccc853b8bcf12043",
+      "Contents/Resources/ThirdParty/FluidAudio/JapaneseG2P-LICENSE.md": "cb82031f608b056ffb378073d15fd840e070a1dd3063f8975556f9536d447103",
+      "Contents/Resources/ThirdParty/FluidAudio/NemoTextProcessing-LICENSE.md": "300a31d86c7c5d809f0adc00ef7d35259226acc7e412b9767cd3029a3395c50e",
+      "Contents/Resources/ThirdParty/FluidAudio/KokoroANE-v3/mattmireles-LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "Contents/Resources/ThirdParty/FluidAudio/KokoroANE-v3/NOTICE": "bd1d8a43ff19e060124063c53f9dcd315e4766a745157d87a51e67d9a0efd8e4",
+      "Contents/Resources/ThirdParty/FluidAudio/KokoroANE-v3/conversion-LICENSE": "f29080b0389b53eb15c81fd882c3c71dcbf92b99c5d94ea51df9d7d877fd9fe4",
+      "Contents/Resources/ThirdParty/VisualRuntime/swift-transformers/LICENSE": "648b81e6c6f9975c3b6cf6d630229b6c8d6f1ddaef55f5770f576adda19f3495",
+      "Contents/Resources/ThirdParty/VisualRuntime/eventsource/LICENSE.md": "2f9b695627d569a3ce452b2c03fdd34310df78c8ea94edfafd9ce38381e5b502",
+      "Contents/Resources/ThirdParty/VisualRuntime/yyjson/LICENSE": "45e384d3d52c73cba3a64d6e6c25d47cd738cd8a55c30629e3201046eda62947",
+      "Contents/Resources/ThirdParty/VisualRuntime/swift-jinja/LICENSE": "648b81e6c6f9975c3b6cf6d630229b6c8d6f1ddaef55f5770f576adda19f3495",
+      "Contents/Resources/ThirdParty/VisualRuntime/swift-crypto/LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "Contents/Resources/ThirdParty/VisualRuntime/swift-asn1/LICENSE.txt": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac",
+      "Contents/Resources/ThirdParty/VisualRuntime/swift-collections/LICENSE.txt": "770af8291f708538d8ff885a0bbc4e045cd700531741c4f99528d435c14d7f55",
+      "Contents/Resources/ThirdParty/VisualRuntime/swift-huggingface/LICENSE": "4d6ad72952a8329063a71de28329b493de96cf57459e2ac217110d1a6a5f84ae"
+    },
+    "executables": {
+      "OSwind": {
+        "canonicalSHA256": "c462e7d6aab47e7a6c416782afb86e437eb0cee02e98976e3fab6814fb459098",
+        "packagedSHA256": "d6f05816c3643d0b60c78950280c1ae9c1728b9756bdcfb6ea117a1e7722b731",
+        "textSection": {
+          "bytes": 19034172,
+          "sha256": "3831f4741ac41a9835c506deff0144e1dabcdfdfb9655a4905e061034e980122"
+        },
+        "matchesOwnCanonicalText": true,
+        "matchesOptimizedTestExecutable": false
+      },
+      "oswindctl": {
+        "canonicalSHA256": "3ef2b74977bd6764c6f9ee03de884ec10f07053bb571b0a1e63ce96f885b70a4",
+        "packagedSHA256": "a0a22a7d9e3c3644aa6e8b470ff6997ffc3b4cb814e30a81c0ab564ddf19e2e4",
+        "textSection": {
+          "bytes": 16152988,
+          "sha256": "f76f679a398b737b806aee1de0b5aa192a5f8964ac603ef3e46858ea8c9e0100"
+        },
+        "matchesOwnCanonicalText": true,
+        "matchesOptimizedTestExecutable": false
+      },
+      "oswind-preparation-guardian": {
+        "canonicalSHA256": "f97fd2774e0dd1f7bd0432c6a85d1ec16ca3a894e6a3e9d7002e6cf69ccbe4da",
+        "packagedSHA256": "c158c5f79fc2fb60eefec889a07d0451e89646c3fc54427bf7035fc34b6cdebb",
+        "textSection": {
+          "bytes": 1196,
+          "sha256": "2d8bf06c64bf813e8e9dc736f22e0bc2dccca94af17e99b622b2f3f328844502"
+        },
+        "matchesOwnCanonicalText": true,
+        "matchesOptimizedTestExecutable": false
+      }
+    },
+    "smoke": [
+      {
+        "label": "stats",
+        "exitCode": 0,
+        "stdoutSHA256": "9a3f03131cae0f931c2555df9e1d086b542466f63d520b03c23bf6ae03b8666b",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "note",
+        "exitCode": 0,
+        "stdoutSHA256": "f6ac07e40830bac35e0b78e77a2b197f059ba9d870c43424aeaf05a13c1eb56c",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "search",
+        "exitCode": 0,
+        "stdoutSHA256": "ff6d64e650234968f34f2349a02e174971f0f4ca191fd141ac004162acad8a09",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "allFrozenEnginesSourceInputsAndPriorAppUnchanged": true,
+    "buildLogSHA256": "ccf83ae5c26ffef542bf6898cb8aa74176dc062bd9fd756717af16e1a87fe8bc"
+  },
+  "frozenEngines": {
+    "manifests": [
+      "debug-final/engine/manifest.json",
+      "full-debug/engine/manifest.json",
+      "optimized/engine/manifest.json",
+      "tsan/engine/manifest.json"
+    ],
+    "allFilesUnchanged": true,
+    "sourceInputsUnchanged": true
+  },
+  "rawArchive": {
+    "path": "benchmarks/capture-inactivity-raw-v1.zip",
+    "bytes": 3958967,
+    "sha256": "47373e291915ca6c764c25065205c66916b55ec67abc22973b91875e10284541",
+    "files": 214,
+    "freshAllFileHashesAndReaderPass": true,
+    "freshReader": {
+      "filesVerified": 213,
+      "modes": [
+        {
+          "mode": "debug-final",
+          "counts": {
+            "passed": 170,
+            "skipped": 0,
+            "failed": 0
+          }
+        },
+        {
+          "mode": "full-debug",
+          "counts": {
+            "passed": 3061,
+            "skipped": 218,
+            "failed": 0
+          }
+        },
+        {
+          "mode": "optimized",
+          "counts": {
+            "passed": 170,
+            "skipped": 0,
+            "failed": 0
+          }
+        },
+        {
+          "mode": "tsan",
+          "counts": {
+            "passed": 170,
+            "skipped": 0,
+            "failed": 0
+          }
+        }
+      ],
+      "nativeCaseExecutions": 48,
+      "settingsRasters": 24,
+      "qwenModelID": "ollama:qwen3-embedding:0.6b@ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d:desktop-v1:d1024",
+      "normalAppFiles": 34,
+      "scope": "Recomputed logs, declared case identities, model/cadence/source/retrieval facts and package receipt. Authored context/clock/pixel controls; not archive authentication, physical capture, natural cadence, sustained power, relevance quality or full-v0 acceptance."
+    }
+  },
+  "featureStatusesChanged": false,
+  "scope": [
+    "Default pause or explicit reduced inactive snapshot/text/replay cadence, power constraints and privacy refusals",
+    "Real Foundation timer, software H264 decode and actual Apple/Qwen capture/index/retrieval; authored context/clock/pixels",
+    "Three controlled fault failures and original compile/native cursor/fixture failures retained",
+    "One existing full-suite wake prerequisite skip retained; no device settings changed",
+    "Normal ad-hoc app canonical text/signature/34-file ZIP/three owned CLI probes; no normal GUI/TCC/notarization claim",
+    "No natural AX/SCK cadence, measured power, sustained capture, physical two-Mac, full parity or product ranking claim"
+  ],
+  "readerNegativeControls": {
+    "negativeControls": [
+      {
+        "label": "boolean counter instead of integer",
+        "manifestRehashed": true,
+        "rejected": true,
+        "exitCode": 1
+      },
+      {
+        "label": "wrong observed text gap",
+        "manifestRehashed": true,
+        "rejected": true,
+        "exitCode": 1
+      },
+      {
+        "label": "missing provider-mode combination",
+        "manifestRehashed": true,
+        "rejected": true,
+        "exitCode": 1
+      },
+      {
+        "label": "wake prerequisite skip omitted",
+        "manifestRehashed": true,
+        "rejected": true,
+        "exitCode": 1
+      },
+      {
+        "label": "packaged executable mismatch",
+        "manifestRehashed": true,
+        "rejected": true,
+        "exitCode": 1
+      }
+    ],
+    "restoredPositivePass": true,
+    "scope": "Altered facts with recomputed manifest hashes. Reader rejection, not archive authentication."
+  },
+  "credentialMarkerScan": {
+    "files": 213,
+    "matches": 0,
+    "scope": "Common credential markers in curated evidence; not a complete secret audit."
+  }
+}

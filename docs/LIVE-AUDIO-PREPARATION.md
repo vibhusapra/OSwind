@@ -1,5 +1,8 @@
 # Keep live transcript preparation off the main actor
 
+The later [inactive capture build](CAPTURE-INACTIVITY.md) is the newest local
+development delivery; the package below retains this component’s own qualification.
+
 Live audio now runs WAV encoding, transcript sanitization/parent embeddings and
 Apple passage indexing in bounded utility workers. The controller remains
 responsive while model work is in flight. Retained-file copying and the final
