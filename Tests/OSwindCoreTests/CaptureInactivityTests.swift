@@ -69,10 +69,11 @@ final class CaptureInactivityPolicyTests:XCTestCase {
     }
 }
 @MainActor final class CaptureInactivityControllerTests:XCTestCase {
-    private func withController(text:Bool=false,policy:CaptureInactivity = .continueReduced,_ body:(InactivityCaptureWorld,CaptureController,MemoryStore)async throws->Void)async throws {
+    private func withController(text:Bool=false,policy:CaptureInactivity = .continueReduced,profile:CaptureProfile = .balanced,realTimer:Bool=false,_ body:(InactivityCaptureWorld,CaptureController,MemoryStore)async throws->Void)async throws {
         let root=FileManager.default.temporaryDirectory.appendingPathComponent("owned-capture-inactivity-"+UUID().uuidString),store=try MemoryStore(root:root),world=InactivityCaptureWorld()
-        var s=AppSettings();s.captureInactivity=policy;s.visualCaptureMode=text ? .accessibility:.snapshots;s.search.provider = .ollama;s.privacy.retainImages=false;try s.save(root:root)
-        let c=CaptureController(store:store,embedder:LocalEmbedder(loadModel:{XCTFail("Unused Apple model");return nil}),settings:s,snapshots:world.environment())
+        var s=AppSettings();s.profile=profile;s.captureInactivity=policy;s.visualCaptureMode=text ? .accessibility:.snapshots;s.search.provider = .ollama;s.privacy.retainImages=false;try s.save(root:root)
+        var environment=world.environment();if realTimer {environment.schedule=SnapshotCaptureEnvironment().schedule}
+        let c=CaptureController(store:store,embedder:LocalEmbedder(loadModel:{XCTFail("Unused Apple model");return nil}),settings:s,snapshots:environment)
         do {try await body(world,c,store);await c.cancelAndWait();try store.close();try FileManager.default.removeItem(at:root)}
         catch {await c.cancelAndWait();try? store.close();try? FileManager.default.removeItem(at:root);throw error}
     }
@@ -80,6 +81,14 @@ final class CaptureInactivityPolicyTests:XCTestCase {
         let until=SuspendingClock.now.advanced(by:.seconds(10));while !predicate(),SuspendingClock.now<until {try await Task.sleep(for:.milliseconds(5))};XCTAssertTrue(predicate())
     }
     private func start(_ c:CaptureController)async throws {c.start();try await waitFor {c.metrics.saved==1}}
+    func testRealAutomaticTimerCapturesNextOwnedFrameAndPauseInsideCallbackStopsRearming()async throws {
+        try await withController(profile:.detailed,realTimer:true) {w,c,store in
+            w.idle=0;let second=XCTestExpectation(description:"Real automatic timer admitted its next authored frame")
+            c.onCapture={_ in if c.metrics.saved==2 {c.pause();second.fulfill()}}
+            c.start();await self.fulfillment(of:[second],timeout:8)
+            XCTAssertFalse(c.running);XCTAssertEqual(c.metrics.saved,2);XCTAssertEqual(w.frames,2);XCTAssertEqual(try store.stats().count,2)
+        }
+    }
     func testSnapshotReducedCadenceThrottlesRepeatedAutomaticAndAppSwitchRequests()async throws {
         try await withController {w,c,store in
             try await self.start(c);XCTAssertEqual(w.intervals,[30]);let reads=w.reads
