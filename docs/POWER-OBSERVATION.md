@@ -1,5 +1,7 @@
 # Optional system-power observation
 
+For a separate public explicit-PID CPU-time/modeled-CPU-energy sampler, see [process observations](PROCESS-RESOURCE-OBSERVATION.md). It does not attribute system macmon power or GPU/ANE/device energy to the app.
+
 `scripts/power_telemetry.py` records finite system-counter observations using an
 explicitly selected optional macmon executable. It is a development tool; the
 OSwind application does not depend on macmon or acquire new private-API code.

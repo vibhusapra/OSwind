@@ -1,5 +1,13 @@
 # OSwind delivery ledger
 
+## 2026-12-02 — explicit-process CPU accounting, sustained gate still open
+
+A public non-root PID sampler and bounded streaming observer now retain lossless counters, Mach timebase, identity, memory/IO and modeled CPU energy. **16 portable contracts and four native contract groups pass**, including delayed sampler resumption without catch-up, true flavor4 null energy and owned-child failure cleanup. One complete four-thread unit check agrees with independent getrusage within30.2microseconds over11.996CPU seconds. The helper itself uses0.003846CPU seconds /1,490,944bytes peak RSS in that invocation; no app-performance or joule-accuracy claim.
+
+Six calibration attempts preserve missed-slot, real sleep-gap and deadline failures. The complete four-case calibration is unfinished. The Mac is locked, so no new desktop soak starts and the old failed24h manual run remains failed. Runtime0629963 and the normal app stay unchanged; F013 stays TODO. [Meaning, commands and remaining work](PROCESS-RESOURCE-OBSERVATION.md) · [Receipt/raw archive](../benchmarks/process-resource-observation-v1.json).
+
+Hosted status correction: parent184 native passes its initial full suite, then fails a recorded-meeting raster scene assertion; benchmark passes. Its previously unacquired guard retry executes and passes. Head185 initially acquires no runners; a single rerun executes, with guard/benchmark success and native failure at an APFS detach exit16 after its initial suite. Three unchanged local meeting-render executions pass,24rasters total; this does not assign or fix either hosted failure. Older queued/in-progress snapshots below are historical.
+
 ## 2026-12-02 — selected-model audio, notes, recaps and collectors
 
 Runtime0629963 gates eager Apple work in shared audio admission, app/CLI notes and recaps, sample libraries, and saved-policy import preparation including learned privacy. Saved search drift refuses audio and clipboard/tool-result admission before work/publication. App catch-up and deliberate CLI indexing follow the selected provider; CLI collectors retain explicit rebuild with pending-index reporting. CLI notes honor saved redaction, and short Apple parents avoid redundant CLI preparation. Live audio admission remains synchronous; off-UI preparation needs a separate privacy-safe change.

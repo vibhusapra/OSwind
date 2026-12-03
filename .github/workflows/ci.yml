@@ -10,6 +10,23 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify compiled native model catalogs
         run: python3 scripts/generate-model-catalog.py --check
+      - name: Verify owned native process resource counters
+        run: |
+          mkdir "$RUNNER_TEMP/oswind-process-resources"
+          clang -std=c11 -Wall -Wextra -Werror -O2 scripts/process-resource-sampler.c -o "$RUNNER_TEMP/oswind-process-resources/sampler"
+          python3 - <<'PY'
+          import hashlib, os, pathlib, subprocess
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'oswind-process-resources'
+          sampler = root / 'sampler'
+          subprocess.run(['python3', 'scripts/test-process-resource-native.py', '--sampler', str(sampler), '--sha256', hashlib.sha256(sampler.read_bytes()).hexdigest(), '--output', str(root / 'contracts')], check=True, timeout=40)
+          PY
+      - name: Retain owned process resource contracts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: owned-process-resource-contracts
+          path: ${{ runner.temp }}/oswind-process-resources/contracts
+          if-no-files-found: ignore
       - name: Verify pinned tokenizer source and license
         run: python3 scripts/check-tokenizer-vendor.py
       - name: Verify pinned native PII runtime headers and license
@@ -395,7 +412,9 @@ jobs:
           python3 scripts/entity_quality.py
           python3 scripts/test-entity-eval.py
       - name: Verify telemetry admission and owned-child boundaries without hardware
-        run: python3 scripts/test-power-telemetry.py
+        run: |
+          python3 scripts/test-power-telemetry.py
+          python3 scripts/test-process-resources.py
       - name: Verify soak cleanup survives unavailable diagnostics without native capture
         run: python3 scripts/test-soak-process-owner.py
       - name: Verify paired keyword benchmark result and archive admission offline

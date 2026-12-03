@@ -1,0 +1,347 @@
+{
+  "format": "OSwind explicit-process resource observation qualification v1",
+  "state": "Instrumentation contracts passed; CPU-unit calibration partial; sustained performance open",
+  "runtimeUnchanged": "0629963cd73bea90ad6f28eea570ea8da41c9aef",
+  "featureF013": "todo",
+  "provenance": {
+    "referenceScope": "Official current Apple open-source documentation and SDK headers. Not proof that main is the running kernel revision.",
+    "references": [
+      {
+        "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/main/doc/observability/recount.md",
+        "sha256": "48e6cac3cafbdaeb413316725b70d0337e8699e4af063dcf584ee248ed6d839a"
+      }
+    ],
+    "headers": [
+      {
+        "sdkRelativePath": "usr/include/sys/resource.h",
+        "sha256": "7d16930e6b75f11ba203238faa5580d31d48fcd4230f2b3f604aaa5fd7e86b58"
+      },
+      {
+        "sdkRelativePath": "usr/include/libproc.h",
+        "sha256": "246d87709fc6b9157ce5cf3c475656ac48e0e1ae8bbdc46cf45acd34294448cd"
+      },
+      {
+        "sdkRelativePath": "usr/include/mach/mach_time.h",
+        "sha256": "d690e304ea595ca216ed51e20aa9747e0b3bcb07446d996abe0080a231c7065f"
+      }
+    ],
+    "macOS": "26.6.2",
+    "chip": "Apple M5 Max",
+    "SDK": "26.5",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+  },
+  "portableContracts": {
+    "passed": 16,
+    "failed": 0,
+    "logSHA256": "ef42838fb470c68bf8424c9a1283e1084ef7eb9eda40615f9a8bcb37a5b1350e"
+  },
+  "nativeContracts": {
+    "passed": true,
+    "samplerSHA256": "c8dae0208d6fc7abd5b43b9697477a31096db27378ef577ad402b9d0923dc375",
+    "cases": [
+      {
+        "name": "delayed-sampler-resumes-without-catchup",
+        "gap": {
+          "seconds": 0.360505541,
+          "awakeSeconds": 0.360505541,
+          "wallSeconds": 0.360574,
+          "cpuSeconds": 0.0,
+          "cpuPercentOfOneCore": 0.0,
+          "modeledCPUJoules": 0.0,
+          "modeledCPUWatts": 0.0,
+          "clockDivergenceSeconds": 6.84590000000207e-05,
+          "sleepGapSeconds": 0
+        },
+        "nextGap": {
+          "seconds": 0.108671791,
+          "awakeSeconds": 0.108671791,
+          "wallSeconds": 0.108694,
+          "cpuSeconds": 0.0,
+          "cpuPercentOfOneCore": 0.0,
+          "modeledCPUJoules": 0.0,
+          "modeledCPUWatts": 0.0,
+          "clockDivergenceSeconds": 2.220899999999526e-05,
+          "sleepGapSeconds": 0
+        },
+        "targetRemainedLive": true
+      },
+      {
+        "name": "native-flavor4-keeps-energy-null",
+        "passed": true
+      },
+      {
+        "name": "native-argument-refusals",
+        "passed": 4
+      },
+      {
+        "name": "exited-owned-pid-refused",
+        "passed": true
+      }
+    ],
+    "scope": "Owned process API/scheduling contracts only; no power, capture or performance qualification"
+  },
+  "fourThreadCPUUnitCheck": {
+    "independent": {
+      "state": "finished",
+      "threads": 4,
+      "independentCPUSeconds": 11.996438,
+      "workWallSeconds": 3.000085
+    },
+    "observation": {
+      "format": "OSwind explicit-process resources v1",
+      "pid": 50448,
+      "requestedSamples": 5,
+      "intervalMilliseconds": 1000,
+      "samplerSHA256": "c8dae0208d6fc7abd5b43b9697477a31096db27378ef577ad402b9d0923dc375",
+      "rawTraceSHA256": "5f3044a6788104fdb8c8e85a9b80d412b14dc0d14fd7e124be7efda1201d5a50",
+      "first": {
+        "version": 1,
+        "type": "snapshot",
+        "pid": 50448,
+        "index": 0,
+        "flavor": 6,
+        "timebaseNumerator": 125,
+        "timebaseDenominator": 3,
+        "imageUUID": "f087cac504bc3aa7b45cf7c433291fc8",
+        "wallNS": "1796259994035800000",
+        "continuousTicks": "58390662193495",
+        "uptimeTicks": "28520628976493",
+        "processStartTicks": "28520617873264",
+        "userTicks": "36223",
+        "systemTicks": "52307",
+        "instructions": "13015028",
+        "cycles": "9827168",
+        "interruptWakeups": "0",
+        "idleWakeups": "0",
+        "physicalFootprintBytes": "1081656",
+        "residentBytes": "1507328",
+        "bytesRead": "0",
+        "bytesWritten": "0",
+        "energyNJ": "1708122",
+        "performanceEnergyNJ": "359953",
+        "arrivalAwakeSeconds": 0.18078779219649732,
+        "arrivalWallSeconds": 0.18078899383544922
+      },
+      "last": {
+        "version": 1,
+        "type": "snapshot",
+        "pid": 50448,
+        "index": 4,
+        "flavor": 6,
+        "timebaseNumerator": 125,
+        "timebaseDenominator": 3,
+        "imageUUID": "f087cac504bc3aa7b45cf7c433291fc8",
+        "wallNS": "1796259998045846000",
+        "continuousTicks": "58390758434567",
+        "uptimeTicks": "28520725217566",
+        "processStartTicks": "28520617873264",
+        "userTicks": "287640951",
+        "systemTicks": "362815",
+        "instructions": "15887982357",
+        "cycles": "49341715788",
+        "interruptWakeups": "0",
+        "idleWakeups": "0",
+        "physicalFootprintBytes": "1098040",
+        "residentBytes": "1523712",
+        "bytesRead": "0",
+        "bytesWritten": "0",
+        "energyNJ": "24262595623",
+        "performanceEnergyNJ": "24254313699",
+        "arrivalAwakeSeconds": 4.190553584136069,
+        "arrivalWallSeconds": 4.190562963485718
+      },
+      "intervalCount": 4,
+      "total": {
+        "seconds": 4.010044666,
+        "awakeSeconds": 4.010044708,
+        "wallSeconds": 4.010046,
+        "cpuSeconds": 11.996468166,
+        "cpuPercentOfOneCore": 299.1604624186498,
+        "modeledCPUJoules": 24.260887501,
+        "modeledCPUWatts": 6.050029244487224,
+        "clockDivergenceSeconds": 1.3340000002415309e-06,
+        "sleepGapSeconds": 0
+      },
+      "reportedPositiveEnergyDelta": true,
+      "maximumSampleGapSeconds": 1.005694916,
+      "maximumClockDivergenceSeconds": 2.0419999999798932e-06,
+      "maximumSleepGapSeconds": 4.0999999950663835e-08,
+      "maximumCPUPercentOfOneCore": 400.8977542648729,
+      "samplerExitCode": 0,
+      "samplerCPUSeconds": 0.0038459999999999996,
+      "samplerMaximumRSSBytes": 1490944,
+      "observerAwakeSeconds": 4.207470500143245,
+      "observerWallSeconds": 4.207478046417236,
+      "scope": "Explicit-PID Recount CPU accounting and memory/IO counters. CPU time uses recorded Mach timebase. Energy is a kernel CPU estimate at context switches, excluding GPU/ANE/device/battery and other processes. Zero alone does not establish support."
+    },
+    "absoluteCPUErrorSeconds": 3.0166000000164672e-05,
+    "scope": "One 3s owned four-thread work interval in a complete five-row observation. Not a repeated distribution, energy-accuracy calibration, app overhead or sustained capture trial."
+  },
+  "calibrationHistory": [
+    {
+      "attempt": 1,
+      "protocolSHA256": "f2b1994a1675b1bbfe4de372c0bf71fa0fd0c321bdff9799487bca5ccf7e4a60",
+      "completeFourCaseCalibration": false,
+      "failureMetadata": [
+        {
+          "path": "native-v1/idle.failure.json",
+          "state": "failed",
+          "type": "ResourceError",
+          "error": "Native sampler failed: sampling_schedule_missed (errno 0)",
+          "acceptedSamples": 50,
+          "samplerReaped": true,
+          "targetWasNotSignalled": true
+        }
+      ],
+      "terminalLogLine": "process_resources.ResourceError: Native sampler failed: sampling_schedule_missed (errno 0)",
+      "completedCounterReports": []
+    },
+    {
+      "attempt": 2,
+      "protocolSHA256": "98382694e0e20fdc5ac9cb09e6ac5b384030735a43b81937e84f7f39069987c0",
+      "completeFourCaseCalibration": false,
+      "failureMetadata": [],
+      "terminalLogLine": "AssertionError",
+      "completedCounterReports": [
+        "idle.json"
+      ]
+    },
+    {
+      "attempt": 3,
+      "protocolSHA256": "00bb09444a4d6abc14fc8d101c540b4653c682ea6d28da03592c72c1da7e4243",
+      "completeFourCaseCalibration": false,
+      "failureMetadata": [
+        {
+          "path": "native-v3/idle.failure.json",
+          "state": "failed",
+          "type": "ResourceError",
+          "error": "Native sampler failed: sampling_schedule_missed (errno 0)",
+          "acceptedSamples": 7,
+          "samplerReaped": true,
+          "targetWasNotSignalled": true
+        }
+      ],
+      "terminalLogLine": "process_resources.ResourceError: Native sampler failed: sampling_schedule_missed (errno 0)",
+      "completedCounterReports": []
+    },
+    {
+      "attempt": 4,
+      "protocolSHA256": "f2fd196262998f9a3044a2a6d1a12ebf5495f0db3681f593357ba542868c069a",
+      "completeFourCaseCalibration": false,
+      "failureMetadata": [
+        {
+          "path": "native-v4/single.failure.json",
+          "state": "failed",
+          "type": "ResourceError",
+          "error": "Resource observation exceeded its deadline",
+          "acceptedSamples": 5,
+          "samplerReaped": true,
+          "targetWasNotSignalled": true
+        }
+      ],
+      "terminalLogLine": "process_resources.ResourceError: Resource observation exceeded its deadline",
+      "completedCounterReports": [
+        "idle.json"
+      ]
+    },
+    {
+      "attempt": 5,
+      "protocolSHA256": "b51863938a7f4bd678df6141331ebe1366a0274d675f436772e314fefbe2792f",
+      "completeFourCaseCalibration": false,
+      "failureMetadata": [
+        {
+          "path": "native-v5/single.failure.json",
+          "state": "failed",
+          "type": "ResourceError",
+          "error": "Resource observation exceeded its deadline",
+          "acceptedSamples": 5,
+          "samplerReaped": true,
+          "targetWasNotSignalled": true
+        }
+      ],
+      "terminalLogLine": "process_resources.ResourceError: Resource observation exceeded its deadline",
+      "completedCounterReports": [
+        "idle.json"
+      ]
+    },
+    {
+      "attempt": 6,
+      "protocolSHA256": "77759f1dbd5193fc832b8accc18b263136ce199163c9ad90bddaf17770ecc007",
+      "completeFourCaseCalibration": false,
+      "failureMetadata": [
+        {
+          "path": "native-v6/single.failure.json",
+          "state": "failed",
+          "type": "ResourceError",
+          "error": "Resource observation exceeded its deadline",
+          "acceptedSamples": 2,
+          "samplerReaped": true,
+          "targetWasNotSignalled": true
+        }
+      ],
+      "terminalLogLine": "process_resources.ResourceError: Resource observation exceeded its deadline",
+      "completedCounterReports": [
+        "four.json"
+      ]
+    }
+  ],
+  "capturePrerequisite": {
+    "screenLocked": true,
+    "screenRecording": true,
+    "accessibility": true,
+    "captureRunStarted": false,
+    "oldFailedSoakRestarted": false
+  },
+  "hostedHistory": {
+    "parent184": {
+      "run": 46957950748,
+      "native": "failed recorded meeting render at RecordedMeetingsModelTests.swift:455; initial full suite passed",
+      "benchmark": "success",
+      "guard": "success on actual accepted retry; latest job143890179112"
+    },
+    "head185": {
+      "run": 46969791081,
+      "initial": "all three unacquired (runner_id0); one rerun-failed-jobs request executed",
+      "retry": {
+        "guard": "success",
+        "benchmark": "success",
+        "native": "failure in NativeVaultImportPreparationTests.swift:23, hdiutil detach exit16; initial full suite passed"
+      }
+    },
+    "localRecordingRender": {
+      "unchangedFrozenDebugExecutions": 3,
+      "passed": 3,
+      "rastersPerExecution": 8,
+      "historicalHostedFailureReproduced": false,
+      "initialMistake": "Three accidental current TSan bundle loads abort before tests; corrected to frozen non-sanitized engine. Neither outcome is a runtime repair."
+    }
+  },
+  "sources": {
+    "process-resource-sampler.c": "e9022c1e3643674968b61f9e12d254301c4c9d6ffa564e141f2b8dab9965a647",
+    "process-resource-fixture.c": "3ad51e759ca3d2b70e055653f8f19e86960edac74a2a65e2a9b1a5e8d35887f8",
+    "process_resources.py": "0d2eb36e83afe54d34b66d01b333c7dfb6a19f4893a76e2686c13e7d12d58910",
+    "test-process-resources.py": "0e53689ea612d979923874bacbefbb8755a36975d073527a99f37ea882b18486",
+    "test-process-resource-native.py": "8efe4dfea26d1714c525433acfcbf534c59ee10535366a7cb14f130068e27fc5",
+    "calibrate-process-resources.py": "5f1de3a0da9c93337a95d562c2a78412711f70808293bb18331f3413f38e4e92"
+  },
+  "rawArchive": {
+    "path": "benchmarks/process-resource-observation-raw-v1.zip",
+    "bytes": 55378,
+    "sha256": "48bc52e586d2c103bc7dd00b85e24a9266439f93c9a27e042f93ef45904abc0c",
+    "files": 70
+  },
+  "remaining": [
+    "Complete repeatable CPU/idle/fallback calibration under usable host conditions",
+    "Actual latest-runtime automatic capture and representative active/meeting/idle/low-power sessions",
+    "Account separately for model services and GPU/ANE; physical battery/whole-device measurements",
+    "Matched complete-product competitor workloads",
+    "Existing hosted renderer and APFS detach failures remain unassigned; no source fix claimed"
+  ],
+  "scope": "Public explicit-PID developer instrumentation only. No process enumeration, history, task ports or privileged reads; observed target never signaled. CPU energy is modeled kernel CPU accounting, not calibrated physical or whole-device power. No full-v0 parity or top-three claim.",
+  "archiveReview": {
+    "allFilesHashed": 69,
+    "sourceHashesCurrent": true,
+    "extractedPortableContracts": 16,
+    "note": "Fresh extraction contracts completed; initial YAML validation attempted unavailable Python yaml before extraction. Ruby standard YAML parser is used instead."
+  }
+}
