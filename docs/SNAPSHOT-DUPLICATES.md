@@ -64,9 +64,9 @@ check after hashing was added. The fixture now rejects when its actual JPEG
 appears, preserving empty-store/file cleanup assertions. Deliberately removing
 only the final post-write identity check makes that corrected fixture fail.
 
-Six controlled failing methods also cover restored grayscale-only suppression
-and restored ICC-only eligibility. They are injected regressions, not an unchanged
-historical-runtime comparison. All original failed attempts remain retained.
+Across three injected faults, six methods fail: four under restored grayscale-only
+suppression, one with the final JPEG identity check removed, and one under restored
+ICC-only eligibility. This is not an unchanged historical-runtime comparison. All original failed attempts remain retained.
 
 ## Current local app
 
