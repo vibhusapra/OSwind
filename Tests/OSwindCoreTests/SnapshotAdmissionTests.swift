@@ -84,11 +84,13 @@ private final class SnapshotRecognitionGate:@unchecked Sendable {
         let world=SnapshotWorld(),bitmap=try image();var environment=environment(world,frame:.init(display:"owned",title:"Owned",capture:{bitmap})),checks=0,sawWritten=false
         environment.identityCurrent={_,_ in
             checks+=1
-            if checks==6 {sawWritten = (try? self.files().count)==1;return false}
+            // Target the admission phase, independent of how many earlier
+            // asynchronous context/hash checks the producer performs.
+            if (try? self.files().count)==1 {sawWritten=true;return false}
             return true
         }
         let controller=CaptureController(store:store,embedder:LocalEmbedder(),settings:AppSettings(),snapshots:environment)
-        await controller.captureOnce(manual:true);XCTAssertEqual(checks,6);XCTAssertTrue(sawWritten);try assertEmpty(controller)
+        await controller.captureOnce(manual:true);XCTAssertGreaterThan(checks,0);XCTAssertTrue(sawWritten);try assertEmpty(controller)
     }
     func testEmptyDisplaySelectionDoesNotReadContextOrDiscoverSources() async throws {
         let world=SnapshotWorld(),bitmap=try image();var environment=environment(world,frame:.init(display:"owned",title:"Owned",capture:{XCTFail("Empty display selection reached pixels");return bitmap}))

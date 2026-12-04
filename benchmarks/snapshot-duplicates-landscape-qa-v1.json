@@ -1,0 +1,62 @@
+{
+  "html": "docs/desktop-memory-landscape-2026-12-02.html",
+  "sha256": "c3734e997057f5ddf6caf47ae76c87e80cf97c75e8f95124983e0c330508b067",
+  "sourceSHA256": "edfe859e220c2d7027cb59627dbe4859fedd2febe94e8159cf55a35fe5a15888",
+  "results": [
+    {
+      "name": "desktop",
+      "width": 1600,
+      "height": 1100,
+      "products": 24,
+      "requirements": 83,
+      "allFamiliesAndAcceptanceFiltersVerified": true,
+      "screenshots": [
+        {
+          "path": "docs/assets/snapshot-duplicates/desktop-overview.png",
+          "sha256": "97b6c489119efd0d9b05b1799f3d79b8820dfb9f3b70bf763318419b46b4e3fb"
+        },
+        {
+          "path": "docs/assets/snapshot-duplicates/desktop-plan.png",
+          "sha256": "48ff02678a3cae1dd102384bf805fddf3775343662657da18ac9d7de1749a13f"
+        },
+        {
+          "path": "docs/assets/snapshot-duplicates/desktop-requirement-F010.png",
+          "sha256": "3e576b99e6a4bffb451ec6f6f69f0799b0ed6de754727e1cedbf9395f6787835"
+        }
+      ],
+      "errors": [],
+      "runtimeNetworkRequests": [],
+      "horizontalOverflow": false
+    },
+    {
+      "name": "narrow",
+      "width": 390,
+      "height": 1000,
+      "products": 24,
+      "requirements": 83,
+      "allFamiliesAndAcceptanceFiltersVerified": true,
+      "screenshots": [
+        {
+          "path": "docs/assets/snapshot-duplicates/narrow-overview.png",
+          "sha256": "157433ffbe8db8400e48c38ed07448e286fb47fc0738c828c556fc5b6af28c75"
+        },
+        {
+          "path": "docs/assets/snapshot-duplicates/narrow-plan.png",
+          "sha256": "f2d6469ceed8a6a674c11f44b328f2bcfc03ce80bc5309289105dbe1cb6bc2ce"
+        },
+        {
+          "path": "docs/assets/snapshot-duplicates/narrow-requirement-F010.png",
+          "sha256": "16322d04bcf3dbbf2c17748f8260398fd8a1a7d3f7c666174b0247f9b11fe36b"
+        },
+        {
+          "path": "docs/assets/snapshot-duplicates/narrow-requirement-F010-tail.png",
+          "sha256": "83bb286751f4033ced2e146a28e4198d7d65cef71bbfdb58a24db32cc81d7259"
+        }
+      ],
+      "errors": [],
+      "runtimeNetworkRequests": [],
+      "horizontalOverflow": false
+    }
+  ],
+  "scope": "Standalone report two-layout/filter/source-text/empty-state/requirement-expansion checks. Source research is documentation, not competitor execution or price checkout."
+}

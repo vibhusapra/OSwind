@@ -415,6 +415,10 @@ jobs:
         run: |
           python3 -m zipfile -e benchmarks/capture-inactivity-raw-v1.zip "$RUNNER_TEMP/oswind-capture-inactivity"
           python3 scripts/review-capture-inactivity.py "$RUNNER_TEMP/oswind-capture-inactivity"
+      - name: Verify retained snapshot duplicate qualification offline
+        run: |
+          python3 -m zipfile -e benchmarks/snapshot-duplicates-raw-v1.zip "$RUNNER_TEMP/oswind-snapshot-duplicates"
+          python3 scripts/review-snapshot-duplicates.py "$RUNNER_TEMP/oswind-snapshot-duplicates"
       - name: Verify independent entity scorer and admission without corpus downloads
         run: |
           python3 scripts/entity_quality.py

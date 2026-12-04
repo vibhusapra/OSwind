@@ -1,5 +1,8 @@
 # Keep useful history during passive viewing
 
+The later [snapshot recall build](SNAPSHOT-DUPLICATES.md) is the newest local
+development delivery; this page retains the inactivity component qualification.
+
 **Settings → Capture → When inactive** now has an explicit choice:
 
 - **Pause after 2 minutes** keeps the existing default.
