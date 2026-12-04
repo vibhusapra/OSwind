@@ -55,6 +55,11 @@ final class SnapshotDuplicateSignatureTests:XCTestCase {
         XCTAssertEqual(SnapshotDuplicateSignature.byteCount(width:2560,height:1440),14_745_600)
         for size in [(0,1),(-1,1),(1,0),(Int.max,2),(4097,4097),(1,Int.max)] {XCTAssertNil(SnapshotDuplicateSignature.byteCount(width:size.0,height:size.1))}
     }
+    func testDeviceRGBUsesBoundSourceRowsInsteadOfNormalization()throws {
+        let image=try duplicateImage()
+        XCTAssertTrue(CFEqual(try XCTUnwrap(image.colorSpace),CGColorSpaceCreateDeviceRGB()))
+        XCTAssertEqual(try signature(image).layout,.sourceRGB)
+    }
     func testRowPaddingDoesNotCreateFalsePixelChanges()throws {
         func image(padding:Int,fill:UInt8)throws->CGImage {
             let width=32,height=16,row=width*4+padding
@@ -69,7 +74,7 @@ final class SnapshotDuplicateSignatureTests:XCTestCase {
             let cg=try XCTUnwrap(CGContext(data:nil,width:32,height:32,bitsPerComponent:8,bytesPerRow:32,space:CGColorSpaceCreateDeviceGray(),bitmapInfo:CGImageAlphaInfo.none.rawValue))
             cg.setFillColor(CGColor(gray:shade,alpha:1));cg.fill(CGRect(x:0,y:0,width:32,height:32));return try XCTUnwrap(cg.makeImage())
         }
-        let first=try image(0.5);XCTAssertEqual(try signature(first),try signature(first));XCTAssertNotEqual(try signature(first),try signature(image(0.6)))
+        let first=try image(0.5);XCTAssertEqual(try signature(first).layout,.normalizedRGBA);XCTAssertEqual(try signature(first),try signature(first));XCTAssertNotEqual(try signature(first),try signature(image(0.6)))
     }
     func testBoundedSignatureWorkObservation()async throws {
         guard let output=ProcessInfo.processInfo.environment["OSWIND_SNAPSHOT_DUPLICATE_WORK_OUTPUT"] else {throw XCTSkip("Explicit owned signature-work output required")}
@@ -92,7 +97,7 @@ final class SnapshotDuplicateSignatureTests:XCTestCase {
                 }
                 XCTAssertNotEqual(baseline,try SnapshotDuplicateSignature.make(second,context:binding))
                 func median(_ v:[Double])->Double {let v=v.sorted();return (v[5]+v[6])/2}
-                return ["width":Double(width),"height":Double(height),"scratchBytes":Double(width*height*4),"samples":12,"exactMedianMS":median(exact),"exactP95MS":exact.sorted()[11],"legacyMedianMS":median(legacy),"legacyP95MS":legacy.sorted()[11],"legacyEditDifference":CaptureController.difference(CaptureController.fingerprint(first),CaptureController.fingerprint(second))]
+                return ["width":Double(width),"height":Double(height),"scratchBytes":Double(width*height*4),"samples":12,"sourceRGB":baseline.layout == .sourceRGB ? 1:0,"exactMedianMS":median(exact),"exactP95MS":exact.sorted()[11],"legacyMedianMS":median(legacy),"legacyP95MS":legacy.sorted()[11],"legacyEditDifference":CaptureController.difference(CaptureController.fingerprint(first),CaptureController.fingerprint(second))]
             }.value
             XCTAssertTrue(row.values.allSatisfy {$0.isFinite && $0>=0});results.append(row)
         }

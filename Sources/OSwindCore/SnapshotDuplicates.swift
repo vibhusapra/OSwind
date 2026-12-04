@@ -8,15 +8,24 @@ struct SnapshotDuplicateSignature:Equatable,Sendable {
     static let maximumPixels=16_777_216
     let pixels:Data
     let context:Data
+    enum PixelLayout:Sendable {case sourceRGB,normalizedRGBA}
+    let layout:PixelLayout
     static func byteCount(width:Int,height:Int)->Int? {
         guard width>0,height>0,width<=maximumPixels,height<=maximumPixels/width else {return nil}
         return width*height*4
     }
     private static func rawPixels(_ image:CGImage)throws->Data? {
         guard image.bitsPerComponent==8,[24,32].contains(image.bitsPerPixel),
-              let space=image.colorSpace,space.model == .rgb,
-              let profile=space.copyICCData(),
-              byteCount(width:image.width,height:image.height) != nil,
+              let space=image.colorSpace,space.model == .rgb else {return nil}
+        let profile:Data
+        if let icc=space.copyICCData() {profile=icc as Data}
+        else {
+            // Device RGB has no ICC payload on this Mac. Bind that specific
+            // standard space explicitly; unknown unprofiled spaces fall back.
+            guard CFEqual(space,CGColorSpaceCreateDeviceRGB()) else {return nil}
+            profile=Data("device-rgb-without-icc-v1".utf8)
+        }
+        guard byteCount(width:image.width,height:image.height) != nil,
               image.bytesPerRow>=image.width*(image.bitsPerPixel/8),
               image.bytesPerRow<=maximumPixels*4/image.height,
               let data=image.dataProvider?.data,
@@ -30,7 +39,7 @@ struct SnapshotDuplicateSignature:Equatable,Sendable {
         // work; no approximate thumbnail can hide a small visible change.
         var hash=SHA256();hash.update(data:Data("source-rgb-v1".utf8))
         let header=[UInt64(image.width),UInt64(image.height),UInt64(image.bitsPerComponent),UInt64(image.bitsPerPixel),UInt64(image.bitmapInfo.rawValue),UInt64(image.renderingIntent.rawValue)].map(\.bigEndian)
-        header.withUnsafeBytes {hash.update(bufferPointer:$0)};hash.update(data:profile as Data)
+        header.withUnsafeBytes {hash.update(bufferPointer:$0)};hash.update(data:profile)
         let rowBytes=image.width*(image.bitsPerPixel/8)
         if image.bytesPerRow==rowBytes {
             hash.update(bufferPointer:UnsafeRawBufferPointer(start:bytes,count:rowBytes*image.height))
@@ -47,7 +56,7 @@ struct SnapshotDuplicateSignature:Equatable,Sendable {
         guard let count=byteCount(width:image.width,height:image.height) else {return nil}
         let encoder=JSONEncoder();encoder.outputFormatting = .sortedKeys
         let binding=try encoder.encode(context),contextHash=Data(SHA256.hash(data:binding))
-        if let pixels=try rawPixels(image) {try Task.checkCancellation();return .init(pixels:pixels,context:contextHash)}
+        if let pixels=try rawPixels(image) {try Task.checkCancellation();return .init(pixels:pixels,context:contextHash,layout:.sourceRGB)}
         var bytes=[UInt8](repeating:0,count:count)
         let drawn=bytes.withUnsafeMutableBytes {buffer->Bool in
             guard let cg=CGContext(data:buffer.baseAddress,width:image.width,height:image.height,bitsPerComponent:8,bytesPerRow:image.width*4,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue|CGBitmapInfo.byteOrder32Big.rawValue) else {return false}
@@ -59,7 +68,7 @@ struct SnapshotDuplicateSignature:Equatable,Sendable {
         withUnsafeBytes(of:&width){hash.update(bufferPointer:$0)};withUnsafeBytes(of:&height){hash.update(bufferPointer:$0)}
         bytes.withUnsafeBytes {hash.update(bufferPointer:$0)}
         try Task.checkCancellation()
-        return .init(pixels:Data(hash.finalize()),context:contextHash)
+        return .init(pixels:Data(hash.finalize()),context:contextHash,layout:.normalizedRGBA)
     }
 }
 struct SnapshotDuplicateContext:Encodable,Sendable {
