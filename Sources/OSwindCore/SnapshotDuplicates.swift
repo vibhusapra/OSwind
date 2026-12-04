@@ -83,7 +83,7 @@ struct SnapshotDuplicateContext:Encodable,Sendable {
 }
 struct SnapshotDuplicateCache {
     static let capacity=64
-    struct Entry:Sendable {var signature:SnapshotDuplicateSignature;var sourceID:String;var contentHash:String}
+    struct Entry:Sendable {var signature:SnapshotDuplicateSignature;var sourceID:String;var contentHash:String;var recordHash:Data;var imagePath:String?;var imageDigest:String?;var visit:UUID?}
     private var entries=[String:Entry](),order=[String]()
     var count:Int {entries.count}
     func entry(_ key:String)->Entry? {entries[key]}
@@ -92,10 +92,10 @@ struct SnapshotDuplicateCache {
         guard let signature,let entry=entries[key],entry.signature==signature else {return nil}
         order.removeAll {$0==key};order.append(key);return entry
     }
-    mutating func remember(_ key:String,signature:SnapshotDuplicateSignature?,memory:Memory) {
+    mutating func remember(_ key:String,signature:SnapshotDuplicateSignature?,memory:Memory,visit:UUID?=nil,imageDigest:String?=nil) {
         order.removeAll {$0==key};entries.removeValue(forKey:key)
-        guard let signature else {return}
-        entries[key]=Entry(signature:signature,sourceID:memory.id,contentHash:memory.contentHash);order.append(key)
+        guard let signature,let recordHash=SnapshotRecordIdentity.digest(memory) else {return}
+        entries[key]=Entry(signature:signature,sourceID:memory.id,contentHash:memory.contentHash,recordHash:recordHash,imagePath:memory.imagePath,imageDigest:imageDigest,visit:visit);order.append(key)
         if order.count>Self.capacity {entries.removeValue(forKey:order.removeFirst())}
     }
 }
