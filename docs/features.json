@@ -76,7 +76,7 @@
     "axis": "Energy",
     "feature": "Perceptual change deduplication",
     "status": "tested",
-    "evidence": "Former 32×18 grayscale delta has a native Vision Tuesday→Friday false-skip control (0.677 < 2). Runtime 11d1d30 uses bound supported RGB source pixels, normalized RGBA fallback, metadata and retained-source checks, a 64-entry off-main cache and explicit manual bypass. Full 3,078 passes/219 skips; focused Debug/optimized/TSan 220 passes/8 native opt-in skips each. Original phase-count fixture failure and six injected regression failures remain retained. Exact comparison may add animation/caret OCR/storage work; representative desktop/power tolerance remains open. See SNAPSHOT-DUPLICATES.md.",
+    "evidence": "Former 32×18 grayscale delta has a native Vision Tuesday→Friday false-skip control (0.677 < 2). Runtime 11d1d30 uses bound supported RGB source pixels, normalized RGBA fallback, metadata and retained-source checks, a 64-entry off-main cache and explicit manual bypass. Full 3,078 passes/219 skips; focused Debug/optimized/TSan 220 passes/8 native opt-in skips each. Original phase-count fixture failure and six injected regression failures remain retained. Exact comparison may add animation/caret OCR/storage work; representative desktop/power tolerance remains open. See SNAPSHOT-DUPLICATES.md. Observed window returns now retain fresh sampled points while sharing validated JPEGs and compatible parent/passage indexes; stable visits still deduplicate. The unchanged prior runtime fails 17 of the same 20 final revisit methods; the current candidate passes all 20 in focused Debug/optimized, with timestamp-scoped actual Apple/Qwen retrieval. No continuous-attention, natural-cadence, energy or ranking claim. See SNAPSHOT-REVISITS.md.",
     "references": "TimeScroll, Retrace"
   },
   {
@@ -532,7 +532,7 @@
     "axis": "UX",
     "feature": "Signed/notarized installer + updates",
     "status": "todo",
-    "evidence": "Source builds default to ad-hoc signing. The current local package uses an available Apple Development identity, verifies its default requirement across prior/current code, and retains strict signature/canonical text/all-file ZIP checks. No private-key export, requirement weakening, app launch or TCC changes. Developer ID/notarization, installer/updates and normal GUI/permission persistence remain unfinished. See SNAPSHOT-DUPLICATES.md.",
+    "evidence": "Source builds default to ad-hoc signing. The current local package uses an available Apple Development identity, verifies its default requirement across prior/current code, and retains strict signature/canonical text/all-file ZIP checks. No private-key export, requirement weakening, app launch or TCC changes. Developer ID/notarization, installer/updates and normal GUI/permission persistence remain unfinished. See SNAPSHOT-DUPLICATES.md and SNAPSHOT-REVISITS.md.",
     "references": "Commercial apps"
   },
   {

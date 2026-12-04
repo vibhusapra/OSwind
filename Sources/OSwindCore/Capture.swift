@@ -3,6 +3,7 @@ import AppKit
 import ScreenCaptureKit
 import Vision
 import ImageIO
+import CryptoKit
 import UniformTypeIdentifiers
 import ApplicationServices
 
@@ -57,28 +58,29 @@ public struct CaptureMetrics: Sendable {
     private let embedder: LocalEmbedder
     private let snapshots:SnapshotCaptureEnvironment
     private var snapshotContextWorker:Task<WindowContext?,Never>?
-    private var snapshotWorker:Task<(Memory,Data?,MediaAdmissionLease?),Error>?
+    private var snapshotWorker:Task<PreparedSnapshot,Error>?
     private var snapshotPassages:Task<Void,Error>?
     private var textReservationWorker:Task<AccessibilityCaptureReservation,Error>?
     private var textPreparationWorker:Task<PreparedTextObservation,Error>?
     private var textCommitWorker:Task<Memory,Error>?
     private var textGate=ReplayCommitGate()
     private var lastTextCapture:TextObservationCursor?
-    private func cancelSnapshotWork(){snapshotSignatureWorker?.cancel();snapshotDuplicates.removeAll();replayDelay?.cancel();snapshotContextWorker?.cancel();snapshotWorker?.cancel();snapshotPassages?.cancel();textReservationWorker?.cancel();textPreparationWorker?.cancel();textCommitWorker?.cancel();textGate.invalidate();textGate=ReplayCommitGate();lastTextCapture=nil;lastInactiveAttempt=nil}
+    private func cancelSnapshotWork(){snapshotVisit.interrupt();snapshotSignatureWorker?.cancel();snapshotDuplicates.removeAll();replayDelay?.cancel();snapshotContextWorker?.cancel();snapshotWorker?.cancel();snapshotPassages?.cancel();textReservationWorker?.cancel();textPreparationWorker?.cancel();textCommitWorker?.cancel();textGate.invalidate();textGate=ReplayCommitGate();lastTextCapture=nil;lastInactiveAttempt=nil}
     private var timer: Timer?
     private var observers = [AnyCancellable]()
     private var busy = false
     private var epoch = UUID()
     private var suspended = false
     private var snapshotDuplicates=SnapshotDuplicateCache()
-    private var snapshotSignatureWorker:Task<(SnapshotDuplicateSignature?,Bool),Error>?
+    private var snapshotSignatureWorker:Task<(SnapshotDuplicateSignature?,SnapshotReuse?),Error>?
+    private var snapshotVisit=SnapshotVisitTracker()
     private var lastCapture = Date.distantPast
     private var lastInactiveAttempt:TimeInterval?
     public convenience init(store: MemoryStore, embedder: LocalEmbedder, settings: AppSettings) {self.init(store:store,embedder:embedder,settings:settings,snapshots:SnapshotCaptureEnvironment(),workspaceNotifications:NSWorkspace.shared.notificationCenter)}
     init(store: MemoryStore, embedder: LocalEmbedder, settings: AppSettings,snapshots:SnapshotCaptureEnvironment,workspaceNotifications:NotificationCenter=NotificationCenter()) {
         self.store = store; self.embedder = embedder; self.settings = settings;self.snapshots=snapshots
         let center = workspaceNotifications
-        observers.append(center.publisher(for:NSWorkspace.didActivateApplicationNotification).sink { [weak self] _ in Task { @MainActor in guard let self, self.running, Date().timeIntervalSince(self.lastCapture) > 1 else { return }; await self.captureOnce() } })
+        observers.append(center.publisher(for:NSWorkspace.didActivateApplicationNotification).sink { [weak self] _ in Task { @MainActor in guard let self,self.running else {return};self.snapshotVisit.interrupt();guard Date().timeIntervalSince(self.lastCapture)>1 else {return};await self.captureOnce() } })
         for name in [NSWorkspace.willSleepNotification, NSWorkspace.screensDidSleepNotification, NSWorkspace.sessionDidResignActiveNotification] { observers.append(center.publisher(for:name).sink { [weak self] _ in Task { @MainActor in self?.suspended = true; self?.epoch = UUID(); self?.cancelSnapshotWork();self?.status = "Sleeping / locked"; self?.replay?.stop(); self?.replay=nil } }) }
         for name in [NSWorkspace.didWakeNotification, NSWorkspace.screensDidWakeNotification, NSWorkspace.sessionDidBecomeActiveNotification] { observers.append(center.publisher(for:name).sink { [weak self] _ in Task { @MainActor in self?.suspended = false; if let self,self.running {self.configureMode()} } }) }
     }
@@ -88,7 +90,7 @@ public struct CaptureMetrics: Sendable {
         if settings.visualCaptureMode == .accessibility {
             guard snapshots.accessibilityPermitted() else {status="Accessibility permission required for text-only capture";return}
         } else {guard snapshots.permitted() else {status="Screen Recording permission required";return}}
-        running=true;epoch=UUID();status="Listening for changes";configureMode()
+        snapshotVisit.interrupt();running=true;epoch=UUID();status="Listening for changes";configureMode()
     }
     private var noDisplaysSelected:Bool {settings.allDisplays && settings.snapshotRegions.selectedDisplays?.isEmpty==true}
     private var captureScopeIssue:String? {captureScopeIssue(for:settings)}
@@ -194,9 +196,12 @@ public struct CaptureMetrics: Sendable {
         guard manual || targetBundleID == nil else { status = "Targeted app capture requires a manual request"; return }
         guard !noDisplaysSelected else {status="No displays selected · choose a display in Settings";return}
         guard !Task.isCancelled,!busy,!suspended,running || manual else {return}
+        var completeVisit=false
+        defer {if !completeVisit {snapshotVisit.interrupt()}}
         guard !snapshots.locked() else {status="Locked · capture suspended";return}
         guard snapshots.permitted() else {status="Screen Recording permission required";return}
-        guard activityAdmission(manual:manual) == .allowed else {return}
+        let activity=activityAdmission(manual:manual)
+        guard activity == .allowed else {completeVisit=activity == .throttled;return}
         // Reserve the operation before the first suspension: pause, a settings
         // change and a second manual request must invalidate or defer this read.
         busy=true;defer {busy=false};let token=epoch,begin=Date();lastCapture=begin
@@ -209,6 +214,7 @@ public struct CaptureMetrics: Sendable {
         do {
             let frames=try await snapshots.frames(settings,context)
             if frames.isEmpty {if epoch==token {status="Waiting for an eligible capture source"};return}
+            let visit=snapshotVisit.begin(context,frames:frames)
             for frame in frames {
                 if context.browser, settings.privacy.requireBrowserPrivacyProof, !settings.allDisplays, frame.windowID == nil {
                     metrics.excluded += 1;status = "Browser capture window unavailable · snapshot discarded";return
@@ -221,24 +227,31 @@ public struct CaptureMetrics: Sendable {
                 if !frame.includeAccessibilityText {captured.accessibilityText=""}
                 let duplicateContext=SnapshotDuplicateContext(captured,frameTitle:frame.title,windowID:frame.windowID,includeAccessibilityText:frame.includeAccessibilityText)
                 let previous=snapshotDuplicates.entry(frame.display),duplicateStore=store,makeSignature=snapshots.duplicateSignature
-                let signatureWorker=Task.detached(priority:.utility) {() throws -> (SnapshotDuplicateSignature?,Bool) in
+                let signatureWorker=Task.detached(priority:.utility) {() throws -> (SnapshotDuplicateSignature?,SnapshotReuse?) in
                     let signature=try makeSignature(image,duplicateContext)
                     if !manual,let signature,let previous,signature==previous.signature {
-                        // Decode/hash retained text off the UI as well. Deletion
-                        // or a source revision must not suppress a fresh sample.
-                        let current=try duplicateStore.get(previous.sourceID)
-                        try Task.checkCancellation()
-                        return (signature,current?.contentHash==previous.contentHash)
+                        return (signature,try SnapshotReuse.read(previous,store:duplicateStore))
                     }
-                    return (signature,false)
+                    return (signature,nil)
                 }
                 snapshotSignatureWorker=signatureWorker;defer {snapshotSignatureWorker=nil}
-                let (signature,duplicate)=try await withTaskCancellationHandler {try await signatureWorker.value} onCancel:{signatureWorker.cancel()}
+                let (signature,reuse)=try await withTaskCancellationHandler {try await signatureWorker.value} onCancel:{signatureWorker.cancel()}
+                defer {reuse?.lease.release()}
                 guard snapshotCurrent(token:token,manual:manual),snapshots.identityCurrent(context,targetBundleID) else {return}
-                if duplicate {_ = snapshotDuplicates.match(frame.display,signature:signature);metrics.unchanged+=1;status="Unchanged · skipped";continue}
+                if reuse != nil,previous?.visit==visit {_ = snapshotDuplicates.match(frame.display,signature:signature);metrics.unchanged+=1;status="Unchanged · skipped";continue}
                 let configuration=settings,policy=settings.privacy,quality=settings.profile.jpegQuality,recognize=snapshots.recognize,localEmbedder=embedder,mediaStore=store,title=frame.title,display=frame.display
-                let worker=Task.detached(priority:.utility) {() throws -> (Memory,Data?,MediaAdmissionLease?) in
-                    try Task.checkCancellation();let regions=try recognize(image);try Task.checkCancellation()
+                let worker=Task.detached(priority:.utility) {() throws -> PreparedSnapshot in
+                    try Task.checkCancellation()
+                    if let reuse {
+                        var memory=reuse.freshMemory()
+                        if configuration.search.provider == .apple {
+                            if reuse.source.embeddingModel==localEmbedder.modelID,let vector=reuse.source.embedding,vector.count<=8192,CosineScorer(vector) != nil {memory.embedding=vector;memory.embeddingModel=reuse.source.embeddingModel}
+                            else {memory.embedding=localEmbedder.embed(memory.searchableText);memory.embeddingModel=memory.embedding==nil ? nil:localEmbedder.modelID}
+                        }
+                        try Task.checkCancellation()
+                        return .init(memory:memory,data:nil,lease:reuse.lease,imageDigest:reuse.imageDigest,sharedStamp:reuse.imageStamp,indexSource:reuse.source.id)
+                    }
+                    let regions=try recognize(image);try Task.checkCancellation()
                     let ocr=regions.map(\.text).joined(separator:"\n"),text=policy.sanitize(ocr+(captured.accessibilityText.isEmpty ? "":"\n\n"+captured.accessibilityText))
                     let safeTitle=policy.sanitize(title),safeURL=policy.sanitize(captured.url ?? "")
                     var memory=Memory(app:captured.app,bundleID:captured.bundle,title:safeTitle.text,url:safeURL.text.isEmpty ? nil:safeURL.text,text:text.text,display:display,regions:text.redacted ? []:regions)
@@ -255,33 +268,47 @@ public struct CaptureMetrics: Sendable {
                     if configuration.search.provider == .apple {
                         memory.embedding=localEmbedder.embed(memory.searchableText);memory.embeddingModel=memory.embedding==nil ? nil:localEmbedder.modelID
                     }
-                    do {try Task.checkCancellation();return (memory,data,lease)} catch {lease?.release();throw error}
+                    do {try Task.checkCancellation();return PreparedSnapshot(memory:memory,data:data,lease:lease,imageDigest:data.map {SHA256.hash(data:$0).map {String(format:"%02x",$0)}.joined()})} catch {lease?.release();throw error}
                 }
                 snapshotWorker=worker;defer {snapshotWorker=nil}
                 let prepared=try await withTaskCancellationHandler {try await worker.value} onCancel:{worker.cancel()}
-                defer {prepared.2?.release()}
+                defer {prepared.lease?.release()}
                 guard try await frame.privacyStillMasked() else {metrics.excluded+=1;status="Source privacy changed · snapshot discarded";return}
                 guard await snapshotContext(context,token:token,manual:manual,target:targetBundleID,windowID:frame.windowID) != nil else {return}
-                var memory=prepared.0;memory.timestamp=begin
+                var memory=prepared.memory;memory.timestamp=begin
                 var imageTree:BackupFileTree?,written:String?,admitted=false
                 defer {if !admitted,let written {try? imageTree?.remove(written)}}
-                if let data=prepared.1,let lease=prepared.2 {
+                if let data=prepared.data,let lease=prepared.lease {
                     let tree=try BackupFileTree(root:store.root.standardizedFileURL.resolvingSymlinksInPath(),writable:true),identity=try tree.identity()
                     guard identity.device==store.mediaRootIdentity.device,identity.inode==store.mediaRootIdentity.inode else {throw OSwindError.invalid("The library directory changed before screenshot admission")}
                     let relative="images/\(memory.id).jpg";imageTree=tree
                     try lease.withActive(for:store.mediaRootIdentity) {try tree.requireRootIdentity(at:store.root);try tree.write(data,as:relative)}
                     written=relative;memory.imagePath=relative
                 }
+                if let path=memory.imagePath,let stamp=prepared.sharedStamp,let lease=prepared.lease {
+                    let tree=try BackupFileTree(root:store.root.standardizedFileURL.resolvingSymlinksInPath()),identity=try tree.identity()
+                    guard identity.device==store.mediaRootIdentity.device,identity.inode==store.mediaRootIdentity.inode else {throw OSwindError.invalid("The library directory changed before screenshot reuse admission")}
+                    try lease.withActive(for:store.mediaRootIdentity) {
+                        try tree.requireRootIdentity(at:store.root)
+                        guard try tree.withFile(path,{_,current in current})==stamp else {throw SnapshotCaptureDeferral(reason:"Prior screenshot changed · next observation starts fresh")}
+                    }
+                    imageTree=tree
+                }
                 // The complete AX check preceded the file write. Only a cheap
                 // app identity/session check runs here; no actor suspension or
                 // cross-process AX call occurs between file and SQL admission.
                 guard snapshotCurrent(token:token,manual:manual),snapshots.identityCurrent(context,targetBundleID) else {return}
-                try imageTree?.requireRootIdentity(at:store.root);try store.insert(memory);admitted=true
-                snapshotDuplicates.remember(frame.display,signature:signature,memory:memory);metrics.saved+=1
+                try imageTree?.requireRootIdentity(at:store.root);try store.requireMediaRootIdentity();try store.insert(memory);admitted=true
+                snapshotDuplicates.remember(frame.display,signature:signature,memory:memory,visit:visit,imageDigest:prepared.imageDigest);metrics.saved+=1
                 let saved=memory,passageStore=store
                 var pending:String?
-                if configuration.search.provider == .apple && (settings.search.indexOnLowPower || !ProcessInfo.processInfo.isLowPowerModeEnabled) {
-                    let indexing=Task.detached(priority:.utility) {try passageStore.indexApplePassages(saved,embedder:localEmbedder)}
+                let applePassages=configuration.search.provider == .apple && (settings.search.indexOnLowPower || !ProcessInfo.processInfo.isLowPowerModeEnabled)
+                if prepared.indexSource != nil || applePassages {
+                    let indexSource=prepared.indexSource
+                    let indexing=Task.detached(priority:.utility) {
+                        if let indexSource {try passageStore.reuseSnapshotIndexes(from:indexSource,to:saved)}
+                        if applePassages {try passageStore.indexApplePassages(saved,embedder:localEmbedder)}
+                    }
                     snapshotPassages=indexing;defer {snapshotPassages=nil}
                     do {try await withTaskCancellationHandler {try await indexing.value} onCancel:{indexing.cancel()}}
                     catch {pending=error.localizedDescription}
@@ -294,6 +321,7 @@ public struct CaptureMetrics: Sendable {
                 // racing the capture worker to build the same long source.
                 onCapture?(memory)
             }
+            completeVisit=true
         } catch is CancellationError {if epoch==token {status="Snapshot cancelled"}}
         catch let deferral as SnapshotCaptureDeferral {if epoch==token {metrics.excluded+=1;status=deferral.reason}}
         catch {if epoch==token {metrics.errors+=1;status=error.localizedDescription}}

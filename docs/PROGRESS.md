@@ -1,5 +1,13 @@
 # OSwind delivery ledger
 
+## 2026-12-05 — observed window returns remain searchable
+
+Runtime `a6ceaa8` retains fresh point observations on A → B → A and after refused/interrupted observation gaps. Stable unchanged cycles still deduplicate; deliberate reduced-cadence skips preserve continuity. Compatible indexes and validated JPEGs are shared without repeating OCR/image encoding. Shared media reservations, current root/file/context guards and normal revision-checked index writes preserve admission, deletion and cancellation boundaries; no schema migration or inferred attention spans.
+
+Full Debug: **3,097 passed / 220 explicit skips / zero failures**. Focused Debug/optimized/TSan: **240 passed / eight explicit native opt-in skips** each, no failures/races. All 20 dedicated methods pass each; six actual Apple/Qwen provider executions verify new-time retrieval. The same final corpus on unchanged prior production source fails 17 / passes 3; its failures include unreachable new admission hooks, not 17 independent established historical defects. A 64×64 authored workload preserves 100 points/indexed parents with two images/two OCR calls, then 100 stable skips. Optimized injected-call median/p95 is 2.26 / 2.52 ms for returns and 0.39 / 0.42 ms for stable skips; no native acquisition/inference/energy/rank claim.
+
+Normal development delivery verifies all 34 files, canonical text, strict Apple Development signature, prior requirement, three owned CLI checks and full ZIP round trip. Fresh 191-file evidence/reader and four rehashed altered-fact refusals pass. Four frozen engines/749 inputs and committed 11-pin dependency lock remain unchanged. Desktop/narrow report checks preserve 24 offerings/all 83 states. Mac remains locked; natural capture/power, complete sync, installer/updates, notarized distribution and full-v0 parity/rank stay open. Custom vocabulary is scoped but unimplemented. [Current app and limits](SNAPSHOT-REVISITS.md) · [Receipt/archive](../benchmarks/snapshot-revisits-v1.json).
+
 ## 2026-12-04 — small snapshot edits and context changes survive deduplication
 
 Runtime `11d1d30` replaces global thumbnail suppression with bound RGB source pixels/normalized fallback and metadata digests, a 64-entry cache and retained-source checks. Work runs off-main, manual capture bypasses suppression, and cancellation/draining preserves worker ownership. A real Vision Tuesday→Friday fixture scores only 0.677 under the old threshold of 2; both changed sources now survive while identical repeats skip. Exact comparison may add animation/caret work; no energy claim.
