@@ -1,5 +1,13 @@
 # OSwind delivery ledger
 
+## 2026-12-04 — small snapshot edits and context changes survive deduplication
+
+Runtime `11d1d30` replaces global thumbnail suppression with bound RGB source pixels/normalized fallback and metadata digests, a 64-entry cache and retained-source checks. Work runs off-main, manual capture bypasses suppression, and cancellation/draining preserves worker ownership. A real Vision Tuesday→Friday fixture scores only 0.677 under the old threshold of 2; both changed sources now survive while identical repeats skip. Exact comparison may add animation/caret work; no energy claim.
+
+Full Debug: **3,078 passed / 219 explicit skips / zero failures**. Focused Debug/optimized/TSan: **220 passed / 8 explicit native opt-in skips** each, zero failures/races. Forty-eight actual Apple/Qwen authored case executions, three native Vision pairs and 24 settings renders pass. Source-row work measures about 1.47/4.17 ms at 1440×900/2560×1440 in optimized fixtures; this is function-only. The first full run's phase-count fixture failure remains; the corrected phase-based test fails if the final JPEG fence is removed. Six injected regressions fail as expected.
+
+Normal development delivery uses the available Apple Development identity, matches the prior default development requirement and verifies canonical text, strict signatures, all 34 files, three isolated CLI probes and complete ZIP round trip. Fresh 235-file evidence/reader and six altered-fact refusals pass. Four frozen engine sets/746 inputs stay unchanged. Hosted #188 failures remain unexplained despite unchanged local passes; #187 is green. No notarization, normal GUI/TCC persistence, natural capture/power, full sync, full-v0 parity or rank is inferred. [Current app and limits](SNAPSHOT-DUPLICATES.md) · [Receipt/archive](../benchmarks/snapshot-duplicates-v1.json).
+
 ## 2026-12-02 — explicit inactive desktop capture, qualified local app
 
 Settings → Capture now offers default pause or slower checks while reading/watching without input. Runtime `3fbb266` enforces finite input age, 30/90/270-second snapshot/text backoff and bounded 30–45-second replay. Lock, permission and privacy guards remain. Timer callbacks cannot rearm after pause/settings changes; manual untargeted replay keeps its deliberate inactivity bypass. Cadence skips preserve only the prior text cursor, with fresh binding/clock/source checks at the next sample.
