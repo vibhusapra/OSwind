@@ -1,5 +1,9 @@
 # Keep small changes in desktop history
 
+The newer [window-revisit candidate](SNAPSHOT-REVISITS.md) preserves observed
+returns and documents the latest local delivery. This page retains this
+revision's qualification and package.
+
 A native Vision fixture changes **“Tuesday” to “Friday”** in one small line.
 The former 32×18 grayscale average scores this edit **0.677**, below its skip
 threshold of 2, and can lose the update. The new capture path retains both OCR
@@ -68,7 +72,7 @@ Across three injected faults, six methods fail: four under restored grayscale-on
 suppression, one with the final JPEG identity check removed, and one under restored
 ICC-only eligibility. This is not an unchanged historical-runtime comparison. All original failed attempts remain retained.
 
-## Current local app
+## Local app for this revision
 
 [Open the build folder](/Users/vibhusapra/Documents/OSwind-builds/2026-12-04-snapshot-duplicates-11d1d30)
 contains `OSwind.app`, `OSwind.zip` and `build-info.json`.
